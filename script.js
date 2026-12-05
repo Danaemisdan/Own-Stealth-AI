@@ -11,16 +11,16 @@ const STEALTH_HUB_HTML = (tag = 'STEALTH') => `
 
 const SCENES = {
   1: {
-    title: '01 / Map Competitors Locally & Worldwide',
+    title: '01 / Find Rivals Across Maps, Websites & Socials',
     audio: './audio/step1.mp3',
-    fallbackWords: 'Stealth finds every competitor nearby or anywhere globally straight from Google Maps—visiting their websites and collecting every social profile so your competition hands you organic growth from day one.',
+    fallbackWords: 'Stealth finds every competitor near you or worldwide—starting on Google Maps, checking their websites, and scanning Instagram, LinkedIn, Facebook, X, and YouTube in seconds.',
     html: `
       <div class="demo-bento">
         <div class="ui-card red-tint pop-card-1">
           <div class="ui-head">
             <div class="ui-brand">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span>Google Maps · Global &amp; Local</span>
+              <span>Maps + Web + All Socials</span>
             </div>
             <span class="ui-pill green">24 FOUND</span>
           </div>
@@ -28,21 +28,21 @@ const SCENES = {
             <div class="ui-row red">
               <div class="ui-row-left">
                 <span class="ui-ava red">AS</span>
-                <div><div class="ui-row-title">Apex Studio · 4.2★</div><div class="ui-row-meta">apexstudio.in · IG, LI, FB, X</div></div>
+                <div><div class="ui-row-title">Apex Studio · 4.2★</div><div class="ui-row-meta">Google Maps + Website + IG, LI</div></div>
               </div>
               <span class="ui-pill slate">LOCAL</span>
             </div>
             <div class="ui-row">
               <div class="ui-row-left">
                 <span class="ui-ava slate">CE</span>
-                <div><div class="ui-row-title">Craft Exports · 3.8★</div><div class="ui-row-meta">craftexports.co · 312 Reviews</div></div>
+                <div><div class="ui-row-title">Craft Exports · 3.8★</div><div class="ui-row-meta">FB, X, YouTube + 312 Reviews</div></div>
               </div>
               <span class="ui-pill amber">REVIEWS</span>
             </div>
             <div class="ui-row green">
               <div class="ui-row-left">
                 <span class="ui-ava green">VG</span>
-                <div><div class="ui-row-title">Vibe Global · London</div><div class="ui-row-meta">28,400 followers mapped</div></div>
+                <div><div class="ui-row-title">Vibe Global · London</div><div class="ui-row-meta">28,400 followers across platforms</div></div>
               </div>
               <span class="ui-pill green">GLOBAL</span>
             </div>
@@ -52,23 +52,23 @@ const SCENES = {
         <div class="ui-stack">
           <div class="ui-mini-card pop-card-2">
             <span class="ui-step-badge red">01</span>
-            <div><div class="ui-row-title">Google Maps Radar</div><div class="ui-row-meta">Finds nearby &amp; global competitors by niche</div></div>
+            <div><div class="ui-row-title">Google Maps First</div><div class="ui-row-meta">Maps every local or global rival</div></div>
           </div>
           <div class="ui-mini-card pop-card-3">
             <span class="ui-step-badge green">02</span>
-            <div><div class="ui-row-title">Websites + All Socials Extracted</div><div class="ui-row-meta">Pulls phones, emails, IG, LinkedIn, FB &amp; YouTube</div></div>
+            <div><div class="ui-row-title">Website + Every Social</div><div class="ui-row-meta">IG, LinkedIn, FB, X &amp; YouTube scraped</div></div>
           </div>
           <div class="ui-mini-card green pop-card-4">
             <span class="ui-step-badge solid-green">03</span>
-            <div><div class="ui-row-title">Organic Pipeline Ready</div><div class="ui-row-meta">Turns rival audiences into your warm buyers</div></div>
+            <div><div class="ui-row-title">Full Market Mapped</div><div class="ui-row-meta">Phones, emails &amp; social handles ready</div></div>
           </div>
         </div>
       </div>`
   },
   2: {
-    title: '02 / Pull Followers, Comments & Competitor Reviews',
+    title: '02 / Pull Buyers, Comments & Rival Reviews',
     audio: './audio/step2.mp3',
-    fallbackWords: 'Look inside every competitor’s ecosystem. Stealth pulls their followers, hidden reel likers, interested commenters, and even their customer reviews—showing you exactly where rivals are stronger or falling short.',
+    fallbackWords: 'Next, Stealth pulls their followers, Reel likers, commenters asking for prices, and real customer reviews—so you see their buyers and exact weak spots.',
     html: `
       <div class="demo-bento">
         <div class="ui-card red-tint pop-card-1">
@@ -127,7 +127,7 @@ const SCENES = {
   3: {
     title: '03 / Warm Them Up Calmly Before Pitching',
     audio: './audio/step3.mp3',
-    fallbackWords: 'Nobody replies to cold outbound spam. Because Stealth knows who follows your rival, what they asked, and why competitors let them down, it warms them up quietly in your own Chrome browser at human speed.',
+    fallbackWords: 'No cold spam. Since Stealth knows who follows rivals and what they complained about, it warms them quietly in your Chrome browser first.',
     html: `
       <div class="demo-bento two-col">
         <div class="ui-card subtle pop-card-1">
@@ -159,7 +159,7 @@ const SCENES = {
   4: {
     title: '04 / Win Buyers Over With Context-Aware DMs',
     audio: './audio/step4.mp3',
-    fallbackWords: 'The second a prospect asks a competitor for pricing—or leaves a review complaining about delays or poor support—Stealth sends a warm, personal message tailored to what they need, turning rival leads into your sales.',
+    fallbackWords: 'The moment someone asks a rival for price—or leaves a bad review—Stealth sends a warm, personal DM that turns them into your sale.',
     html: `
       <div class="demo-bento">
         <div class="ui-stack">
@@ -190,7 +190,7 @@ const SCENES = {
   5: {
     title: '05 / Stay Top-of-Mind Across Every Feed',
     audio: './audio/step5.mp3',
-    fallbackWords: 'Once warmed buyers recognize your name, Stealth shares your offers, proof, and reels across Instagram, LinkedIn, Facebook, and X—compounding organic growth straight from your competitors’ market.',
+    fallbackWords: 'Once buyers know your name, Stealth posts your offers across Instagram, LinkedIn, Facebook, and X every day until they buy.',
     html: `
       <div class="demo-bento">
         <div class="ui-card red-tint pop-card-1">
@@ -213,7 +213,7 @@ const SCENES = {
   6: {
     title: '06 / Own Every Lead Locally For ₹2,500 Once',
     audio: './audio/step6.mp3',
-    fallbackWords: 'Download your entire enriched buyer list to Excel in one click, pause or resume anytime on your own computer, and grow organically from competition with zero monthly fees. Start free—or own Stealth forever for twenty-five hundred rupees once.',
+    fallbackWords: 'Export your full buyer list to Excel in one click, pause anytime, and pay zero monthly fees. Start free—or own Stealth forever for twenty-five hundred rupees once.',
     html: `
       <div class="demo-bento two-col">
         <div class="ui-card red-tint pop-card-1">
