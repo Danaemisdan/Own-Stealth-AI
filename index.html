@@ -1,16 +1,445 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/png" href="/stealth-logo-processed.png" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stealth AI</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stealth AI — Turn Competitors' Followers Into Clients</title>
+  <link rel="icon" type="image/png" href="./stealth-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
 </head>
+<body class="intro-pending">
+  <!-- MINIMAL SPLASH OVERLAY -->
+  <div class="splash-overlay" id="splashOverlay" aria-hidden="true">
+    <img src="./stealth-logo.png" alt="Stealth AI" class="splash-logo">
+  </div>
 
-<body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
+  <div class="light-dot-bg"></div>
+  <div class="light-aura"></div>
+
+  <!-- CLEAN TOPBAR (ZERO PRICE SPAM) -->
+  <div class="topbar-wrap">
+    <nav class="topbar" aria-label="Main navigation">
+      <a href="#top" class="brand">
+        <img src="./stealth-logo.png" alt="Stealth AI">
+        <span class="brand-name">Stealth AI</span>
+      </a>
+
+      <div class="nav-mid">
+        <a href="#tour">Demo</a>
+        <a href="#matrix">Platforms</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+
+      <div class="nav-right">
+        <button type="button" class="btn-stealth btn-stealth-sm" onclick="openLicenseModal('free')">
+          <span>Start Free</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- EXACT 21ST.DEV @FLOODESIGN COLD EMAIL CROWD HERO — STEALTH AI EDITION -->
+  <section class="rch" id="top" aria-label="Stealth AI Hero">
+    <div class="bg" aria-hidden="true">
+      <i class="b1"></i>
+      <i class="b2"></i>
+      <i class="b3"></i>
+      <i class="b4"></i>
+      <div class="dome"></div>
+      <svg class="grain">
+        <filter id="rch-n">
+          <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"></feTurbulence>
+          <feColorMatrix type="saturate" values="0"></feColorMatrix>
+        </filter>
+        <rect width="100%" height="100%" filter="url(#rch-n)"></rect>
+      </svg>
+    </div>
+
+    <div class="hero">
+      <h1>
+        <span class="ph p1"><span class="w">They</span> <span class="w">pay</span> <span class="w">for</span> <span class="w">leads.</span></span>
+        <span class="w">You</span>
+        <span class="ph p2"><em><span class="w">steal</span> <span class="w">the</span> <span class="w">sales.</span></em></span>
+      </h1>
+      <p class="lead">
+        Pull followers, comments &amp; reviews from competitors worldwide—and close them with warm messages.
+      </p>
+      <div class="ctas">
+        <button type="button" class="btn pri" onclick="openLicenseModal('free')">Start for Free &rarr;</button>
+        <button type="button" class="btn" onclick="playDemoWithVoice()">See how it works</button>
+      </div>
+    </div>
+
+    <div class="crowd" aria-hidden="true"></div>
+    <canvas class="fx" aria-hidden="true"></canvas>
+
+    <div class="beacon">
+      <div class="btile">
+        <img src="./stealth-logo.png" alt="Stealth AI">
+      </div>
+    </div>
+
+    <div class="compose">
+      <div class="cen">
+        <div class="cbox">
+          <span class="lab"></span>
+          <span class="txt"></span>
+          <span class="caret"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- ADVANTAGES OVER OTHER AGENTS & OUTBOUND TOOLS -->
+    <section id="advantages" class="section adv-section reveal">
+      <div class="sec-head-row">
+        <div>
+          <span class="section-eyebrow">Why Stealth Over Other Tools</span>
+          <h2 class="section-heading">Organic competitor growth, without cold-spam bots.</h2>
+        </div>
+      </div>
+
+      <div class="adv-grid">
+        <article class="adv-card">
+          <div class="adv-head">
+            <span class="adv-num red">01</span>
+            <span class="adv-vs">Vs. paid lead databases</span>
+          </div>
+          <h3>Google Maps to Every Social</h3>
+          <p>Finds competitors nearby or globally, visits their websites automatically, and collects every phone, email, and social handle.</p>
+        </article>
+
+        <article class="adv-card">
+          <div class="adv-head">
+            <span class="adv-num green">02</span>
+            <span class="adv-vs">Vs. basic scrapers</span>
+          </div>
+          <h3>Clicks Hidden Followers &amp; Likers</h3>
+          <p>Opens Instagram Reel "others" liker lists, Shorts threads, and price-asking commenters that ordinary tools completely skip.</p>
+        </article>
+
+        <article class="adv-card">
+          <div class="adv-head">
+            <span class="adv-num red">03</span>
+            <span class="adv-vs">Vs. blind cold outreach</span>
+          </div>
+          <h3>Uses Competitor Reviews To Win</h3>
+          <p>Reads how buyers feel about rivals—bad delays or missing features—so your warm DM solves their exact complaint first.</p>
+        </article>
+
+        <article class="adv-card">
+          <div class="adv-head">
+            <span class="adv-num green">04</span>
+            <span class="adv-vs">Vs. risky cloud bots</span>
+          </div>
+          <h3>Runs Calmly In Your Own Chrome</h3>
+          <p>Follows, connects, and sends DMs at relaxed human pacing inside your own signed-in browser—keeping your accounts safe.</p>
+        </article>
+
+        <article class="adv-card">
+          <div class="adv-head">
+            <span class="adv-num red">05</span>
+            <span class="adv-vs">Vs. juggling 5 SaaS tools</span>
+          </div>
+          <h3>Finds, Warms, DMs &amp; Posts</h3>
+          <p>Combines lead discovery, warm follow-ups, DM closings, and multi-app offer posting across IG, LinkedIn, Facebook &amp; X.</p>
+        </article>
+
+        <article class="adv-card highlight">
+          <div class="adv-head">
+            <span class="adv-num green">06</span>
+            <span class="adv-vs">Vs. ₹25,000/mo subscriptions</span>
+          </div>
+          <h3>₹2,500 Once. Keep Forever.</h3>
+          <p>Start free today with ₹0 upfront. Export your entire buyer list to Excel in one click and run locally with zero monthly fees.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ANIMATED VIDEO DEMO WITH PROMINENT CENTER PLAY CALLOUT + RED KARAOKE SUBTITLES -->
+    <section id="tour" class="section reveal">
+      <div class="sec-head-row">
+        <div>
+          <span class="section-eyebrow">Live Walkthrough</span>
+          <h2 class="section-heading">See how Stealth turns rivals into revenue.</h2>
+        </div>
+      </div>
+
+      <div class="stage-card" id="tourStageCard">
+        <div class="stage-top-bar">
+          <div class="stage-step-title" id="stageHeaderTitle">01 / Map Competitors Locally &amp; Worldwide</div>
+          <div class="stage-controls">
+            <div class="lang-picker-wrap">
+              <button type="button" class="lang-picker-btn" id="langPickerBtn" onclick="event.stopPropagation(); toggleLangMenu()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                <span id="activeLangLabel">English</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+
+              <!-- Searchable Multi-Language Popover -->
+              <div class="lang-popover" id="langPopover" onclick="event.stopPropagation()">
+                <div class="lang-search-box">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input type="text" id="langSearchInput" placeholder="Search language (Hindi, Telugu, Nigerian, Chinese, Spanish...)" oninput="filterLanguages(this.value)">
+                </div>
+                <div class="lang-geo-section" id="langGeoSection">
+                  <div class="lang-sec-title" id="langGeoTitle">Suggested near you</div>
+                  <div class="lang-geo-chips" id="langGeoChips"></div>
+                </div>
+                <div class="lang-sec-title">All 24 Languages</div>
+                <div class="lang-all-list" id="langAllList"></div>
+              </div>
+            </div>
+
+            <button type="button" class="ctrl-mini hidden" id="topPlayToggle" onclick="toggleDemoPlay()">
+              <div class="eq-bars" id="eqBars"><span></span><span></span><span></span></div>
+              <span id="topPlayText">Pause Demo</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="motion-viewport paused" id="motionViewportWrap" onclick="toggleDemoPlay()">
+          <!-- Big Centered Callout Play Button + Location Language Selector Before Play -->
+          <div class="center-play-wrap" id="centerPlayWrap">
+            <button type="button" class="play-demo-btn" onclick="event.stopPropagation(); playDemoWithVoice();">
+              <span class="play-icon-circle">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </span>
+              <span>Play Demo</span>
+            </button>
+            <div class="center-play-hint" id="centerPlayHint">Click to watch how Stealth works &middot; Voice: English</div>
+
+            <!-- Auto-detected Local Languages + Search Trigger -->
+            <div class="center-lang-dock" onclick="event.stopPropagation()">
+              <span class="center-geo-label" id="centerGeoLabel">Near you:</span>
+              <div class="center-lang-chips" id="centerLangChips"></div>
+              <button type="button" class="center-lang-search-btn" onclick="event.stopPropagation(); toggleLangMenu(true)">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <span>Search 24 languages</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="scene-layer" id="motionViewport"></div>
+        </div>
+
+        <!-- WORD-BY-WORD RED KARAOKE SUBTITLE BAR -->
+        <div class="subtitle-stage">
+          <div class="subtitle-words" id="subtitleKaraoke"></div>
+        </div>
+
+        <div class="chapter-strip" role="tablist">
+          <button type="button" class="ch-tab active" data-step="1" onclick="jumpToScene(1, true)">
+            <span class="n">01</span><strong>Spot Rivals</strong>
+            <span class="st-progress" id="prog1"></span>
+          </button>
+          <button type="button" class="ch-tab" data-step="2" onclick="jumpToScene(2, true)">
+            <span class="n">02</span><strong>Tap Buyers</strong>
+            <span class="st-progress" id="prog2"></span>
+          </button>
+          <button type="button" class="ch-tab" data-step="3" onclick="jumpToScene(3, true)">
+            <span class="n">03</span><strong>Warm Follow</strong>
+            <span class="st-progress" id="prog3"></span>
+          </button>
+          <button type="button" class="ch-tab" data-step="4" onclick="jumpToScene(4, true)">
+            <span class="n">04</span><strong>Close in DM</strong>
+            <span class="st-progress" id="prog4"></span>
+          </button>
+          <button type="button" class="ch-tab" data-step="5" onclick="jumpToScene(5, true)">
+            <span class="n">05</span><strong>Own Feeds</strong>
+            <span class="st-progress" id="prog5"></span>
+          </button>
+          <button type="button" class="ch-tab" data-step="6" onclick="jumpToScene(6, true)">
+            <span class="n">06</span><strong>Export &amp; Own</strong>
+            <span class="st-progress" id="prog6"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLATFORM MATRIX -->
+    <section id="matrix" class="section reveal">
+      <div class="sec-head-row">
+        <div>
+          <span class="section-eyebrow">Every App Covered</span>
+          <h2 class="section-heading">Works where your buyers already spend time.</h2>
+        </div>
+      </div>
+
+      <div class="matrix-vault">
+        <table class="matrix-grid">
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>Find Rival Leads</th>
+              <th>Auto Follow / Connect</th>
+              <th>Send Smart DMs</th>
+              <th>Reply to Comments</th>
+              <th>Publish Offers</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Instagram</td>
+              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+              <td><span class="dot-note">PHOTO / VIDEO</span></td>
+            </tr>
+            <tr>
+              <td>LinkedIn</td>
+              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+            </tr>
+            <tr>
+              <td>Facebook</td>
+              <td><span class="dot-note">PUBLIC LISTS</span></td>
+              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+              <td><span class="dot-note">--</span></td>
+              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+            </tr>
+            <tr>
+              <td>YouTube</td>
+              <td><span class="dot-note">SHORTS &amp; VIDS</span></td>
+              <td><span class="dot-note">SUBSCRIBE</span></td>
+              <td><span class="dot-note">--</span></td>
+              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+              <td><span class="dot-note">--</span></td>
+            </tr>
+            <tr>
+              <td>X / Twitter</td>
+              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+              <td><span class="dot-note">--</span></td>
+              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+            </tr>
+            <tr>
+              <td>Google Maps</td>
+              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
+              <td><span class="dot-note">PHONES &amp; MAIL</span></td>
+              <td><span class="dot-note">WEBSITES</span></td>
+              <td><span class="dot-note">REVIEWS</span></td>
+              <td><span class="dot-note">EXCEL EXPORT</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="section reveal">
+      <div class="sec-head-row">
+        <div>
+          <span class="section-eyebrow">Simple Pricing</span>
+          <h2 class="section-heading">Start free. Own forever for ₹2,500.</h2>
+        </div>
+      </div>
+
+      <div class="pricing-split">
+        <div class="price-card">
+          <div>
+            <span class="tier-label">Free Trial</span>
+            <div class="price-big">₹0</div>
+            <div class="price-sub">START FOR FREE &middot; NO CARD NEEDED</div>
+            <ul class="perk-list">
+              <li><span class="dot-yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Find competitors near your city</li>
+              <li><span class="dot-yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Preview real buyers from rival posts</li>
+              <li><span class="dot-yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Preview AI sales DMs &amp; offer posts</li>
+              <li><span class="dot-yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Upgrade anytime for ₹2,500 once</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-ghost" style="width:100%;" onclick="openLicenseModal('free')">Start for Free &rarr;</button>
+        </div>
+
+        <div class="price-card featured">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="tier-label red">Lifetime License</span>
+              <span class="mono" style="font-size:0.72rem; color:#64748b;">₹0 / MONTH</span>
+            </div>
+            <div class="price-big">₹2,500</div>
+            <div class="price-sub">ONE-TIME FOREVER FEE &middot; PER SEAT &middot; NO SUBSCRIPTION</div>
+
+            <div class="seat-box">
+              <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.74rem;">
+                <span style="color:#64748b;">TEAM SEATS</span>
+                <strong id="seatCountText" style="color:#0f172a;">1 SEAT</strong>
+              </div>
+              <input type="range" min="1" max="25" value="1" id="seatSlider" oninput="updateSeats(this.value)">
+              <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.76rem; padding-top:8px; border-top:1px solid #e2e8f0;">
+                <span style="color:#64748b;">ONE-TIME TOTAL</span>
+                <strong id="seatTotalText" style="color:#059669;">₹2,500</strong>
+              </div>
+            </div>
+
+            <ul class="perk-list" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <li><span class="dot-yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Unlimited competitor leads</li>
+              <li><span class="dot-yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Auto follow, connect &amp; DMs</li>
+              <li><span class="dot-yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>4-platform post publisher</li>
+              <li><span class="dot-yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Pause, resume &amp; Excel export</li>
+            </ul>
+          </div>
+
+          <button type="button" class="btn-stealth" style="width:100%;" onclick="openLicenseModal('lifetime')">
+            <span id="seatCtaLabel">Unlock 1 Seat Forever (₹2,500)</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="brand">
+        <img src="./stealth-logo.png" alt="Stealth AI" style="width:22px; height:22px;">
+        <span class="brand-name" style="font-size:0.84rem;">Stealth AI</span>
+      </div>
+      <span>Start free &middot; ₹2,500 one-time forever fee</span>
+    </footer>
+  </main>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="licenseModal" onclick="if(event.target===this)closeLicenseModal()">
+    <div class="modal-vault">
+      <h3 style="font-size:1.18rem; font-weight:800; color:#0f172a; margin-bottom:6px;">Start with Stealth AI</h3>
+      <p style="font-size:0.84rem; color:#64748b; margin-bottom:14px;">Choose Free Trial or ₹2,500 Lifetime Seat.</p>
+
+      <div class="plan-switch">
+        <button type="button" class="plan-opt active" id="optFree" onclick="setModalPlan('free')">FREE TRIAL (₹0)</button>
+        <button type="button" class="plan-opt" id="optLife" onclick="setModalPlan('lifetime')">FOREVER (₹2,500)</button>
+      </div>
+
+      <div class="input-wrap">
+        <input type="text" id="orderCompany" placeholder="Business or name" oninput="renderOrderSummary()">
+      </div>
+      <div class="input-wrap">
+        <input type="email" id="orderEmail" placeholder="Email" oninput="renderOrderSummary()">
+      </div>
+      <div class="input-wrap" id="modalSeatsWrap">
+        <input type="number" id="orderSeats" min="1" max="100" value="1" placeholder="Seats" oninput="renderOrderSummary()">
+      </div>
+
+      <pre class="summary-pre" id="orderSummaryPre"></pre>
+
+      <button type="button" class="btn-stealth" style="width:100%; margin-bottom:10px;" onclick="copySummary()" id="copyBtn">
+        <span>Copy Request Summary</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+      <button type="button" class="btn-ghost" style="width:100%;" onclick="closeLicenseModal()">Close</button>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
 </body>
-
 </html>
