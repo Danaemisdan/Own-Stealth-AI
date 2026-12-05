@@ -1,444 +1,249 @@
-// Stealth AI — Red + Green Light Theme Motion Explainer + Neural Voices + Red Word Karaoke Subtitles
+// Stealth AI — Red + Green Light Theme Product Bento Demo + Neural Voices + Red Word Karaoke Subtitles
 
-const SVG_DEFS = `
-  <defs>
-    <filter id="cardShadow" x="-8%" y="-12%" width="116%" height="132%">
-      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.06"/>
-    </filter>
-    <linearGradient id="reelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#334155"/>
-    </linearGradient>
-    <linearGradient id="mapBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="100%" stop-color="#f8fafc"/>
-    </linearGradient>
-  </defs>`;
-
-const STEALTH_HUB_SVG = (cx, cy, label = 'STEALTH') => `
-  <g transform="translate(${cx},${cy})">
-    <circle cx="0" cy="0" r="38" fill="rgba(220,38,38,0.06)"/>
-    <circle cx="0" cy="0" r="31" fill="#ffffff" stroke="#dc2626" stroke-width="2" filter="url(#cardShadow)"/>
-    <image href="./stealth-logo.png" x="-15" y="-20" width="30" height="30"/>
-    <text x="0" y="21" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" font-weight="800" fill="#dc2626">${label}</text>
-  </g>`;
+const STEALTH_HUB_HTML = (tag = 'STEALTH') => `
+  <div class="demo-hub-col">
+    <div class="hub-arrow">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </div>
+    <div class="hub-tile"><img src="./stealth-logo.png" alt="Stealth AI"></div>
+    <span class="hub-tag">${tag}</span>
+  </div>`;
 
 const SCENES = {
   1: {
     title: '01 / Map Competitors Locally & Worldwide',
     audio: './audio/step1.mp3',
     fallbackWords: 'Stealth finds every competitor nearby or anywhere globally straight from Google Maps—visiting their websites and collecting every social profile so your competition hands you organic growth from day one.',
-    svg: `
-      <svg class="motion-svg" viewBox="0 0 860 310" xmlns="http://www.w3.org/2000/svg">
-        ${SVG_DEFS}
-        <!-- Left Google Maps & Global Radar Frame -->
-        <g transform="translate(24,22)">
-          <rect width="346" height="266" rx="16" fill="url(#mapBg)" stroke="#e2e8f0" stroke-width="1.5" filter="url(#cardShadow)"/>
-          <!-- Subtle Map Grid -->
-          <g stroke="#e2e8f0" stroke-width="1" opacity="0.75">
-            <line x1="16" y1="74" x2="330" y2="74"/><line x1="16" y1="142" x2="330" y2="142"/><line x1="16" y1="210" x2="330" y2="210"/>
-            <line x1="86" y1="48" x2="86" y2="254"/><line x1="173" y1="48" x2="173" y2="254"/><line x1="260" y1="48" x2="260" y2="254"/>
-          </g>
-          <!-- Map Search Top Pill -->
-          <rect x="14" y="14" width="318" height="32" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
-          <circle cx="30" cy="30" r="5" fill="#dc2626"/>
-          <text x="43" y="34" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0f172a">Google Maps · Nearby &amp; Global Rivals</text>
-          <rect x="266" y="20" width="58" height="20" rx="6" fill="#ecfdf5" stroke="#6ee7b7"/>
-          <text x="295" y="33" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="800" fill="#059669">LIVE</text>
-
-          <!-- Radar Sweep Centered at (173, 158) -->
-          <circle cx="173" cy="158" r="92" fill="rgba(220,38,38,0.03)" stroke="#fecaca" stroke-width="1.3"/>
-          <circle cx="173" cy="158" r="54" fill="none" stroke="#a7f3d0" stroke-dasharray="4 4" stroke-width="1.3"/>
-          <path style="transform-origin: 173px 158px; animation: spinAnim 4.2s linear infinite;" d="M173 158 L173 66 A92 92 0 0 1 255 112 Z" fill="rgba(220,38,38,0.12)"/>
-
-          ${STEALTH_HUB_SVG(173, 158, 'STEALTH')}
-
-          <!-- Map Pin Cards -->
-          <g class="pop-card-1">
-            <circle cx="94" cy="96" r="7" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
-            <rect x="24" y="64" width="128" height="36" rx="8" fill="#ffffff" stroke="#fecaca" filter="url(#cardShadow)"/>
-            <text x="34" y="79" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#0f172a">Apex Studio · 4.2★</text>
-            <text x="34" y="92" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#059669">Website + 4 Socials</text>
-          </g>
-          <g class="pop-card-2">
-            <circle cx="258" cy="108" r="7" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
-            <rect x="206" y="72" width="126" height="36" rx="8" fill="#ffffff" stroke="#fecaca" filter="url(#cardShadow)"/>
-            <text x="216" y="87" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#0f172a">Craft Exports · 3.8★</text>
-            <text x="216" y="100" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#dc2626">IG · LI · Maps Reviews</text>
-          </g>
-          <g class="pop-card-3">
-            <circle cx="98" cy="222" r="7" fill="#059669" stroke="#ffffff" stroke-width="2"/>
-            <rect x="26" y="210" width="136" height="36" rx="8" fill="#ffffff" stroke="#a7f3d0" filter="url(#cardShadow)"/>
-            <text x="36" y="225" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#0f172a">Global Hub · London</text>
-            <text x="36" y="238" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#059669">28K Rival Followers</text>
-          </g>
-        </g>
-
-        <!-- Streams from Radar to Extracted Intelligence -->
-        <path class="stream-dash" d="M 374 96 C 420 96, 434 72, 488 72" stroke="#dc2626" stroke-width="2" fill="none"/>
-        <path class="stream-dash" d="M 374 155 L 488 155" stroke="#059669" stroke-width="2" fill="none"/>
-        <path class="stream-dash" d="M 374 214 C 420 214, 434 238, 488 238" stroke="#059669" stroke-width="2" fill="none"/>
-
-        <g transform="translate(494,38)">
-          <g class="pop-card-2">
-            <rect width="342" height="68" rx="13" fill="#ffffff" stroke="#fecaca" filter="url(#cardShadow)"/>
-            <circle cx="32" cy="34" r="15" fill="#fef2f2" stroke="#fecaca"/>
-            <text x="32" y="38" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800" fill="#dc2626">01</text>
-            <text x="58" y="30" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">Google Maps Discovery</text>
-            <text x="58" y="48" font-family="Inter, sans-serif" font-size="11" fill="#64748b">Finds local &amp; global competitors by niche</text>
-          </g>
-        </g>
-        <g transform="translate(494,121)">
-          <g class="pop-card-3">
-            <rect width="342" height="68" rx="13" fill="#ffffff" stroke="#e2e8f0" filter="url(#cardShadow)"/>
-            <circle cx="32" cy="34" r="15" fill="#ecfdf5" stroke="#a7f3d0"/>
-            <text x="32" y="38" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800" fill="#059669">02</text>
-            <text x="58" y="30" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">Websites + Every Social Found</text>
-            <text x="58" y="48" font-family="Inter, sans-serif" font-size="11" fill="#64748b">Pulls phones, emails, IG, LinkedIn, FB &amp; YT</text>
-          </g>
-        </g>
-        <g transform="translate(494,204)">
-          <g class="pop-card-4">
-            <rect width="342" height="68" rx="13" fill="#ecfdf5" stroke="#6ee7b7" filter="url(#cardShadow)"/>
-            <circle cx="32" cy="34" r="15" fill="#059669"/>
-            <text x="32" y="38" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800" fill="#ffffff">03</text>
-            <text x="58" y="30" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#065f46">24 Competitors Mapped</text>
-            <text x="58" y="48" font-family="Inter, sans-serif" font-size="11" fill="#047857">Organic growth pipeline ready &rarr;</text>
-          </g>
-        </g>
-      </svg>`
+    html: `
+      <div class="demo-bento">
+        <div class="ui-card red-tint pop-card-1">
+          <div class="ui-head">
+            <div class="ui-brand">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Google Maps · Global &amp; Local</span>
+            </div>
+            <span class="ui-pill green">24 FOUND</span>
+          </div>
+          <div class="ui-list">
+            <div class="ui-row red">
+              <div class="ui-row-left">
+                <span class="ui-ava red">AS</span>
+                <div><div class="ui-row-title">Apex Studio · 4.2★</div><div class="ui-row-meta">apexstudio.in · IG, LI, FB, X</div></div>
+              </div>
+              <span class="ui-pill slate">LOCAL</span>
+            </div>
+            <div class="ui-row">
+              <div class="ui-row-left">
+                <span class="ui-ava slate">CE</span>
+                <div><div class="ui-row-title">Craft Exports · 3.8★</div><div class="ui-row-meta">craftexports.co · 312 Reviews</div></div>
+              </div>
+              <span class="ui-pill amber">REVIEWS</span>
+            </div>
+            <div class="ui-row green">
+              <div class="ui-row-left">
+                <span class="ui-ava green">VG</span>
+                <div><div class="ui-row-title">Vibe Global · London</div><div class="ui-row-meta">28,400 followers mapped</div></div>
+              </div>
+              <span class="ui-pill green">GLOBAL</span>
+            </div>
+          </div>
+        </div>
+        ${STEALTH_HUB_HTML('SCANS')}
+        <div class="ui-stack">
+          <div class="ui-mini-card pop-card-2">
+            <span class="ui-step-badge red">01</span>
+            <div><div class="ui-row-title">Google Maps Radar</div><div class="ui-row-meta">Finds nearby &amp; global competitors by niche</div></div>
+          </div>
+          <div class="ui-mini-card pop-card-3">
+            <span class="ui-step-badge green">02</span>
+            <div><div class="ui-row-title">Websites + All Socials Extracted</div><div class="ui-row-meta">Pulls phones, emails, IG, LinkedIn, FB &amp; YouTube</div></div>
+          </div>
+          <div class="ui-mini-card green pop-card-4">
+            <span class="ui-step-badge solid-green">03</span>
+            <div><div class="ui-row-title">Organic Pipeline Ready</div><div class="ui-row-meta">Turns rival audiences into your warm buyers</div></div>
+          </div>
+        </div>
+      </div>`
   },
   2: {
     title: '02 / Pull Followers, Comments & Competitor Reviews',
     audio: './audio/step2.mp3',
     fallbackWords: 'Look inside every competitor’s ecosystem. Stealth pulls their followers, hidden reel likers, interested commenters, and even their customer reviews—showing you exactly where rivals are stronger or falling short.',
-    svg: `
-      <svg class="motion-svg" viewBox="0 0 860 310" xmlns="http://www.w3.org/2000/svg">
-        ${SVG_DEFS}
-        <!-- Left Enriched Competitor Signal Card -->
-        <g transform="translate(20,18)">
-          <rect width="318" height="274" rx="16" fill="#ffffff" stroke="#fecaca" stroke-width="1.5" filter="url(#cardShadow)"/>
-          <!-- Header -->
-          <circle cx="30" cy="28" r="12" fill="#dc2626"/>
-          <text x="30" y="32" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="800" fill="#fff">CP</text>
-          <text x="48" y="32" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0f172a">@competitor_page</text>
-          <rect x="218" y="18" width="84" height="20" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
-          <text x="260" y="31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#475569">IG + MAPS</text>
-
-          <!-- Styled Mini Reel Preview Card -->
-          <rect x="16" y="50" width="124" height="148" rx="11" fill="url(#reelGrad)"/>
-          <rect x="24" y="58" width="60" height="16" rx="5" fill="rgba(255,255,255,0.16)"/>
-          <text x="54" y="69" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#ffffff">14.2K VIEWS</text>
-          <circle cx="78" cy="118" r="20" fill="rgba(255,255,255,0.94)"/>
-          <polygon points="73,110 73,126 88,118" fill="#dc2626"/>
-          <!-- Comment Quote Chip inside Reel -->
-          <rect x="22" y="158" width="112" height="32" rx="7" fill="rgba(255,255,255,0.95)"/>
-          <text x="28" y="171" font-family="Inter, sans-serif" font-size="8.5" font-weight="800" fill="#0f172a">"Price &amp; bulk quote?"</text>
-          <text x="28" y="183" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#dc2626">312 comments live</text>
-
-          <!-- 3 Competitor Signals Right Sub-column -->
-          <g transform="translate(150,50)">
-            <g class="pop-card-1">
-              <rect width="152" height="44" rx="9" fill="#fef2f2" stroke="#fecaca"/>
-              <text x="10" y="17" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="800" fill="#dc2626">FOLLOWERS + LIKERS</text>
-              <text x="10" y="33" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#0f172a">1,420 hidden buyers</text>
-            </g>
-          </g>
-          <g transform="translate(150,102)">
-            <g class="pop-card-2">
-              <rect width="152" height="44" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>
-              <text x="10" y="17" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="800" fill="#059669">INTERESTED COMMENTS</text>
-              <text x="10" y="33" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" fill="#0f172a">312 price askers</text>
-            </g>
-          </g>
-          <g transform="translate(150,154)">
-            <g class="pop-card-3">
-              <rect width="152" height="44" rx="9" fill="#fffbeb" stroke="#fde68a"/>
-              <text x="10" y="17" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="800" fill="#b45309">RIVAL REVIEWS · 3.4★</text>
-              <text x="10" y="33" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#78350f">"Slow reply &amp; late"</text>
-            </g>
-          </g>
-
-          <!-- Bottom Liker Engagement Bar -->
-          <path d="M26 226c-4-4-9-1-9 4 0 5 9 10 9 10s9-5 9-10c0-5-5-7-9-4z" fill="#dc2626"/>
-          <text x="42" y="232" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#334155">Liked by raj &amp;</text>
-          <rect x="118" y="218" width="60" height="22" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>
-          <text x="148" y="233" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" fill="#dc2626">others</text>
-          <text x="16" y="258" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#64748b">Extracts followers, likers &amp; review gaps together</text>
-
-          <g transform="translate(88,162)">
-            <g class="cursor-tap">
-              <polygon points="0,0 0,18 4.5,13.5 9,21.5 11.5,20 7,12 14,12" fill="#0f172a" stroke="#ffffff" stroke-width="1.4"/>
-            </g>
-          </g>
-        </g>
-
-        <!-- Flow Streams + Hub -->
-        <path class="stream-dash" d="M 342 155 L 386 155" stroke="#dc2626" stroke-width="2.2" fill="none"/>
-        ${STEALTH_HUB_SVG(422, 155, 'EXTRACTS')}
-        <path class="stream-dash" d="M 458 155 L 496 155" stroke="#059669" stroke-width="2.2" fill="none"/>
-
-        <!-- Right Organic Buyer Pipeline -->
-        <g transform="translate(500,18)">
-          <rect width="340" height="274" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.6" filter="url(#cardShadow)"/>
-          <text x="20" y="30" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" fill="#059669">ORGANIC BUYER PIPELINE</text>
-          <rect x="220" y="16" width="102" height="20" rx="6" fill="#ecfdf5" stroke="#6ee7b7"/>
-          <text x="271" y="29" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="800" fill="#065f46">RIVAL INTEL</text>
-
-          <text x="20" y="70" font-family="Inter, sans-serif" font-size="34" font-weight="800" fill="#0f172a">2,595 Leads</text>
-          <text x="20" y="90" font-family="Inter, sans-serif" font-size="11" fill="#64748b">Ranked by intent, comments &amp; competitor weaknesses</text>
-
-          <g transform="translate(18,108)">
-            <g class="pop-card-1">
-              <rect width="304" height="46" rx="10" fill="#fef2f2" stroke="#fecaca"/>
-              <circle cx="22" cy="23" r="12" fill="#dc2626"/><text x="22" y="27" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="800" fill="#fff">AK</text>
-              <text x="42" y="20" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#0f172a">@arjun_garments</text>
-              <text x="42" y="35" font-family="Inter, sans-serif" font-size="9.5" fill="#64748b">Commented "Price?" on Reel</text>
-              <text x="292" y="26" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="800" fill="#dc2626">HOT INTENT</text>
-            </g>
-          </g>
-          <g transform="translate(18,162)">
-            <g class="pop-card-2">
-              <rect width="304" height="46" rx="10" fill="#ecfdf5" stroke="#a7f3d0"/>
-              <circle cx="22" cy="23" r="12" fill="#059669"/><text x="22" y="27" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="800" fill="#fff">ME</text>
-              <text x="42" y="20" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#065f46">@mehta_exports</text>
-              <text x="42" y="35" font-family="Inter, sans-serif" font-size="9.5" fill="#047857">Rival follower + post liker</text>
-              <text x="292" y="26" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="800" fill="#059669">SAVED ✓</text>
-            </g>
-          </g>
-          <g transform="translate(18,216)">
-            <g class="pop-card-3">
-              <rect width="304" height="46" rx="10" fill="#fffbeb" stroke="#fde68a"/>
-              <circle cx="22" cy="23" r="12" fill="#b45309"/><text x="22" y="27" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="800" fill="#fff">PK</text>
-              <text x="42" y="20" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#78350f">Priya K. · 2★ Rival Review</text>
-              <text x="42" y="35" font-family="Inter, sans-serif" font-size="9.5" fill="#92400e">"Rival took 2 weeks to reply"</text>
-              <text x="292" y="26" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="800" fill="#b45309">WIN-OVER</text>
-            </g>
-          </g>
-        </g>
-      </svg>`
+    html: `
+      <div class="demo-bento">
+        <div class="ui-card red-tint pop-card-1">
+          <div class="ui-head">
+            <div class="ui-brand"><span class="ui-ava red">CP</span><span>@competitor_page</span></div>
+            <span class="ui-pill slate">IG + MAPS</span>
+          </div>
+          <div class="reel-split">
+            <div class="reel-thumb">
+              <span class="ui-pill slate" style="align-self:flex-start;background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.2);">REEL · 14.2K</span>
+              <div class="reel-play"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></div>
+              <div class="reel-quote">"Price &amp; bulk quote?"</div>
+            </div>
+            <div class="ui-stack" style="gap:7px;">
+              <div class="ui-row red" style="padding:7px 10px;">
+                <div><div class="ui-row-meta" style="color:#dc2626;font-weight:700;">FOLLOWERS + LIKERS</div><div class="ui-row-title">1,420 hidden buyers</div></div>
+              </div>
+              <div class="ui-row" style="padding:7px 10px;">
+                <div><div class="ui-row-meta" style="color:#059669;font-weight:700;">INTERESTED COMMENTS</div><div class="ui-row-title">312 price askers</div></div>
+              </div>
+              <div class="ui-row amber" style="padding:7px 10px;">
+                <div><div class="ui-row-meta" style="color:#b45309;font-weight:700;">RIVAL REVIEWS · 3.4★</div><div class="ui-row-title">"Slow reply &amp; delays"</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="reel-likers">
+            <span>Liked by <strong>raj</strong> &amp; <span class="ui-pill red">others</span></span>
+            <span class="ui-row-meta">Reviews + engagement extracted</span>
+          </div>
+        </div>
+        ${STEALTH_HUB_HTML('EXTRACTS')}
+        <div class="ui-card emerald-tint pop-card-2">
+          <div class="ui-head" style="margin-bottom:6px;">
+            <span class="ui-row-meta" style="color:#059669;font-weight:800;font-family:var(--font-mono);letter-spacing:.05em;">ORGANIC BUYER PIPELINE</span>
+            <span class="ui-pill green">RIVAL INTEL</span>
+          </div>
+          <div class="ui-kpi">2,595 Leads</div>
+          <div class="ui-sub">Ranked by intent, comments &amp; rival review weaknesses</div>
+          <div class="ui-list">
+            <div class="ui-row red pop-card-2">
+              <div class="ui-row-left"><span class="ui-ava red">AK</span><div><div class="ui-row-title">@arjun_garments</div><div class="ui-row-meta">Asked "Price?" on Reel</div></div></div>
+              <span class="ui-pill red">HOT INTENT</span>
+            </div>
+            <div class="ui-row green pop-card-3">
+              <div class="ui-row-left"><span class="ui-ava green">ME</span><div><div class="ui-row-title">@mehta_exports</div><div class="ui-row-meta">Rival follower + post liker</div></div></div>
+              <span class="ui-pill green">SAVED</span>
+            </div>
+            <div class="ui-row amber pop-card-4">
+              <div class="ui-row-left"><span class="ui-ava amber">PK</span><div><div class="ui-row-title">Priya K. · 2★ Rival Review</div><div class="ui-row-meta">"Rival took 2 weeks to reply"</div></div></div>
+              <span class="ui-pill amber">WIN-OVER</span>
+            </div>
+          </div>
+        </div>
+      </div>`
   },
   3: {
     title: '03 / Warm Them Up Calmly Before Pitching',
     audio: './audio/step3.mp3',
     fallbackWords: 'Nobody replies to cold outbound spam. Because Stealth knows who follows your rival, what they asked, and why competitors let them down, it warms them up quietly in your own Chrome browser at human speed.',
-    svg: `
-      <svg class="motion-svg" viewBox="0 0 860 310" xmlns="http://www.w3.org/2000/svg">
-        ${SVG_DEFS}
-        ${STEALTH_HUB_SVG(115, 130, 'WARMS UP')}
-        <g transform="translate(26,186)">
-          <rect width="178" height="72" rx="12" fill="#ffffff" stroke="#e2e8f0" filter="url(#cardShadow)"/>
-          <circle cx="22" cy="24" r="5" fill="#059669" class="pulse-dot"/>
-          <text x="34" y="28" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="800" fill="#059669">YOUR CHROME</text>
-          <text x="16" y="47" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#0f172a">Calm human pacing</text>
-          <text x="16" y="61" font-family="Inter, sans-serif" font-size="9.5" fill="#64748b">Zero cold blast bots</text>
-        </g>
-
-        <path class="stream-dash" d="M 155 130 C 198 130, 206 66, 250 66" stroke="#dc2626" stroke-width="2" fill="none"/>
-        <path class="stream-dash" d="M 155 130 C 198 130, 206 154, 250 154" stroke="#059669" stroke-width="2" fill="none"/>
-        <path class="stream-dash" d="M 155 130 C 198 130, 206 240, 250 240" stroke="#059669" stroke-width="2" fill="none"/>
-
-        <g transform="translate(254,30)">
-          <g transform="translate(0,0)">
-            <g class="pop-card-1">
-              <rect width="578" height="70" rx="13" fill="#ffffff" stroke="#fecaca" stroke-width="1.4" filter="url(#cardShadow)"/>
-              <circle cx="36" cy="35" r="17" fill="#dc2626"/><text x="36" y="39" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#fff">AK</text>
-              <text x="66" y="30" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#0f172a">@arjun_garments · Follower &amp; Reel Commenter</text>
-              <text x="66" y="49" font-family="Inter, sans-serif" font-size="11" fill="#64748b">Asked price on @competitor_page &rarr; followed from your feed</text>
-              <rect x="454" y="20" width="106" height="30" rx="8" fill="#dc2626"/>
-              <text x="507" y="39" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" fill="#ffffff">FOLLOWED ✓</text>
-            </g>
-          </g>
-
-          <g transform="translate(0,88)">
-            <g class="pop-card-2">
-              <rect width="578" height="70" rx="13" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5" filter="url(#cardShadow)"/>
-              <circle cx="36" cy="35" r="17" fill="#059669"/><text x="36" y="39" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#fff">VR</text>
-              <text x="66" y="30" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#0f172a">Vikram Rao · 2★ Rival Reviewer (Google Maps)</text>
-              <text x="66" y="49" font-family="Inter, sans-serif" font-size="11" fill="#64748b">Context: Disappointed with slow rival turnaround &rarr; profile warmed</text>
-              <rect x="444" y="20" width="114" height="30" rx="8" fill="#ecfdf5" stroke="#059669"/>
-              <text x="501" y="39" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" fill="#059669">WARMED ✓</text>
-            </g>
-          </g>
-
-          <g transform="translate(0,176)">
-            <g class="pop-card-3">
-              <rect width="578" height="70" rx="13" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" filter="url(#cardShadow)"/>
-              <circle cx="36" cy="35" r="17" fill="#0f172a"/><text x="36" y="39" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#fff">ST</text>
-              <text x="66" y="30" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#0f172a">Natural Human Delays Built In</text>
-              <text x="66" y="49" font-family="Inter, sans-serif" font-size="11" fill="#64748b">They see your brand organically before any DM lands</text>
-              <rect x="378" y="29" width="180" height="12" rx="6" fill="#e2e8f0"/>
-              <rect class="bar-fill" x="378" y="29" width="144" height="12" rx="6" fill="#059669"/>
-            </g>
-          </g>
-        </g>
-      </svg>`
+    html: `
+      <div class="demo-bento two-col">
+        <div class="ui-card subtle pop-card-1">
+          <div class="ui-head">
+            <div class="ui-brand"><img src="./stealth-logo.png" alt="" width="22" height="22"><span>Your Chrome Browser</span></div>
+            <span class="ui-pill green">HUMAN SPEED</span>
+          </div>
+          <div class="ui-row-title" style="font-size:0.95rem;margin-bottom:6px;">Zero cold blast bots. 100% calm warm-up.</div>
+          <div class="ui-sub">Runs in your own signed-in session using context from rival followers, comments &amp; reviews so prospects notice you naturally.</div>
+          <div class="trust-track"><div class="trust-fill"></div></div>
+          <div class="ui-row-meta" style="margin-top:6px;">Account Trust Shield · Natural timing active</div>
+        </div>
+        <div class="ui-stack">
+          <div class="ui-row red pop-card-2" style="padding:12px 14px;">
+            <div class="ui-row-left"><span class="ui-ava red">AK</span><div><div class="ui-row-title">@arjun_garments · Reel Commenter</div><div class="ui-row-meta">Followed cleanly from your account</div></div></div>
+            <span class="ui-pill red">FOLLOWED ✓</span>
+          </div>
+          <div class="ui-row green pop-card-3" style="padding:12px 14px;">
+            <div class="ui-row-left"><span class="ui-ava green">VR</span><div><div class="ui-row-title">Vikram Rao · 2★ Rival Reviewer</div><div class="ui-row-meta">Warmed after slow rival support note</div></div></div>
+            <span class="ui-pill green">WARMED ✓</span>
+          </div>
+          <div class="ui-row pop-card-4" style="padding:12px 14px;">
+            <div class="ui-row-left"><span class="ui-ava slate">ST</span><div><div class="ui-row-title">Calm Delays Built In</div><div class="ui-row-meta">They recognize your name before any DM</div></div></div>
+            <span class="ui-pill slate">PROTECTED</span>
+          </div>
+        </div>
+      </div>`
   },
   4: {
     title: '04 / Win Buyers Over With Context-Aware DMs',
     audio: './audio/step4.mp3',
     fallbackWords: 'The second a prospect asks a competitor for pricing—or leaves a review complaining about delays or poor support—Stealth sends a warm, personal message tailored to what they need, turning rival leads into your sales.',
-    svg: `
-      <svg class="motion-svg" viewBox="0 0 860 310" xmlns="http://www.w3.org/2000/svg">
-        ${SVG_DEFS}
-        <!-- Left Dual Competitor Triggers -->
-        <g transform="translate(24,34)">
-          <g class="pop-card-1">
-            <rect width="272" height="106" rx="14" fill="#ffffff" stroke="#fecaca" stroke-width="1.6" filter="url(#cardShadow)"/>
-            <text x="18" y="26" font-family="JetBrains Mono, monospace" font-size="9" font-weight="800" fill="#dc2626">ASKED ON RIVAL POST</text>
-            <text x="18" y="54" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#0f172a">"Price &amp; delivery time?"</text>
-            <text x="18" y="80" font-family="Inter, sans-serif" font-size="11" fill="#64748b">@rahul_traders · Commented 2m ago</text>
-          </g>
-        </g>
-
-        <g transform="translate(24,162)">
-          <g class="pop-card-2">
-            <rect width="272" height="112" rx="14" fill="#fffbeb" stroke="#fde68a" stroke-width="1.6" filter="url(#cardShadow)"/>
-            <text x="18" y="26" font-family="JetBrains Mono, monospace" font-size="9" font-weight="800" fill="#b45309">RIVAL REVIEW GAP · 2★</text>
-            <text x="18" y="54" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#78350f">"Delayed 10 days, no reply"</text>
-            <text x="18" y="80" font-family="Inter, sans-serif" font-size="11" fill="#92400e">Stealth solves their exact complaint</text>
-          </g>
-        </g>
-
-        <path class="stream-dash" d="M 302 88 C 344 88, 344 155, 384 155" stroke="#dc2626" stroke-width="2.2" fill="none"/>
-        <path class="stream-dash" d="M 302 218 C 344 218, 344 155, 384 155" stroke="#d97706" stroke-width="2.2" fill="none"/>
-        ${STEALTH_HUB_SVG(418, 155, 'WARM DM')}
-        <path class="stream-dash" d="M 454 155 L 502 155" stroke="#059669" stroke-width="2.4" fill="none"/>
-
-        <g transform="translate(506,26)">
-          <g class="pop-card-3">
-            <rect width="330" height="148" rx="15" fill="#0f172a" filter="url(#cardShadow)"/>
-            <text x="20" y="28" font-family="JetBrains Mono, monospace" font-size="9" font-weight="800" fill="#34d399">SENT BY STEALTH · WARM CONTEXT ✓</text>
-            <text x="20" y="56" font-family="Inter, sans-serif" font-size="12" fill="#f8fafc">"Hey Rahul — saw your question &amp; note</text>
-            <text x="20" y="76" font-family="Inter, sans-serif" font-size="12" fill="#f8fafc">about slow rival replies. We guarantee</text>
-            <text x="20" y="96" font-family="Inter, sans-serif" font-size="12" fill="#f8fafc">48h dispatch &amp; direct WhatsApp updates.</text>
-            <text x="20" y="116" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Want me to send our catalog?"</text>
-          </g>
-        </g>
-
-        <g transform="translate(506,192)">
-          <g class="pop-card-4">
-            <g class="float-bob">
-              <rect width="330" height="86" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="1.6" filter="url(#cardShadow)"/>
-              <text x="20" y="28" font-family="JetBrains Mono, monospace" font-size="9" font-weight="800" fill="#059669">WARM BUYER REPLIED</text>
-              <text x="20" y="52" font-family="Inter, sans-serif" font-size="13.5" font-weight="800" fill="#065f46">"Yes! Already done waiting on them</text>
-              <text x="20" y="70" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#047857">&mdash; send pricing on WhatsApp."</text>
-            </g>
-          </g>
-        </g>
-      </svg>`
+    html: `
+      <div class="demo-bento">
+        <div class="ui-stack">
+          <div class="ui-card red-tint pop-card-1">
+            <div class="ui-head" style="margin-bottom:6px;"><span class="ui-pill red">ASKED ON RIVAL POST</span></div>
+            <div class="ui-row-title" style="font-size:0.95rem;">"Price &amp; delivery time?"</div>
+            <div class="ui-row-meta">@rahul_traders · Commented 2m ago</div>
+          </div>
+          <div class="ui-card pop-card-2" style="background:#fffbeb;border-color:#fde68a;">
+            <div class="ui-head" style="margin-bottom:6px;"><span class="ui-pill amber">RIVAL REVIEW GAP · 2★</span></div>
+            <div class="ui-row-title" style="font-size:0.92rem;color:#78350f;">"Delayed 10 days, no reply"</div>
+            <div class="ui-row-meta" style="color:#92400e;">Stealth addresses their exact pain point</div>
+          </div>
+        </div>
+        ${STEALTH_HUB_HTML('WARM DM')}
+        <div class="ui-stack">
+          <div class="ui-card dark pop-card-3">
+            <div class="ui-head" style="margin-bottom:8px;"><span class="ui-pill green" style="background:rgba(52,211,153,0.14);color:#34d399;border-color:rgba(52,211,153,0.3);">SENT BY STEALTH · WARM CONTEXT</span></div>
+            <div style="font-size:0.82rem;line-height:1.5;color:#e2e8f0;">"Hey Rahul — saw your question and note on slow rival replies. We guarantee 48h dispatch and direct WhatsApp updates. Want our catalog?"</div>
+          </div>
+          <div class="ui-card emerald-tint pop-card-4">
+            <div class="ui-head" style="margin-bottom:4px;"><span class="ui-pill green">WARM BUYER REPLIED</span></div>
+            <div class="ui-row-title" style="font-size:0.9rem;color:#065f46;">"Yes! Done waiting on them — send pricing on WhatsApp."</div>
+          </div>
+        </div>
+      </div>`
   },
   5: {
     title: '05 / Stay Top-of-Mind Across Every Feed',
     audio: './audio/step5.mp3',
     fallbackWords: 'Once warmed buyers recognize your name, Stealth shares your offers, proof, and reels across Instagram, LinkedIn, Facebook, and X—compounding organic growth straight from your competitors’ market.',
-    svg: `
-      <svg class="motion-svg" viewBox="0 0 860 310" xmlns="http://www.w3.org/2000/svg">
-        ${SVG_DEFS}
-        <g transform="translate(26,30)">
-          <g class="float-bob">
-            <rect width="234" height="248" rx="16" fill="#ffffff" stroke="#fecaca" stroke-width="1.8" filter="url(#cardShadow)"/>
-            <rect x="16" y="16" width="202" height="122" rx="11" fill="#fef2f2" stroke="#fecaca"/>
-            <text x="117" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="800" fill="#dc2626">ORGANIC PROOF POST</text>
-            <text x="117" y="80" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#991b1b">48h Delivery Promise</text>
-            <text x="117" y="100" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#dc2626">Backed by 4.9★ Buyer Reviews</text>
-            <rect x="16" y="152" width="160" height="9" rx="4.5" fill="#cbd5e1"/>
-            <rect x="16" y="170" width="122" height="9" rx="4.5" fill="#e2e8f0"/>
-            <rect x="16" y="198" width="202" height="32" rx="8" fill="#dc2626"/>
-            <text x="117" y="218" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" fill="#ffffff">AUTO-PUBLISHED &rarr;</text>
-          </g>
-        </g>
-
-        <path class="stream-dash" d="M 266 154 L 318 154" stroke="#dc2626" stroke-width="2.2" fill="none"/>
-        ${STEALTH_HUB_SVG(354, 154, 'PUBLISHES')}
-        <path class="stream-dash" d="M 390 154 C 420 154, 430 82, 468 82" stroke="#059669" stroke-width="2" fill="none"/>
-        <path class="stream-dash" d="M 390 154 C 420 154, 430 222, 468 222" stroke="#059669" stroke-width="2" fill="none"/>
-
-        <g transform="translate(474,24)">
-          <g class="pop-card-1">
-            <rect width="176" height="120" rx="14" fill="#ffffff" stroke="#cbd5e1" filter="url(#cardShadow)"/>
-            <text x="18" y="30" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#0f172a">Instagram</text>
-            <text x="18" y="52" font-family="Inter, sans-serif" font-size="11" fill="#64748b">Reels for rival likers</text>
-            <rect x="18" y="76" width="90" height="24" rx="7" fill="#ecfdf5" stroke="#a7f3d0"/>
-            <text x="63" y="92" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="800" fill="#059669">LIVE ✓</text>
-          </g>
-        </g>
-        <g transform="translate(664,24)">
-          <g class="pop-card-2">
-            <rect width="176" height="120" rx="14" fill="#ffffff" stroke="#cbd5e1" filter="url(#cardShadow)"/>
-            <text x="18" y="30" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#0f172a">LinkedIn</text>
-            <text x="18" y="52" font-family="Inter, sans-serif" font-size="11" fill="#64748b">Targeted B2B buyers</text>
-            <rect x="18" y="76" width="90" height="24" rx="7" fill="#ecfdf5" stroke="#a7f3d0"/>
-            <text x="63" y="92" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="800" fill="#059669">LIVE ✓</text>
-          </g>
-        </g>
-        <g transform="translate(474,162)">
-          <g class="pop-card-3">
-            <rect width="176" height="120" rx="14" fill="#ffffff" stroke="#cbd5e1" filter="url(#cardShadow)"/>
-            <text x="18" y="30" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#0f172a">Facebook</text>
-            <text x="18" y="52" font-family="Inter, sans-serif" font-size="11" fill="#64748b">Pages &amp; local buyers</text>
-            <rect x="18" y="76" width="90" height="24" rx="7" fill="#ecfdf5" stroke="#a7f3d0"/>
-            <text x="63" y="92" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="800" fill="#059669">LIVE ✓</text>
-          </g>
-        </g>
-        <g transform="translate(664,162)">
-          <g class="pop-card-4">
-            <rect width="176" height="120" rx="14" fill="#ffffff" stroke="#cbd5e1" filter="url(#cardShadow)"/>
-            <text x="18" y="30" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#0f172a">X / Twitter</text>
-            <text x="18" y="52" font-family="Inter, sans-serif" font-size="11" fill="#64748b">Auto-posted in seconds</text>
-            <rect x="18" y="76" width="90" height="24" rx="7" fill="#ecfdf5" stroke="#a7f3d0"/>
-            <text x="63" y="92" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="800" fill="#059669">LIVE ✓</text>
-          </g>
-        </g>
-      </svg>`
+    html: `
+      <div class="demo-bento">
+        <div class="ui-card red-tint pop-card-1">
+          <div class="ui-head"><span class="ui-pill red">ORGANIC PROOF POST</span><span class="ui-pill slate">4.9★</span></div>
+          <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:16px 14px;text-align:center;margin-bottom:12px;">
+            <div style="font-size:0.95rem;font-weight:800;color:#991b1b;">48h Dispatch Guarantee</div>
+            <div style="font-size:0.74rem;color:#dc2626;margin-top:3px;">Backed by verified customer reviews</div>
+          </div>
+          <div style="background:#dc2626;color:#fff;text-align:center;padding:8px 12px;border-radius:8px;font-family:var(--font-mono);font-size:0.72rem;font-weight:800;">AUTO-PUBLISHED ACROSS 4 FEEDS &rarr;</div>
+        </div>
+        ${STEALTH_HUB_HTML('PUBLISHES')}
+        <div class="feed-grid-2x2">
+          <div class="ui-card pop-card-1" style="padding:13px;"><div class="ui-row-title" style="font-size:0.92rem;">Instagram</div><div class="ui-row-meta" style="margin:3px 0 8px;">Reels to rival likers</div><span class="ui-pill green">LIVE ✓</span></div>
+          <div class="ui-card pop-card-2" style="padding:13px;"><div class="ui-row-title" style="font-size:0.92rem;">LinkedIn</div><div class="ui-row-meta" style="margin:3px 0 8px;">Targeted B2B buyers</div><span class="ui-pill green">LIVE ✓</span></div>
+          <div class="ui-card pop-card-3" style="padding:13px;"><div class="ui-row-title" style="font-size:0.92rem;">Facebook</div><div class="ui-row-meta" style="margin:3px 0 8px;">Pages &amp; local groups</div><span class="ui-pill green">LIVE ✓</span></div>
+          <div class="ui-card pop-card-4" style="padding:13px;"><div class="ui-row-title" style="font-size:0.92rem;">X / Twitter</div><div class="ui-row-meta" style="margin:3px 0 8px;">Threads in seconds</div><span class="ui-pill green">LIVE ✓</span></div>
+        </div>
+      </div>`
   },
   6: {
     title: '06 / Own Every Lead Locally For ₹2,500 Once',
     audio: './audio/step6.mp3',
     fallbackWords: 'Download your entire enriched buyer list to Excel in one click, pause or resume anytime on your own computer, and grow organically from competition with zero monthly fees. Start free—or own Stealth forever for twenty-five hundred rupees once.',
-    svg: `
-      <svg class="motion-svg" viewBox="0 0 860 310" xmlns="http://www.w3.org/2000/svg">
-        ${SVG_DEFS}
-        <g transform="translate(28,32)">
-          <g class="pop-card-1">
-            <rect width="348" height="246" rx="16" fill="#ffffff" stroke="#fecaca" stroke-width="1.6" filter="url(#cardShadow)"/>
-            <image href="./stealth-logo.png" x="24" y="22" width="24" height="24"/>
-            <text x="56" y="38" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800" fill="#dc2626">ORGANIC GROWTH FOREVER</text>
-            <text x="24" y="78" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#94a3b8" text-decoration="line-through">Monthly SaaS Bots: ₹25,000 / mo</text>
-            <rect x="24" y="98" width="300" height="122" rx="13" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
-            <text x="42" y="146" font-family="Inter, sans-serif" font-size="38" font-weight="800" fill="#0f172a">₹2,500</text>
-            <text x="42" y="174" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="800" fill="#059669">ONE-TIME FOREVER · START FREE ₹0</text>
-            <text x="42" y="198" font-family="Inter, sans-serif" font-size="11" fill="#047857">Runs locally · Zero recurring subscriptions</text>
-          </g>
-        </g>
-
-        <g transform="translate(404,32)">
-          <g class="pop-card-2">
-            <rect width="428" height="132" rx="15" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#cardShadow)"/>
-            <text x="22" y="28" font-family="JetBrains Mono, monospace" font-size="9" font-weight="800" fill="#059669">1-CLICK EXCEL EXPORT · BUYERS_LIST.XLSX</text>
-            <line x1="22" y1="42" x2="406" y2="42" stroke="#e2e8f0"/>
-            <text x="22" y="62" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0f172a">@arjun_garments</text>
-            <text x="172" y="62" font-family="Inter, sans-serif" font-size="10.5" fill="#64748b">Asked price</text>
-            <text x="310" y="62" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" fill="#dc2626">WARM DM SENT</text>
-            <line x1="22" y1="74" x2="406" y2="74" stroke="#f1f5f9"/>
-            <text x="22" y="94" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0f172a">Priya K.</text>
-            <text x="172" y="94" font-family="Inter, sans-serif" font-size="10.5" fill="#64748b">2★ Rival Review</text>
-            <text x="310" y="94" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" fill="#059669">REPLIED ✓</text>
-            <line x1="22" y1="106" x2="406" y2="106" stroke="#f1f5f9"/>
-          </g>
-        </g>
-
-        <g transform="translate(404,180)">
-          <g class="pop-card-3">
-            <g class="float-bob">
-              <rect width="428" height="98" rx="15" fill="#0f172a" filter="url(#cardShadow)"/>
-              <text x="22" y="34" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" fill="#34d399">PAUSE &amp; RESUME ANYTIME</text>
-              <text x="22" y="62" font-family="Inter, sans-serif" font-size="15.5" font-weight="800" fill="#ffffff">Export Full Sheet &amp; Keep Every Lead &darr;</text>
-              <text x="22" y="81" font-family="Inter, sans-serif" font-size="11" fill="#94a3b8">Competes organically without cold spam bots</text>
-            </g>
-          </g>
-        </g>
-      </svg>`
+    html: `
+      <div class="demo-bento two-col">
+        <div class="ui-card red-tint pop-card-1">
+          <div class="ui-head">
+            <div class="ui-brand"><img src="./stealth-logo.png" alt="" width="22" height="22"><span>Organic Growth Forever</span></div>
+          </div>
+          <div class="ui-row-meta" style="text-decoration:line-through;margin-bottom:8px;">Monthly SaaS Bots: ₹25,000 / mo</div>
+          <div style="background:#ecfdf5;border:1.5px solid #059669;border-radius:12px;padding:16px;">
+            <div class="ui-kpi" style="font-size:2.1rem;">₹2,500</div>
+            <div style="font-family:var(--font-mono);font-size:0.68rem;font-weight:800;color:#059669;">ONE-TIME FOREVER · START FREE ₹0</div>
+            <div class="ui-sub" style="color:#047857;margin-top:4px;">Runs locally · Zero recurring fees</div>
+          </div>
+        </div>
+        <div class="ui-stack">
+          <div class="ui-card pop-card-2">
+            <div class="ui-head" style="margin-bottom:6px;"><span class="ui-pill green">1-CLICK EXCEL · BUYERS_LIST.XLSX</span></div>
+            <table class="ui-table">
+              <tbody>
+                <tr><td><strong>@arjun_garments</strong></td><td class="ui-row-meta">Price asker</td><td style="text-align:right;"><span class="ui-pill red">DM SENT</span></td></tr>
+                <tr><td><strong>Priya K.</strong></td><td class="ui-row-meta">2★ Review</td><td style="text-align:right;"><span class="ui-pill green">REPLIED ✓</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ui-card dark pop-card-3">
+            <div class="ui-head" style="margin-bottom:4px;"><span class="ui-pill green" style="background:rgba(52,211,153,0.14);color:#34d399;border-color:rgba(52,211,153,0.3);">PAUSE &amp; RESUME ANYTIME</span></div>
+            <div style="font-size:0.95rem;font-weight:800;color:#ffffff;">Export Full Sheet &amp; Keep Every Lead &darr;</div>
+            <div class="ui-row-meta" style="color:#94a3b8;margin-top:3px;">Competes organically without cold spam bots</div>
+          </div>
+        </div>
+      </div>`
   }
 };
 
@@ -474,6 +279,12 @@ let TIMINGS_BY_LANG = {};
 let activeLang = 'en';
 let userRegion = { country: 'Your Area', langs: ['en', 'hi', 'te', 'ta'] };
 let activeStep = 1;
+
+function renderActiveSceneSvg(s) {
+  const vp = document.getElementById('motionViewport');
+  if (!vp || !s) return;
+  vp.innerHTML = s.html || s.svg || '';
+}
 let isDemoPlaying = false;
 let currentAudio = null;
 let silentTimer = null;
@@ -759,7 +570,7 @@ window.jumpToScene = function(stepNum, autoPlay = false) {
   resetProgressBars();
 
   document.getElementById('stageHeaderTitle').textContent = s.title;
-  document.getElementById('motionViewport').innerHTML = s.svg;
+  renderActiveSceneSvg(s);
   const subBox = document.getElementById('subtitleKaraoke');
   if (subBox) subBox.removeAttribute('data-built-step');
   renderKaraokeWords(stepNum, -1);
@@ -1025,8 +836,8 @@ function initCrowdHero() {
   const colAlpha = (a) => `rgba(${ac},${a})`;
   const colEmAlpha = (a) => `rgba(5,150,105,${a})`;
 
-  const beaconY = () => (isMob() ? 392 : 434);
-  const crowdTop = () => (isMob() ? 452 : 492);
+  const beaconY = () => (isMob() ? 426 : 491);
+  const crowdTop = () => 492;
   const crowdHeight = () => Math.max(220, h - crowdTop());
 
   // Shuffled unique asset deck so neighboring characters never repeat on screen
@@ -1057,8 +868,8 @@ function initCrowdHero() {
     p.row = row;
     p.depth = Math.min(1, Math.max(0, row * 0.45 + rnd() * 0.12));
     p.t = 34 + p.depth * 56;
-    const baseW = isMob() ? 130 : 186;
-    const spanW = isMob() ? 26 : 36;
+    const baseW = isMob() ? 148 : 186;
+    const spanW = isMob() ? 30 : 36;
     p.w = baseW + p.depth * spanW;
     p.h = p.w * 1.35;
     // Sink bottom transparent margin + extra chest-crop past bottom so NO torso ever floats in mid-air
