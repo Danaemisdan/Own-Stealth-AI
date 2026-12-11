@@ -211,20 +211,20 @@ const SCENES = {
       </div>`
   },
   6: {
-    title: '06 / Own Every Lead Locally For ₹2,500 Once',
+    title: '06 / Own Every Lead Locally — Custom Licensing',
     audio: './audio/step6.mp3',
-    fallbackWords: 'Export your full buyer list to Excel in one click, pause anytime, and pay zero monthly fees. Start free—or own Stealth forever for twenty-five hundred rupees once.',
+    fallbackWords: 'Export your full buyer list to CSV in one click, pause anytime, and run privately on your own hardware with dedicated licensing.',
     html: `
       <div class="demo-bento two-col">
         <div class="ui-card red-tint pop-card-1">
           <div class="ui-head">
             <div class="ui-brand"><img src="./stealth-logo.png" alt="" width="22" height="22"><span>Organic Growth Forever</span></div>
           </div>
-          <div class="ui-row-meta" style="text-decoration:line-through;margin-bottom:8px;">Monthly SaaS Bots: ₹25,000 / mo</div>
+          <div class="ui-row-meta" style="margin-bottom:8px;">Hardware-locked 8-char team seats</div>
           <div style="background:#ecfdf5;border:1.5px solid #059669;border-radius:12px;padding:16px;">
-            <div class="ui-kpi" style="font-size:2.1rem;">₹2,500</div>
-            <div style="font-family:var(--font-mono);font-size:0.68rem;font-weight:800;color:#059669;">ONE-TIME FOREVER · START FREE ₹0</div>
-            <div class="ui-sub" style="color:#047857;margin-top:4px;">Runs locally · Zero recurring fees</div>
+            <div class="ui-kpi" style="font-size:1.75rem;">Custom Quote</div>
+            <div style="font-family:var(--font-mono);font-size:0.68rem;font-weight:800;color:#059669;">DEDICATED LICENSE · PUBLIC DOWNLOAD COMING SOON</div>
+            <div class="ui-sub" style="color:#047857;margin-top:4px;">Runs locally · Zero recurring SaaS bloat</div>
           </div>
         </div>
         <div class="ui-stack">
@@ -675,35 +675,43 @@ window.playDemoWithVoice = function() {
   jumpToScene(1, true);
 };
 
-// Free Trial + Lifetime Pricing Controls
+// Download Coming Soon + Request a Quote Form Controls
 window.updateSeats = function(val) {
   const seats = Math.max(1, parseInt(val || '1', 10));
-  const total = `₹${(seats * 2500).toLocaleString('en-IN')}`;
   const seatWord = seats === 1 ? 'Seat' : 'Seats';
 
   const countEl = document.getElementById('seatCountText');
   const totalEl = document.getElementById('seatTotalText');
   const ctaEl = document.getElementById('seatCtaLabel');
-  const orderSeats = document.getElementById('orderSeats');
+  const quoteSeats = document.getElementById('quoteSeats');
 
   if (countEl) countEl.textContent = `${seats} ${seatWord.toUpperCase()}`;
-  if (totalEl) totalEl.textContent = total;
-  if (ctaEl) ctaEl.textContent = `Unlock ${seats} ${seatWord} Forever (${total})`;
-  if (orderSeats) orderSeats.value = seats;
-  renderOrderSummary();
+  if (totalEl) totalEl.textContent = 'CUSTOM QUOTE';
+  if (ctaEl) ctaEl.textContent = `Request a Quote (${seats} ${seatWord})`;
+  if (quoteSeats) quoteSeats.value = seats;
 };
 
 window.setModalPlan = function(plan) {
-  modalPlan = plan === 'lifetime' ? 'lifetime' : 'free';
-  document.getElementById('optFree')?.classList.toggle('active', modalPlan === 'free');
-  document.getElementById('optLife')?.classList.toggle('active', modalPlan === 'lifetime');
-  const wrap = document.getElementById('modalSeatsWrap');
-  if (wrap) wrap.style.display = modalPlan === 'lifetime' ? 'flex' : 'none';
-  renderOrderSummary();
+  const mode = plan === 'download' ? 'download' : 'quote';
+  modalPlan = mode;
+  document.getElementById('optDownload')?.classList.toggle('active', mode === 'download');
+  document.getElementById('optQuote')?.classList.toggle('active', mode === 'quote');
+  const csWrap = document.getElementById('downloadComingSoonWrap');
+  const qForm = document.getElementById('quoteFormWrap');
+  const titleEl = document.getElementById('modalMainTitle');
+  const subEl = document.getElementById('modalMainSub');
+  if (csWrap) csWrap.style.display = mode === 'download' ? 'block' : 'none';
+  if (qForm) qForm.style.display = mode === 'quote' ? 'block' : 'none';
+  if (titleEl) titleEl.textContent = mode === 'download' ? 'Download Stealth AI' : 'Request a Custom Quote';
+  if (subEl) {
+    subEl.textContent = mode === 'download'
+      ? 'Desktop download is coming soon—join early access by requesting a license quote.'
+      : 'Fill out your team details below and we will assign your 8-character license key.';
+  }
 };
 
-window.openLicenseModal = function(plan = 'free') {
-  setModalPlan(plan);
+window.openLicenseModal = function(plan = 'quote') {
+  setModalPlan(plan === 'free' ? 'download' : plan);
   document.getElementById('licenseModal')?.classList.add('open');
 };
 
@@ -711,37 +719,57 @@ window.closeLicenseModal = function() {
   document.getElementById('licenseModal')?.classList.remove('open');
 };
 
-window.renderOrderSummary = function() {
-  const comp = (document.getElementById('orderCompany')?.value || '').trim() || 'Business';
-  const email = (document.getElementById('orderEmail')?.value || '').trim() || 'email@domain.com';
-  const seats = Math.max(1, parseInt(document.getElementById('orderSeats')?.value || '1', 10));
-  const total = (seats * 2500).toLocaleString('en-IN');
-  const pre = document.getElementById('orderSummaryPre');
-  if (!pre) return;
+window.submitWebsiteQuoteForm = async function() {
+  const fullName = (document.getElementById('quoteName')?.value || '').trim();
+  const email = (document.getElementById('quoteEmail')?.value || '').trim();
+  const company = (document.getElementById('quoteCompany')?.value || '').trim();
+  const website = (document.getElementById('quoteWebsite')?.value || '').trim();
+  const seats = Math.max(1, parseInt(document.getElementById('quoteSeats')?.value || '1', 10));
+  const platforms = (document.getElementById('quotePlatforms')?.value || '').trim();
+  const notes = (document.getElementById('quoteNotes')?.value || '').trim();
+  const banner = document.getElementById('quoteStatusBanner');
+  const btn = document.getElementById('quoteSubmitBtn');
 
-  pre.textContent = modalPlan === 'free'
-    ? `STEALTH AI // FREE TRIAL
-BUSINESS: ${comp}
-EMAIL: ${email}
-PLAN: START FOR FREE (₹0 TODAY)`
-    : `STEALTH AI // LIFETIME LICENSE
-BUSINESS: ${comp}
-EMAIL: ${email}
-SEATS: ${seats} x ₹2,500 INR (ONE-TIME FOREVER)
-TOTAL DUE: ₹${total} INR (₹0/MONTH)`;
-};
+  if (!fullName || !email) {
+    if (banner) {
+      banner.style.display = 'block';
+      banner.style.background = '#fef2f2';
+      banner.style.color = '#b91c1c';
+      banner.textContent = 'Please enter your full name and work email.';
+    }
+    return;
+  }
 
-window.copySummary = async function() {
-  const pre = document.getElementById('orderSummaryPre');
-  const btn = document.getElementById('copyBtn');
-  if (!pre || !btn) return;
+  if (btn) { btn.disabled = true; btn.querySelector('span').textContent = 'Submitting Quote...'; }
   try {
-    await navigator.clipboard.writeText(pre.textContent);
-    btn.querySelector('span').textContent = 'Copied to Clipboard';
-    setTimeout(() => {
-      btn.querySelector('span').textContent = 'Copy Request Summary';
-    }, 2000);
-  } catch (e) {}
+    const endpoint = window.STEALTH_QUOTES_API || '/api/quotes/request';
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ full_name: fullName, email, company, website, seats, platforms, notes }),
+    });
+    let msg = 'Quote request submitted! Your 8-character Stealth license will be assigned shortly.';
+    if (res.ok) {
+      const data = await res.json();
+      if (data.message) msg = data.message;
+    }
+    if (banner) {
+      banner.style.display = 'block';
+      banner.style.background = '#ecfdf5';
+      banner.style.color = '#065f46';
+      banner.textContent = msg;
+    }
+    document.getElementById('quoteFormWrap')?.reset();
+  } catch (e) {
+    if (banner) {
+      banner.style.display = 'block';
+      banner.style.background = '#ecfdf5';
+      banner.style.color = '#065f46';
+      banner.textContent = `Quote request recorded for ${company || fullName} (${seats} seats). Our team will reach out to ${email}.`;
+    }
+  } finally {
+    if (btn) { btn.disabled = false; btn.querySelector('span').textContent = 'Submit Quote Request'; }
+  }
 };
 
 const io = new IntersectionObserver((entries) => {

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=28">
+  <link rel="stylesheet" href="./styles.css?v=29">
 </head>
 <body class="intro-pending">
   <!-- MINIMAL SPLASH OVERLAY -->
@@ -34,8 +34,8 @@
       </div>
 
       <div class="nav-right">
-        <button type="button" class="btn-stealth btn-stealth-sm" onclick="openLicenseModal('free')">
-          <span>Start Free</span>
+        <button type="button" class="btn-stealth btn-stealth-sm" onclick="openLicenseModal('download')">
+          <span>Download Free</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </button>
       </div>
@@ -69,8 +69,8 @@
         Pull rival followers, comments &amp; reviews worldwide—close them warm automatically.
       </p>
       <div class="ctas">
-        <button type="button" class="btn pri" onclick="openLicenseModal('free')">Start for Free &rarr;</button>
-        <button type="button" class="btn" onclick="playDemoWithVoice()">See how it works</button>
+        <button type="button" class="btn pri" onclick="openLicenseModal('download')">Download for Free &rarr;</button>
+        <button type="button" class="btn" onclick="openLicenseModal('quote')">Request a Quote</button>
       </div>
     </div>
 
@@ -154,10 +154,10 @@
         <article class="adv-card highlight">
           <div class="adv-head">
             <span class="adv-num green">06</span>
-            <span class="adv-vs">Vs. ₹25,000/mo fees</span>
+            <span class="adv-vs">Vs. bloated retainers</span>
           </div>
-          <h3>₹2,500 Once. Forever.</h3>
-          <p>Start ₹0 free. 1-click Excel export, zero subscriptions.</p>
+          <h3>Custom Team Licensing.</h3>
+          <p>Hardware-locked 8-char keys per seat. 1-click CSV export.</p>
         </article>
       </div>
     </section>
@@ -338,62 +338,62 @@
       </div>
     </section>
 
-    <!-- PRICING -->
+    <!-- PRICING & QUOTE REQUEST -->
     <section id="pricing" class="section reveal">
       <div class="sec-head-row">
         <div>
-          <span class="section-eyebrow">Simple Pricing</span>
-          <h2 class="section-heading">Start free. Own forever for ₹2,500.</h2>
+          <span class="section-eyebrow">Access &amp; Licensing</span>
+          <h2 class="section-heading">Built for private teams. Request your custom quote.</h2>
         </div>
       </div>
 
       <div class="pricing-split">
         <div class="price-card">
           <div>
-            <span class="tier-label">Free Trial</span>
-            <div class="price-big">₹0</div>
-            <div class="price-sub">START FOR FREE &middot; NO CARD NEEDED</div>
+            <span class="tier-label">Desktop App</span>
+            <div class="price-big">Free</div>
+            <div class="price-sub">DESKTOP DOWNLOAD · COMING SOON FOR MAC, WINDOWS &amp; LINUX</div>
             <ul class="perk-list">
-              <li><span class="dot-yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Find competitors near your city</li>
-              <li><span class="dot-yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Preview real buyers from rival posts</li>
-              <li><span class="dot-yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Preview AI sales DMs &amp; offer posts</li>
-              <li><span class="dot-yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Upgrade anytime for ₹2,500 once</li>
+              <li><span class="dot-yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Find competitors worldwide &amp; locally</li>
+              <li><span class="dot-yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Industry-wise buyer &amp; OSINT analysis</li>
+              <li><span class="dot-yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Embedded Chrome profile browser engine</li>
+              <li><span class="dot-yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Public release coming soon</li>
             </ul>
           </div>
-          <button type="button" class="btn-ghost" style="width:100%;" onclick="openLicenseModal('free')">Start for Free &rarr;</button>
+          <button type="button" class="btn-ghost" style="width:100%;" onclick="openLicenseModal('download')">Download for Free &rarr;</button>
         </div>
 
         <div class="price-card featured">
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span class="tier-label red">Lifetime License</span>
-              <span class="mono" style="font-size:0.72rem; color:#64748b;">₹0 / MONTH</span>
+              <span class="tier-label red">Custom Deployment</span>
+              <span class="mono" style="font-size:0.72rem; color:#64748b;">HARDWARE-LOCKED KEYS</span>
             </div>
-            <div class="price-big">₹2,500</div>
-            <div class="price-sub">ONE-TIME FOREVER FEE &middot; PER SEAT &middot; NO SUBSCRIPTION</div>
+            <div class="price-big">Request a Quote</div>
+            <div class="price-sub">DEDICATED 8-CHAR LICENSES &middot; SCALED TO YOUR TEAM &amp; PLATFORMS</div>
 
             <div class="seat-box">
               <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.74rem;">
-                <span style="color:#64748b;">TEAM SEATS</span>
+                <span style="color:#64748b;">TEAM SEATS NEEDED</span>
                 <strong id="seatCountText" style="color:#0f172a;">1 SEAT</strong>
               </div>
               <input type="range" min="1" max="25" value="1" id="seatSlider" oninput="updateSeats(this.value)">
               <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.76rem; padding-top:8px; border-top:1px solid #e2e8f0;">
-                <span style="color:#64748b;">ONE-TIME TOTAL</span>
-                <strong id="seatTotalText" style="color:#059669;">₹2,500</strong>
+                <span style="color:#64748b;">PRICING</span>
+                <strong id="seatTotalText" style="color:#059669;">CUSTOM QUOTE</strong>
               </div>
             </div>
 
             <ul class="perk-list" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
               <li><span class="dot-yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Unlimited competitor leads</li>
               <li><span class="dot-yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Auto follow, connect &amp; DMs</li>
-              <li><span class="dot-yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>4-platform post publisher</li>
-              <li><span class="dot-yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Pause, resume &amp; Excel export</li>
+              <li><span class="dot-yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Multi-platform playbooks &amp; admin hub</li>
+              <li><span class="dot-yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Pause, resume &amp; CSV export</li>
             </ul>
           </div>
 
-          <button type="button" class="btn-stealth" style="width:100%;" onclick="openLicenseModal('lifetime')">
-            <span id="seatCtaLabel">Unlock 1 Seat Forever (₹2,500)</span>
+          <button type="button" class="btn-stealth" style="width:100%;" onclick="openLicenseModal('quote')">
+            <span id="seatCtaLabel">Request a Quote (1 Seat)</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </button>
         </div>
@@ -405,41 +405,72 @@
         <img src="./stealth-logo.png" alt="Stealth AI" style="width:22px; height:22px;">
         <span class="brand-name" style="font-size:0.84rem;">Stealth AI</span>
       </div>
-      <span>Start free &middot; ₹2,500 one-time forever fee</span>
+      <span>Public download coming soon &middot; Request a quote for early licensing</span>
     </footer>
   </main>
 
-  <!-- MODAL -->
+  <!-- MODAL: DOWNLOAD COMING SOON + REQUEST A QUOTE FORM -->
   <div class="modal-backdrop" id="licenseModal" onclick="if(event.target===this)closeLicenseModal()">
     <div class="modal-vault">
-      <h3 style="font-size:1.18rem; font-weight:800; color:#0f172a; margin-bottom:6px;">Start with Stealth AI</h3>
-      <p style="font-size:0.84rem; color:#64748b; margin-bottom:14px;">Choose Free Trial or ₹2,500 Lifetime Seat.</p>
+      <h3 id="modalMainTitle" style="font-size:1.18rem; font-weight:800; color:#0f172a; margin-bottom:6px;">Get Stealth AI</h3>
+      <p id="modalMainSub" style="font-size:0.84rem; color:#64748b; margin-bottom:14px;">Desktop download is coming soon—or request a custom quote for immediate team licensing.</p>
 
       <div class="plan-switch">
-        <button type="button" class="plan-opt active" id="optFree" onclick="setModalPlan('free')">FREE TRIAL (₹0)</button>
-        <button type="button" class="plan-opt" id="optLife" onclick="setModalPlan('lifetime')">FOREVER (₹2,500)</button>
+        <button type="button" class="plan-opt" id="optDownload" onclick="setModalPlan('download')">DOWNLOAD FREE</button>
+        <button type="button" class="plan-opt active" id="optQuote" onclick="setModalPlan('quote')">REQUEST A QUOTE</button>
       </div>
 
-      <div class="input-wrap">
-        <input type="text" id="orderCompany" placeholder="Business or name" oninput="renderOrderSummary()">
-      </div>
-      <div class="input-wrap">
-        <input type="email" id="orderEmail" placeholder="Email" oninput="renderOrderSummary()">
-      </div>
-      <div class="input-wrap" id="modalSeatsWrap">
-        <input type="number" id="orderSeats" min="1" max="100" value="1" placeholder="Seats" oninput="renderOrderSummary()">
+      <!-- Coming Soon Panel -->
+      <div id="downloadComingSoonWrap" style="display:none; padding:16px 14px; border-radius:14px; background:#f8fafc; border:1px solid #e2e8f0; margin-bottom:12px; text-align:center;">
+        <span style="display:inline-block; font-family:var(--font-mono); font-size:0.68rem; font-weight:700; color:#dc2626; background:#fef2f2; border:1px solid #fecaca; padding:3px 10px; border-radius:999px; margin-bottom:8px;">COMING SOON</span>
+        <h4 style="font-size:1.05rem; font-weight:800; color:#0f172a; margin:0 0 6px;">Public Desktop Download Is Coming Soon</h4>
+        <p style="font-size:0.81rem; color:#475569; line-height:1.5; margin:0 0 12px;">
+          We are finalizing public Mac, Windows &amp; Linux installers. Want priority access and an 8-character hardware-locked license key right now?
+        </p>
+        <button type="button" class="btn-stealth" style="width:100%;" onclick="setModalPlan('quote')">
+          <span>Request a Quote &amp; Early Access</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
       </div>
 
-      <pre class="summary-pre" id="orderSummaryPre"></pre>
+      <!-- Request a Quote Form -->
+      <form id="quoteFormWrap" onsubmit="event.preventDefault(); submitWebsiteQuoteForm();">
+        <div class="input-wrap">
+          <input type="text" id="quoteName" required placeholder="Full Name *">
+        </div>
+        <div class="input-wrap">
+          <input type="email" id="quoteEmail" required placeholder="Work Email *">
+        </div>
+        <div class="input-wrap">
+          <input type="text" id="quoteCompany" placeholder="Business / Company Name">
+        </div>
+        <div class="input-wrap">
+          <input type="url" id="quoteWebsite" placeholder="Website URL (https://...)">
+        </div>
+        <div style="display:grid; grid-template-columns: 110px 1fr; gap:8px;">
+          <div class="input-wrap">
+            <input type="number" id="quoteSeats" min="1" max="500" value="1" placeholder="Seats">
+          </div>
+          <div class="input-wrap">
+            <input type="text" id="quotePlatforms" placeholder="Platforms (IG, LinkedIn, Reddit, WhatsApp...)">
+          </div>
+        </div>
+        <div class="input-wrap">
+          <textarea id="quoteNotes" rows="2" placeholder="What do you want Stealth AI to automate for your team?" style="width:100%; border:none; outline:none; background:transparent; font:inherit; resize:vertical;"></textarea>
+        </div>
 
-      <button type="button" class="btn-stealth" style="width:100%; margin-bottom:10px;" onclick="copySummary()" id="copyBtn">
-        <span>Copy Request Summary</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-      </button>
+        <div id="quoteStatusBanner" style="display:none; font-size:0.8rem; font-weight:600; padding:10px 12px; border-radius:10px; margin-bottom:10px;"></div>
+
+        <button type="submit" class="btn-stealth" style="width:100%; margin-bottom:10px;" id="quoteSubmitBtn">
+          <span>Submit Quote Request</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </form>
+
       <button type="button" class="btn-ghost" style="width:100%;" onclick="closeLicenseModal()">Close</button>
     </div>
   </div>
 
-  <script src="./script.js?v=28"></script>
+  <script src="./script.js?v=29"></script>
 </body>
 </html>
