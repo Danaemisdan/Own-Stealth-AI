@@ -269,6 +269,7 @@ const LANG_CATALOG = [
   { code: 'ar', name: 'Arabic', native: 'العربية' },
   { code: 'ru', name: 'Russian', native: 'Русский' },
   { code: 'id', name: 'Indonesian', native: 'Bahasa' },
+  { code: 'ms', name: 'Malay', native: 'Bahasa Melayu' },
   { code: 'tr', name: 'Turkish', native: 'Türkçe' },
   { code: 'vi', name: 'Vietnamese', native: 'Tiếng Việt' },
   { code: 'th', name: 'Thai', native: 'ไทย' },
@@ -292,59 +293,303 @@ let karaokeFrame = null;
 let silentStartMs = 0;
 let modalPlan = 'free';
 
-function detectUserRegion() {
-  const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '').toLowerCase();
-  const nav = (navigator.languages || [navigator.language || '']).join(',').toLowerCase();
+const REGION_DISPLAY_NAMES = (typeof Intl !== 'undefined' && Intl.DisplayNames)
+  ? new Intl.DisplayNames(['en'], { type: 'region' })
+  : null;
 
-  if (tz.includes('kolkata') || tz.includes('calcutta') || nav.includes('-in')) {
-    return { country: 'India', langs: ['hi', 'te', 'ta', 'en'] };
+const COUNTRY_NAME_FALLBACK = {
+  US: 'United States', GB: 'United Kingdom', SG: 'Singapore', IN: 'India',
+  CA: 'Canada', AU: 'Australia', NZ: 'New Zealand', IE: 'Ireland',
+  AE: 'UAE', SA: 'Saudi Arabia', MY: 'Malaysia', ID: 'Indonesia',
+  PH: 'Philippines', VN: 'Vietnam', TH: 'Thailand', JP: 'Japan',
+  KR: 'South Korea', CN: 'China', TW: 'Taiwan', HK: 'Hong Kong',
+  DE: 'Germany', FR: 'France', IT: 'Italy', ES: 'Spain',
+  PT: 'Portugal', BR: 'Brazil', MX: 'Mexico', AR: 'Argentina',
+  NL: 'Netherlands', CH: 'Switzerland', SE: 'Sweden', NO: 'Norway',
+  DK: 'Denmark', FI: 'Finland', PL: 'Poland', TR: 'Turkey',
+  RU: 'Russia', UA: 'Ukraine', NG: 'Nigeria', ZA: 'South Africa',
+  KE: 'Kenya', GH: 'Ghana', EG: 'Egypt', PK: 'Pakistan', BD: 'Bangladesh',
+  LK: 'Sri Lanka', NP: 'Nepal', IL: 'Israel',
+};
+
+const COUNTRY_LANG_PRESETS = {
+  US: ['en', 'es', 'zh', 'fr'],
+  GB: ['en', 'fr', 'es', 'hi'],
+  CA: ['en', 'fr', 'zh', 'hi'],
+  AU: ['en', 'zh', 'vi', 'hi'],
+  NZ: ['en', 'zh', 'hi'],
+  IE: ['en', 'fr', 'es'],
+  SG: ['en', 'zh', 'ms', 'ta'],
+  MY: ['ms', 'en', 'zh', 'ta'],
+  BN: ['ms', 'en', 'zh'],
+  IN: ['hi', 'te', 'ta', 'en'],
+  PK: ['en', 'ar', 'hi'],
+  BD: ['bn', 'en', 'hi'],
+  LK: ['ta', 'en', 'hi'],
+  NP: ['hi', 'en'],
+  NG: ['en-ng', 'en', 'fr'],
+  GH: ['en', 'fr'],
+  KE: ['en', 'ar'],
+  ZA: ['en', 'fr'],
+  JP: ['ja', 'en'],
+  KR: ['ko', 'en'],
+  CN: ['zh', 'en'],
+  TW: ['zh', 'en', 'ja'],
+  HK: ['zh', 'en'],
+  MO: ['zh', 'pt', 'en'],
+  ID: ['id', 'ms', 'en'],
+  TH: ['th', 'en'],
+  VN: ['vi', 'en'],
+  PH: ['en', 'zh', 'es'],
+  IT: ['it', 'en'],
+  SM: ['it', 'en'],
+  FR: ['fr', 'en'],
+  MC: ['fr', 'en'],
+  BE: ['fr', 'de', 'en'],
+  LU: ['fr', 'de', 'pt', 'en'],
+  DE: ['de', 'en'],
+  AT: ['de', 'en'],
+  CH: ['de', 'fr', 'it', 'en'],
+  NL: ['en', 'de', 'fr'],
+  SE: ['en', 'de', 'fr'],
+  NO: ['en', 'de'],
+  DK: ['en', 'de'],
+  FI: ['en', 'ru', 'de'],
+  IS: ['en', 'es', 'fr'],
+  ES: ['es', 'en'],
+  MX: ['es', 'en'],
+  AR: ['es', 'en'],
+  CO: ['es', 'en'],
+  CL: ['es', 'en'],
+  PE: ['es', 'en'],
+  EC: ['es', 'en'],
+  VE: ['es', 'en'],
+  UY: ['es', 'en'],
+  PY: ['es', 'en'],
+  BO: ['es', 'en'],
+  CR: ['es', 'en'],
+  PA: ['es', 'en'],
+  GT: ['es', 'en'],
+  HN: ['es', 'en'],
+  SV: ['es', 'en'],
+  NI: ['es', 'en'],
+  DO: ['es', 'en'],
+  CU: ['es', 'en'],
+  PR: ['es', 'en'],
+  BR: ['pt', 'en'],
+  PT: ['pt', 'en'],
+  AO: ['pt', 'en'],
+  MZ: ['pt', 'en'],
+  AE: ['ar', 'en', 'hi'],
+  SA: ['ar', 'en'],
+  QA: ['ar', 'en', 'hi'],
+  KW: ['ar', 'en'],
+  BH: ['ar', 'en', 'hi'],
+  OM: ['ar', 'en', 'hi'],
+  EG: ['ar', 'en', 'fr'],
+  JO: ['ar', 'en'],
+  LB: ['ar', 'fr', 'en'],
+  MA: ['ar', 'fr', 'es', 'en'],
+  DZ: ['ar', 'fr', 'en'],
+  TN: ['ar', 'fr', 'en'],
+  IQ: ['ar', 'en'],
+  IL: ['en', 'ar', 'ru'],
+  TR: ['tr', 'en', 'de'],
+  AZ: ['tr', 'ru', 'en'],
+  RU: ['ru', 'en'],
+  BY: ['ru', 'en'],
+  KZ: ['ru', 'en'],
+  UZ: ['ru', 'en'],
+  UA: ['en', 'ru', 'de'],
+  PL: ['en', 'de', 'ru'],
+  CZ: ['en', 'de'],
+  SK: ['en', 'de'],
+  HU: ['en', 'de'],
+  RO: ['en', 'it', 'fr'],
+  GR: ['en', 'de', 'it'],
+  BG: ['en', 'ru', 'de'],
+  HR: ['en', 'de', 'it'],
+  RS: ['en', 'de', 'ru'],
+};
+
+// Prefix/exact IANA timezone -> ISO-3166 country code for accurate local offline detection
+const TZ_TO_CC = [
+  ['america/new_york', 'US'], ['america/detroit', 'US'], ['america/chicago', 'US'],
+  ['america/denver', 'US'], ['america/los_angeles', 'US'], ['america/phoenix', 'US'],
+  ['america/anchorage', 'US'], ['america/juneau', 'US'], ['america/boise', 'US'],
+  ['america/indiana/', 'US'], ['america/kentucky/', 'US'], ['america/north_dakota/', 'US'],
+  ['pacific/honolulu', 'US'], ['us/', 'US'],
+  ['europe/london', 'GB'], ['europe/belfast', 'GB'], ['europe/isle_of_man', 'GB'],
+  ['europe/jersey', 'GB'], ['europe/guernsey', 'GB'],
+  ['europe/dublin', 'IE'],
+  ['america/toronto', 'CA'], ['america/vancouver', 'CA'], ['america/edmonton', 'CA'],
+  ['america/winnipeg', 'CA'], ['america/halifax', 'CA'], ['america/st_johns', 'CA'],
+  ['america/montreal', 'CA'], ['america/regina', 'CA'], ['canada/', 'CA'],
+  ['australia/sydney', 'AU'], ['australia/melbourne', 'AU'], ['australia/brisbane', 'AU'],
+  ['australia/perth', 'AU'], ['australia/adelaide', 'AU'], ['australia/hobart', 'AU'],
+  ['australia/darwin', 'AU'], ['australia/', 'AU'],
+  ['pacific/auckland', 'NZ'], ['pacific/chatham', 'NZ'],
+  ['asia/singapore', 'SG'], ['singapore', 'SG'],
+  ['asia/kuala_lumpur', 'MY'], ['asia/kuching', 'MY'], ['asia/brunei', 'BN'],
+  ['asia/kolkata', 'IN'], ['asia/calcutta', 'IN'],
+  ['asia/karachi', 'PK'], ['asia/dhaka', 'BD'], ['asia/colombo', 'LK'],
+  ['asia/kathmandu', 'NP'], ['asia/katmandu', 'NP'],
+  ['asia/tokyo', 'JP'], ['japan', 'JP'],
+  ['asia/seoul', 'KR'],
+  ['asia/shanghai', 'CN'], ['asia/chongqing', 'CN'], ['asia/urumqi', 'CN'], ['asia/harbin', 'CN'],
+  ['asia/taipei', 'TW'], ['asia/hong_kong', 'HK'], ['asia/macau', 'MO'],
+  ['asia/jakarta', 'ID'], ['asia/makassar', 'ID'], ['asia/jayapura', 'ID'], ['asia/pontianak', 'ID'],
+  ['asia/bangkok', 'TH'], ['asia/ho_chi_minh', 'VN'], ['asia/saigon', 'VN'],
+  ['asia/manila', 'PH'],
+  ['asia/dubai', 'AE'], ['asia/riyadh', 'SA'], ['asia/qatar', 'QA'],
+  ['asia/kuwait', 'KW'], ['asia/bahrain', 'BH'], ['asia/muscat', 'OM'],
+  ['asia/jerusalem', 'IL'], ['asia/tel_aviv', 'IL'],
+  ['asia/baghdad', 'IQ'], ['asia/amman', 'JO'], ['asia/beirut', 'LB'],
+  ['asia/almaty', 'KZ'], ['asia/aqtobe', 'KZ'], ['asia/tashkent', 'UZ'],
+  ['asia/baku', 'AZ'], ['asia/tbilisi', 'GE'], ['asia/yerevan', 'AM'],
+  ['europe/paris', 'FR'], ['europe/monaco', 'MC'],
+  ['europe/berlin', 'DE'], ['europe/busingen', 'DE'], ['europe/vienna', 'AT'],
+  ['europe/zurich', 'CH'], ['europe/brussels', 'BE'], ['europe/luxembourg', 'LU'],
+  ['europe/amsterdam', 'NL'], ['europe/rome', 'IT'], ['europe/madrid', 'ES'],
+  ['atlantic/canary', 'ES'], ['europe/lisbon', 'PT'], ['atlantic/azores', 'PT'],
+  ['europe/stockholm', 'SE'], ['europe/oslo', 'NO'], ['europe/copenhagen', 'DK'],
+  ['europe/helsinki', 'FI'], ['atlantic/reykjavik', 'IS'],
+  ['europe/warsaw', 'PL'], ['europe/prague', 'CZ'], ['europe/bratislava', 'SK'],
+  ['europe/budapest', 'HU'], ['europe/bucharest', 'RO'], ['europe/sofia', 'BG'],
+  ['europe/athens', 'GR'], ['europe/zagreb', 'HR'], ['europe/belgrade', 'RS'],
+  ['europe/ljubljana', 'SI'], ['europe/tallinn', 'EE'], ['europe/riga', 'LV'],
+  ['europe/vilnius', 'LT'], ['europe/istanbul', 'TR'], ['europe/moscow', 'RU'],
+  ['asia/yekaterinburg', 'RU'], ['asia/novosibirsk', 'RU'], ['asia/vladivostok', 'RU'],
+  ['europe/kyiv', 'UA'], ['europe/kiev', 'UA'], ['europe/minsk', 'BY'],
+  ['america/sao_paulo', 'BR'], ['america/fortaleza', 'BR'], ['america/recife', 'BR'],
+  ['america/manaus', 'BR'], ['america/bahia', 'BR'], ['america/belem', 'BR'],
+  ['america/mexico_city', 'MX'], ['america/tijuana', 'MX'], ['america/monterrey', 'MX'],
+  ['america/cancun', 'MX'], ['america/merida', 'MX'],
+  ['america/buenos_aires', 'AR'], ['america/argentina/', 'AR'],
+  ['america/bogota', 'CO'], ['america/santiago', 'CL'], ['america/lima', 'PE'],
+  ['america/caracas', 'VE'], ['america/guayaquil', 'EC'], ['america/la_paz', 'BO'],
+  ['america/asuncion', 'PY'], ['america/montevideo', 'UY'], ['america/havana', 'CU'],
+  ['america/santo_domingo', 'DO'], ['america/puerto_rico', 'PR'],
+  ['america/panama', 'PA'], ['america/costa_rica', 'CR'], ['america/guatemala', 'GT'],
+  ['africa/lagos', 'NG'], ['africa/accra', 'GH'], ['africa/nairobi', 'KE'],
+  ['africa/johannesburg', 'ZA'], ['africa/cairo', 'EG'], ['africa/casablanca', 'MA'],
+  ['africa/algiers', 'DZ'], ['africa/tunis', 'TN'], ['africa/addis_ababa', 'ET'],
+  ['africa/kampala', 'UG'], ['africa/dar_es_salaam', 'TZ'], ['africa/abidjan', 'CI'],
+];
+
+function getCountryName(cc, explicitName) {
+  const code = String(cc || '').trim().toUpperCase();
+  if (!code || code === 'GLOBAL') return explicitName || 'Global';
+  if (COUNTRY_NAME_FALLBACK[code]) return COUNTRY_NAME_FALLBACK[code];
+  if (REGION_DISPLAY_NAMES) {
+    try {
+      const n = REGION_DISPLAY_NAMES.of(code);
+      if (n && n !== code) return n;
+    } catch (e) {}
   }
-  if (tz.includes('lagos') || nav.includes('-ng')) {
-    return { country: 'Nigeria', langs: ['en-ng', 'en'] };
+  return explicitName || code;
+}
+
+function defaultLangsForCountry(cc) {
+  const code = String(cc || '').trim().toUpperCase();
+  if (COUNTRY_LANG_PRESETS[code]) return COUNTRY_LANG_PRESETS[code];
+
+  const validCodes = new Set(LANG_CATALOG.map(l => l.code));
+  const picked = ['en'];
+  const navList = navigator.languages || [navigator.language || 'en'];
+  for (const tag of navList) {
+    const base = String(tag || '').toLowerCase().split('-')[0];
+    if (validCodes.has(base) && !picked.includes(base)) picked.push(base);
+    if (picked.length >= 4) break;
   }
-  if (tz.includes('tokyo') || nav.startsWith('ja')) {
-    return { country: 'Japan', langs: ['ja', 'en'] };
+  for (const fb of ['es', 'fr', 'zh']) {
+    if (picked.length >= 3) break;
+    if (!picked.includes(fb)) picked.push(fb);
   }
-  if (tz.includes('shanghai') || tz.includes('hong_kong') || tz.includes('taipei') || nav.startsWith('zh')) {
-    return { country: 'China', langs: ['zh', 'en'] };
+  return picked;
+}
+
+function regionForCountryCode(cc, fallbackName) {
+  const code = String(cc || '').trim().toUpperCase();
+  if (!code || code === 'GLOBAL') {
+    return { country: fallbackName || 'Global', langs: ['en', 'es', 'fr', 'zh'], code: 'GLOBAL' };
   }
-  if (tz.includes('seoul') || nav.startsWith('ko')) {
-    return { country: 'Korea', langs: ['ko', 'en'] };
+  return {
+    code,
+    country: getCountryName(code, fallbackName),
+    langs: defaultLangsForCountry(code),
+  };
+}
+
+function detectUserRegion() {
+  const params = new URLSearchParams(window.location.search || '');
+  const overrideCC = (params.get('country') || params.get('region') || '').trim().toUpperCase();
+  if (overrideCC) return regionForCountryCode(overrideCC);
+
+  const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '').toLowerCase();
+  for (const [prefix, cc] of TZ_TO_CC) {
+    if (tz === prefix || (prefix.endsWith('/') && tz.startsWith(prefix)) || (!prefix.endsWith('/') && tz.includes(prefix))) {
+      return regionForCountryCode(cc);
+    }
   }
-  if (tz.includes('rome') || nav.startsWith('it')) {
-    return { country: 'Italy', langs: ['it', 'en'] };
+
+  // Fallback to browser language tags when timezone is unavailable/generic (e.g. UTC)
+  const navList = navigator.languages || [navigator.language || ''];
+  for (const raw of navList) {
+    const parts = String(raw || '').trim().split(/[-_]/);
+    if (parts.length >= 2 && /^[a-zA-Z]{2}$/.test(parts[parts.length - 1])) {
+      return regionForCountryCode(parts[parts.length - 1]);
+    }
+    const base = (parts[0] || '').toLowerCase();
+    const baseToCC = {
+      ja: 'JP', ko: 'KR', zh: 'CN', hi: 'IN', te: 'IN', ta: 'IN', bn: 'BD', ms: 'MY',
+      id: 'ID', th: 'TH', vi: 'VN', tr: 'TR', ru: 'RU', ar: 'AE', pt: 'BR', es: 'ES',
+      fr: 'FR', de: 'DE', it: 'IT',
+    };
+    if (baseToCC[base]) return regionForCountryCode(baseToCC[base]);
   }
-  if (tz.includes('madrid') || tz.includes('mexico') || tz.includes('buenos_aires') || tz.includes('bogota') || tz.includes('lima') || nav.startsWith('es')) {
-    return { country: 'Spanish Region', langs: ['es', 'en'] };
+  return regionForCountryCode('GLOBAL');
+}
+
+async function detectUserRegionViaIP() {
+  const params = new URLSearchParams(window.location.search || '');
+  if (params.get('country') || params.get('region')) return;
+
+  const endpoints = [
+    {
+      url: 'https://get.geojs.io/v1/ip/country.json',
+      parse: d => ({ cc: d && d.country, name: d && d.name })
+    },
+    {
+      url: 'https://ipwho.is/',
+      parse: d => ({ cc: d && d.country_code, name: d && d.country })
+    },
+    {
+      url: 'https://api.country.is/',
+      parse: d => ({ cc: d && d.country, name: '' })
+    }
+  ];
+
+  for (const ep of endpoints) {
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 2600);
+      const res = await fetch(ep.url, { signal: ctrl.signal });
+      clearTimeout(timer);
+      if (!res.ok) continue;
+      const data = await res.json();
+      const parsed = ep.parse(data);
+      const cc = String(parsed.cc || '').trim().toUpperCase();
+      if (cc && cc.length === 2) {
+        const nextRegion = regionForCountryCode(cc, parsed.name);
+        if (nextRegion && (nextRegion.country !== userRegion.country || nextRegion.langs.join(',') !== userRegion.langs.join(','))) {
+          userRegion = nextRegion;
+          renderLangSelectors(document.getElementById('langSearchInput')?.value || '');
+        }
+        return;
+      }
+    } catch (e) {}
   }
-  if (tz.includes('paris') || nav.startsWith('fr')) {
-    return { country: 'France', langs: ['fr', 'en'] };
-  }
-  if (tz.includes('berlin') || tz.includes('vienna') || nav.startsWith('de')) {
-    return { country: 'Germany', langs: ['de', 'en'] };
-  }
-  if (tz.includes('sao_paulo') || tz.includes('lisbon') || nav.startsWith('pt')) {
-    return { country: 'Brazil / Portugal', langs: ['pt', 'en'] };
-  }
-  if (tz.includes('dubai') || tz.includes('riyadh') || tz.includes('cairo') || nav.startsWith('ar')) {
-    return { country: 'Middle East', langs: ['ar', 'en'] };
-  }
-  if (tz.includes('moscow') || nav.startsWith('ru')) {
-    return { country: 'Russia', langs: ['ru', 'en'] };
-  }
-  if (tz.includes('jakarta') || nav.startsWith('id')) {
-    return { country: 'Indonesia', langs: ['id', 'en'] };
-  }
-  if (tz.includes('istanbul') || nav.startsWith('tr')) {
-    return { country: 'Turkey', langs: ['tr', 'en'] };
-  }
-  if (tz.includes('ho_chi_minh') || tz.includes('saigon') || nav.startsWith('vi')) {
-    return { country: 'Vietnam', langs: ['vi', 'en'] };
-  }
-  if (tz.includes('bangkok') || nav.startsWith('th')) {
-    return { country: 'Thailand', langs: ['th', 'en'] };
-  }
-  return { country: 'Global', langs: ['en', 'hi', 'es', 'zh'] };
 }
 
 function getLangMeta(code) {
@@ -415,9 +660,9 @@ function renderLangSelectors(filterQuery = '') {
     centerChips.innerHTML = userRegion.langs.map(code => {
       const m = getLangMeta(code);
       const isAct = code === activeLang ? ' active' : '';
-      const disp = m.native && m.native !== m.name && !['Global', 'Nigeria'].includes(m.native)
+      const disp = m.native && m.native !== m.name && !['Global', 'Nigeria', 'Bahasa Melayu'].includes(m.native)
         ? `${m.native} ${m.name}`
-        : m.name;
+        : (m.native === 'Bahasa Melayu' ? 'Bahasa Melayu' : m.name);
       return `<button type="button" class="c-lang-chip${isAct}" onclick="setDemoLang('${code}', false)">${disp}</button>`;
     }).join('');
   }
@@ -1421,6 +1666,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   playSplashAndHeroIntro();
   userRegion = detectUserRegion();
   renderLangSelectors('');
+  detectUserRegionViaIP();
   await ensureLangLoaded(activeLang);
   jumpToScene(1, false);
   syncControlsUI();

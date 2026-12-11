@@ -3,6 +3,7 @@
     "name": "English",
     "native": "Global",
     "regions": [
+      "SG",
       "IN",
       "US",
       "GB",
@@ -386,6 +387,23 @@
       "ทันทีที่มีคนถามราคาคู่แข่งหรือรีวิวไม่พอใจ Stealth จะส่งข้อความส่วนตัวที่อบอุ่นเพื่อปิดการขายให้คุณก่อนใคร",
       "เมื่อผู้ซื้อจำชื่อคุณได้แล้ว Stealth จะโพสต์ข้อเสนอของคุณลง Instagram, LinkedIn, Facebook และ X ทุกวันอย่างต่อเนื่อง",
       "ส่งออกรายชื่อผู้ซื้อทั้งหมดเป็น Excel ได้ในคลิกเดียวแบบไร้ค่ารายเดือน เริ่มฟรีวันนี้ หรือเป็นเจ้าของตลอดชีพด้วยการจ่ายครั้งเดียว"
+    ]
+  },
+  "ms": {
+    "name": "Malay",
+    "native": "Bahasa Melayu",
+    "regions": [
+      "SG",
+      "MY",
+      "BN"
+    ],
+    "steps": [
+      "Stealth mencari setiap pesaing berhampiran anda atau di seluruh dunia—bermula dari Google Maps, menyemak laman web mereka, dan mengimbas Instagram, LinkedIn, Facebook, X, serta YouTube dalam beberapa saat.",
+      "Seterusnya, Stealth menarik pengikut mereka, penyuka Reel, komen yang bertanyakan harga, dan ulasan pelanggan sebenar—supaya anda melihat pembeli serta kelemahan tepat mereka.",
+      "Tiada spam dingin. Kerana Stealth tahu siapa yang mengikuti pesaing dan apa keluhan mereka, ia menghangatkan mereka dengan tenang di pelayar Chrome anda dahulu.",
+      "Saat seseorang bertanyakan harga kepada pesaing—atau meninggalkan ulasan buruk—Stealth menghantar mesej peribadi yang mesra untuk menukarnya menjadi jualan anda.",
+      "Setelah pembeli mengenali jenama anda, Stealth menyiarkan tawaran anda di Instagram, LinkedIn, Facebook, dan X setiap hari sehingga mereka membeli.",
+      "Eksport senarai penuh pembeli anda ke Excel dengan satu klik, jeda bila-bila masa, tanpa yuran bulanan. Mula percuma hari ini—atau minta sebut harga untuk pemilikan kekal."
     ]
   }
 }
