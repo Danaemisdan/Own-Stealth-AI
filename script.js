@@ -466,9 +466,9 @@
     },
     {
       num: '2',
-      pillLabel: 'Pull buyers',
-      title: 'Pull live buyers',
-      desc: 'Automatically capture people asking "how much?", liking competitor Reels, or leaving 1–3★ reviews.',
+      pillLabel: 'Spot buyers',
+      title: 'Spot active buyers',
+      desc: 'Pull people asking for pricing, liking rival posts, or leaving 1–3★ competitor reviews right now.',
       svg: `
         <svg class="ps-art" viewBox="0 0 600 440" aria-hidden="true">
           ${PS_HALFTONE_DEF}
@@ -511,14 +511,14 @@
     },
     {
       num: '3',
-      pillLabel: 'Warm in Chrome',
-      title: 'Warm inside Chrome',
-      desc: 'Runs at natural human cadence inside your own signed-in Chrome browser with zero cloud proxies.',
+      pillLabel: 'Build trust',
+      title: 'Warm buyers naturally',
+      desc: 'Engage at genuine human speed directly from your signed-in local browser session with zero cloud bots.',
       svg: `
         <svg class="ps-art" viewBox="0 0 600 440" aria-hidden="true">
           ${PS_HALFTONE_DEF}
           <path class="ps-d" d="M 52 220 L 548 220 M 300 54 L 300 386" />
-          <!-- Isometric main Chrome card -->
+          <!-- Isometric main local session card -->
           <rect class="ps-w" style="--g:1" x="88" y="76" width="424" height="278" rx="14" />
           <rect class="ps-l" pathLength="100" style="--g:1" x="88" y="76" width="424" height="278" rx="14" />
           <line class="ps-z" pathLength="100" style="--g:2" x1="88" y1="114" x2="512" y2="114" />
@@ -545,9 +545,9 @@
     },
     {
       num: '4',
-      pillLabel: 'Close warm',
-      title: 'Close warm leads',
-      desc: 'Start natural DMs and WhatsApp replies referenced to what the buyer just engaged with.',
+      pillLabel: 'Close deals',
+      title: 'Turn interest into sales',
+      desc: 'Send timely, context-aware DMs on Instagram, LinkedIn, or WhatsApp while buyer intent is hottest.',
       svg: `
         <svg class="ps-art" viewBox="0 0 600 440" aria-hidden="true">
           ${PS_HALFTONE_DEF}
@@ -644,6 +644,10 @@
     let lastPillCenter = null;
     let neckTimer = null;
     let manualLockUntil = 0;
+    let targetProgress = 0;
+    let smoothedProgress = 0;
+    let stepperVisible = true;
+    observeVisibility(outer, (v) => { stepperVisible = v; });
 
     function syncCapsuleAndTicks(animateNeck) {
       const btn = stepBtns[activeIdx];
@@ -719,18 +723,18 @@
     }
 
     function jumpToStep(idx) {
-      manualLockUntil = performance.now() + 850;
+      manualLockUntil = performance.now() + 900;
+      targetProgress = idx / (PROCESS_STEPS.length - 1);
+      smoothedProgress = targetProgress;
       applyStep(idx);
-      if (window.innerWidth >= 960) {
-        const scrollable = outer.offsetHeight - window.innerHeight;
-        if (scrollable > 120) {
-          const topStart = window.scrollY + outer.getBoundingClientRect().top - 64;
-          const frac = idx / (PROCESS_STEPS.length - 1);
-          window.scrollTo({
-            top: Math.max(0, topStart + scrollable * frac * 0.92),
-            behavior: REDUCED_MOTION ? 'auto' : 'smooth',
-          });
-        }
+      const scrollable = outer.offsetHeight - window.innerHeight * 0.85;
+      if (scrollable > 100) {
+        const topStart = window.scrollY + outer.getBoundingClientRect().top - 58;
+        const frac = idx / (PROCESS_STEPS.length - 1);
+        window.scrollTo({
+          top: Math.max(0, topStart + scrollable * frac * 0.92),
+          behavior: REDUCED_MOTION ? 'auto' : 'smooth',
+        });
       }
     }
 
@@ -749,16 +753,27 @@
     });
 
     const onScroll = () => {
-      if (window.innerWidth < 960 || performance.now() < manualLockUntil) return;
+      if (performance.now() < manualLockUntil) return;
       const rect = outer.getBoundingClientRect();
       const total = Math.max(1, outer.offsetHeight - window.innerHeight * 0.85);
       const passed = -rect.top + 80;
-      if (passed < -40 || passed > total + 120) return;
-      const progress = Math.max(0, Math.min(0.999, passed / total));
-      const targetIdx = Math.min(PROCESS_STEPS.length - 1, Math.floor(progress * PROCESS_STEPS.length));
-      if (targetIdx !== activeIdx) applyStep(targetIdx);
+      targetProgress = Math.max(0, Math.min(0.999, passed / total));
     };
 
+    function stepLoop() {
+      if (stepperVisible && performance.now() >= manualLockUntil) {
+        const diff = targetProgress - smoothedProgress;
+        if (Math.abs(diff) > 0.002) {
+          // Uniform constant max pace so scrolling fast or slow steps smoothly 1->5
+          const maxStep = 0.015;
+          smoothedProgress += Math.sign(diff) * Math.min(Math.abs(diff), maxStep);
+          const nextIdx = Math.min(PROCESS_STEPS.length - 1, Math.floor(smoothedProgress * PROCESS_STEPS.length));
+          if (nextIdx !== activeIdx) applyStep(nextIdx);
+        }
+      }
+      if (!REDUCED_MOTION) requestAnimationFrame(stepLoop);
+    }
+    if (!REDUCED_MOTION) requestAnimationFrame(stepLoop);
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', () => syncCapsuleAndTicks(false), { passive: true });
     window.addEventListener('load', () => syncCapsuleAndTicks(false), { once: true });
@@ -803,7 +818,7 @@
      8. Integrations 3-Row Real Brand Logos Marquee + Liquid-Glass Pill Lens
      ------------------------------------------------------------------------ */
   const SOCIAL_LEAD_APPS = [
-    { name: 'Instagram', icon: 'instagram', connected: true, desc: 'Pulls Reel "others" likers, price-asking comments & competitor followers — warms & DMs in Chrome.' },
+    { name: 'Instagram', icon: 'instagram', connected: true, desc: 'Pulls Reel "others" likers, price-asking comments & competitor followers — warms & DMs straight from your browser session.' },
     { name: 'LinkedIn', icon: 'linkedin', connected: true, desc: 'Extracts B2B decision makers engaging with rival posts & connects with personalized notes.' },
     { name: 'Google Maps', icon: 'googlemaps', connected: true, desc: 'Maps local & global competitors, websites, phones, emails & 1–3★ customer reviews.' },
     { name: 'Facebook', icon: 'facebook', connected: true, desc: 'Scrapes public rival pages & niche groups, warms members, and auto-publishes offers.' },
@@ -1085,12 +1100,12 @@
     {
       topic: 'pricing',
       q: 'Why is Stealth a one-time fee instead of paying Claude API or monthly SaaS subscriptions?',
-      a: 'Claude/OpenAI agents charge you for every single prompt, research step, and lead forever — easily $200–$1,200+/month at scale. Monthly SaaS tools also charge forever and lock your data behind credits. Stealth runs on your own computer and Chrome browser, so you pay once and own it forever with zero recurring token burn.',
+      a: 'Claude/OpenAI agents charge you for every single prompt, research step, and lead forever — easily $200–$1,200+/month at scale. Monthly SaaS tools also charge forever and lock your data behind credits. Stealth runs locally on your own computer, so you pay once and own it forever with zero recurring token burn.',
     },
     {
       topic: 'growth',
       q: 'How does Stealth actually grow our brand instead of just sending cold spam?',
-      a: 'Cold-spam bots blast strangers from fake cloud IPs and burn your reputation with zero organic growth. Stealth pulls buyers already interested in your competitors (Reel likers, "price?" comments, 1–3★ rival reviews), warms them naturally in your real Chrome account, DMs with context, and auto-publishes your proof posts daily across Instagram, LinkedIn, Facebook, and X.',
+      a: 'Cold-spam bots blast strangers from fake cloud IPs and burn your reputation with zero organic growth. Stealth pulls buyers already interested in your competitors (Reel likers, "price?" comments, 1–3★ rival reviews), warms them naturally inside your real session, DMs with context, and auto-publishes your proof posts daily across Instagram, LinkedIn, Facebook, and X.',
     },
     {
       topic: 'pricing',
@@ -1100,7 +1115,7 @@
     {
       topic: 'safety',
       q: 'Will running Stealth get our Instagram or LinkedIn accounts banned?',
-      a: 'Stealth runs inside your genuine local Chrome profile — never headless datacenter bots. It enforces human typing speeds, randomized warm-up pauses, and daily action budgets so your accounts stay safe.',
+      a: 'Stealth runs inside your genuine local browser profile — never headless datacenter bots. It enforces human typing speeds, randomized warm-up pauses, and daily action budgets so your accounts stay safe.',
     },
     {
       topic: 'growth',
@@ -1158,13 +1173,41 @@
   };
 
   /* ------------------------------------------------------------------------
-     11B. Pricing Gain Particle Field (#gainParticlesCanvas)
+     11B. Interactive Spaced Dot-Matrix Gain Chart (#gainParticlesCanvas)
+     Hover/pointer disturbs nearby dots; springs return each dot to its spot.
      ------------------------------------------------------------------------ */
   function initGainParticles() {
     const canvas = document.getElementById('gainParticlesCanvas');
     if (!canvas) return;
     const ctx = canvas.getContext('2d', { alpha: true });
-    let w = 0, h = 0, isVisible = false, t = 0;
+    let w = 0, h = 0, isVisible = false;
+    let pointerX = -9999, pointerY = -9999;
+    let dots = [];
+
+    function curveYNorm(u) {
+      if (u <= 0.28) return 0.90 - (u / 0.28) * 0.12;
+      if (u <= 0.62) return 0.78 - ((u - 0.28) / 0.34) * 0.32;
+      return 0.46 - ((u - 0.62) / 0.38) * 0.40;
+    }
+
+    function buildGrid() {
+      dots = [];
+      const spacing = 11;
+      for (let hx = 6; hx < w - 4; hx += spacing) {
+        const u = hx / Math.max(1, w);
+        const topY = curveYNorm(u) * h;
+        const zone = u < 0.28 ? 'api' : u < 0.62 ? 'saas' : 'stealth';
+        for (let hy = h - 6; hy >= topY; hy -= spacing) {
+          dots.push({
+            hx, hy,
+            x: hx, y: hy,
+            vx: 0, vy: 0,
+            zone,
+            emerald: zone === 'stealth' && hy < topY + 26 && ((Math.round(hx) + Math.round(hy)) % 5 === 0),
+          });
+        }
+      }
+    }
 
     function resize() {
       const rect = canvas.parentElement.getBoundingClientRect();
@@ -1173,122 +1216,83 @@
       canvas.width = Math.floor(w * DPR);
       canvas.height = Math.floor(h * DPR);
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      buildGrid();
     }
     resize();
     window.addEventListener('resize', resize, { passive: true });
     observeVisibility(canvas, (v) => { isVisible = v; });
 
-    // Deterministic particle pool: Stealth exponential gain particles + flat competitor particles
-    const GAIN_PTS = Array.from({ length: 220 }, (_, i) => ({
-      u: (i * 0.6180339887) % 1,
-      row: (i % 11) / 10,
-      speed: 0.0018 + (i % 7) * 0.00045,
-      size: 1.5 + (i % 3) * 0.55,
-      spark: i % 14 === 0,
-      phase: i * 0.73,
-    }));
-
-    const OTHER_PTS = Array.from({ length: 58 }, (_, i) => ({
-      u: (i / 58),
-      jitter: ((i * 17) % 10) / 10,
-      phase: i * 1.1,
-    }));
-
-    function stealthCurveY(u) {
-      return h * (0.86 - 0.74 * Math.pow(Math.max(0, Math.min(1, u)), 1.48));
-    }
-
-    function otherCurveY(u) {
-      return h * (0.86 - 0.14 * Math.pow(Math.max(0, Math.min(1, u)), 0.75));
-    }
+    canvas.addEventListener('pointermove', (e) => {
+      const r = canvas.getBoundingClientRect();
+      pointerX = e.clientX - r.left;
+      pointerY = e.clientY - r.top;
+    }, { passive: true });
+    canvas.addEventListener('pointerleave', () => {
+      pointerX = -9999;
+      pointerY = -9999;
+    });
+    canvas.addEventListener('touchmove', (e) => {
+      if (!e.touches.length) return;
+      const r = canvas.getBoundingClientRect();
+      pointerX = e.touches[0].clientX - r.left;
+      pointerY = e.touches[0].clientY - r.top;
+    }, { passive: true });
+    canvas.addEventListener('touchend', () => {
+      pointerX = -9999;
+      pointerY = -9999;
+    });
 
     function render() {
       if (isVisible) {
         ctx.clearRect(0, 0, w, h);
         const dark = getTheme() === 'dark';
+        const repelR = 70;
 
-        // Subtle baseline & month markers
-        ctx.strokeStyle = dark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.07)';
-        ctx.lineWidth = 1;
-        for (const frac of [0.25, 0.5, 0.75]) {
-          const x = w * frac;
-          ctx.beginPath();
-          ctx.moveTo(x, 8);
-          ctx.lineTo(x, h - 8);
-          ctx.stroke();
-        }
-
-        // Other tools capped / flat line + muted amber-slate particles
-        ctx.beginPath();
-        for (let i = 0; i <= 40; i++) {
-          const u = i / 40;
-          const x = u * w;
-          const y = otherCurveY(u);
-          if (i === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = dark ? 'rgba(148, 163, 184, 0.32)' : 'rgba(100, 116, 139, 0.35)';
-        ctx.lineWidth = 1.25;
-        ctx.stroke();
-
-        for (const p of OTHER_PTS) {
-          const u = (p.u + t * 0.04) % 1;
-          const x = u * w;
-          const base = otherCurveY(u);
-          const y = Math.min(h - 6, base + p.jitter * (h - 8 - base));
-          ctx.fillStyle = dark ? 'rgba(245, 158, 11, 0.38)' : 'rgba(217, 119, 6, 0.42)';
-          ctx.beginPath();
-          ctx.arc(x, y, 1.5, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        // Stealth surging curve + rising glowing red/emerald gain particles
-        for (const p of GAIN_PTS) {
-          const u = REDUCED_MOTION ? p.u : (p.u + t * p.speed * 18) % 1;
-          const x = u * w;
-          const crestY = stealthCurveY(u);
-          const floorY = otherCurveY(u);
-          const bandH = Math.max(8, floorY - crestY);
-          const floatOffset = Math.sin(t * 2.2 + p.phase) * 3;
-          const y = Math.max(8, Math.min(h - 6, crestY + p.row * bandH * 0.92 + floatOffset));
-          const alpha = (0.32 + (1 - p.row) * 0.58) * (0.35 + u * 0.65);
-
-          if (p.spark) {
-            ctx.fillStyle = `rgba(16, 185, 129, ${Math.min(0.95, alpha * 1.15)})`;
-          } else {
-            ctx.fillStyle = dark
-              ? `rgba(239, 68, 68, ${alpha})`
-              : `rgba(220, 38, 38, ${alpha * 0.85})`;
+        for (const d of dots) {
+          if (!REDUCED_MOTION) {
+            const dx = d.x - pointerX;
+            const dy = d.y - pointerY;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < repelR * repelR && distSq > 0.01) {
+              const dist = Math.sqrt(distSq);
+              const force = (1 - dist / repelR) * 5.4;
+              d.vx += (dx / dist) * force;
+              d.vy += (dy / dist) * force;
+            }
+            // Spring back cleanly to exact grid home position
+            d.vx = (d.vx + (d.hx - d.x) * 0.11) * 0.78;
+            d.vy = (d.vy + (d.hy - d.y) * 0.11) * 0.78;
+            d.x += d.vx;
+            d.y += d.vy;
           }
+
+          if (d.emerald) {
+            ctx.fillStyle = dark ? '#10b981' : '#059669';
+          } else if (d.zone === 'api') {
+            ctx.fillStyle = dark ? 'rgba(96, 165, 250, 0.52)' : 'rgba(59, 130, 246, 0.55)';
+          } else if (d.zone === 'saas') {
+            ctx.fillStyle = dark ? 'rgba(245, 158, 11, 0.58)' : 'rgba(217, 119, 6, 0.6)';
+          } else {
+            ctx.fillStyle = dark ? 'rgba(239, 68, 68, 0.85)' : 'rgba(220, 38, 38, 0.8)';
+          }
+
           ctx.beginPath();
-          ctx.arc(x, y, p.spark ? p.size + 0.5 : p.size, 0, Math.PI * 2);
+          ctx.arc(d.x, d.y, 2.2, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        // Bright top trend stroke
+        // Clean stepped/rising trend line connecting top of dots
         ctx.beginPath();
-        for (let i = 0; i <= 50; i++) {
-          const u = i / 50;
+        for (let i = 0; i <= 60; i++) {
+          const u = i / 60;
           const x = u * w;
-          const y = stealthCurveY(u);
+          const y = curveYNorm(u) * h;
           if (i === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
-        ctx.strokeStyle = dark ? 'rgba(239, 68, 68, 0.92)' : 'rgba(220, 38, 38, 0.88)';
+        ctx.strokeStyle = dark ? '#ef4444' : '#dc2626';
         ctx.lineWidth = 2;
         ctx.stroke();
-
-        // Comparison anchor cues along the right edge
-        const syEnd = stealthCurveY(0.97);
-        const oyEnd = otherCurveY(0.97);
-        ctx.font = '600 12px "Inter Tight", sans-serif';
-        ctx.textAlign = 'right';
-        ctx.fillStyle = dark ? '#fca5a5' : '#b91c1c';
-        ctx.fillText('Stealth AI · +Buyers & Growth ($0/mo extra)', w - 12, Math.max(18, syEnd - 10));
-        ctx.fillStyle = dark ? 'rgba(255,255,255,0.5)' : 'rgba(15,23,42,0.55)';
-        ctx.fillText('Claude API & $39+/mo SaaS', w - 12, oyEnd - 10);
-
-        if (!REDUCED_MOTION) t += 0.016;
       }
       if (!REDUCED_MOTION) requestAnimationFrame(render);
     }

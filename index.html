@@ -10,16 +10,15 @@
   <link rel="icon" type="image/png" href="./stealth-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=47">
+  <link rel="stylesheet" href="./styles.css?v=48">
 </head>
 <body>
   <div class="cyber-scan-beam" id="cyberScanBeam" aria-hidden="true"></div>
 
-  <!-- WHITE -> CRIMSON RED SPLASH TRANSITION (2.5s) -->
+  <!-- WHITE -> CRIMSON RED SPLASH TRANSITION (LOGO ONLY) -->
   <div class="splash-overlay" id="splashOverlay" aria-hidden="true">
     <div class="splash-logo-wrap">
       <img src="./stealth-logo.png" alt="Stealth AI" class="splash-logo">
-      <span class="splash-word">stealth</span>
     </div>
   </div>
 
@@ -230,7 +229,7 @@
             <div class="integ-caption-bar" id="integCaptionBar">
               <strong id="integActiveName">Instagram</strong> &middot;
               <span class="status-txt" id="integActiveStatus">Active</span> &middot;
-              <span id="integActiveDesc">Pulls Reel "others" likers, price-asking comments &amp; competitor followers — warms &amp; DMs inside Chrome.</span>
+              <span id="integActiveDesc">Pulls Reel "others" likers, price-asking comments &amp; competitor followers — warms &amp; DMs straight from your browser session.</span>
             </div>
           </div>
         </div>
@@ -239,7 +238,7 @@
 
     <div class="dot-spacer"><div class="dot-spacer-inner"><div class="dot-spacer-fill"></div></div></div>
 
-    <!-- PERFORMANCE BENCHMARKS + HUMAN-SAFE CHROME PACING MERGED IN ONE SECTION -->
+    <!-- PERFORMANCE BENCHMARKS + HUMAN-SAFE BROWSER PACING MERGED IN ONE SECTION -->
     <section id="customers" class="rail-section section-rise">
       <div class="rail-wrap">
         <div class="rail-inner">
@@ -291,14 +290,15 @@
             </div>
           </div>
 
-          <!-- Particle Gain Visualizer: Stealth Growth vs Ongoing Fees -->
+          <!-- Interactive Dot-Matrix Gain Chart + Flush Squared Comparison Boxes -->
           <div class="usage-band">
             <div class="usage-top-bar">
               <div class="usage-legend">
-                <span class="ug-leg ug-leg--stealth"><i></i> Stealth AI · Pay once ($0 extra fees, compounding buyers)</span>
-                <span class="ug-leg ug-leg--other"><i></i> Claude API &amp; $39+/mo SaaS · Capped volume, recurring burn</span>
+                <span class="ug-leg ug-leg--api"><i></i> Claude / API Agents</span>
+                <span class="ug-leg ug-leg--saas"><i></i> Monthly SaaS ($39+/mo)</span>
+                <span class="ug-leg ug-leg--stealth"><i></i> Stealth AI · Pay Once (Moves when hovered)</span>
               </div>
-              <span class="ug-compare-cue">Full breakdown below &darr;</span>
+              <span class="ug-compare-cue">Matched directly to the comparison below &darr;</span>
             </div>
 
             <div class="usage-labels">
@@ -310,14 +310,6 @@
             <div class="usage-canvas-wrap">
               <canvas id="gainParticlesCanvas" aria-hidden="true"></canvas>
             </div>
-          </div>
-
-          <!-- Clear 3-Way Comparison Banner + 3 Colored Cards (Stealth Red Highlight) -->
-          <div class="compare-wrap">
-            <div class="compare-head-bar">
-              <h3>Compare Stealth AI against tools you rent forever</h3>
-              <p>Why one-time local execution beats per-token AI agents and $39+/mo subscription bots.</p>
-            </div>
 
             <div class="compare-strip">
               <div class="compare-box compare-box--api">
@@ -326,7 +318,7 @@
                   <span class="cb-tag">Pay per token</span>
                 </div>
                 <span class="cb-v">$200–$1,200+/mo forever</span>
-                <p class="cb-desc">Every prompt and lead lookup burns API credits, hits rate limits at scale, and still forces you to wire browsers yourself.</p>
+                <p class="cb-desc">Every prompt and lead lookup burns API credits, hits rate limits at scale, and forces manual setup.</p>
               </div>
 
               <div class="compare-box compare-box--saas">
@@ -335,16 +327,16 @@
                   <span class="cb-tag">Starts at $39+/mo</span>
                 </div>
                 <span class="cb-v">Starts from $39/mo &middot; no real results</span>
-                <p class="cb-desc">Hard lead &amp; seat caps, fake cloud spam bots, and zero real audience growth — cancel once and lose everything.</p>
+                <p class="cb-desc">Hard lead caps, cloud spam bots, and zero real audience growth — cancel once and lose everything.</p>
               </div>
 
               <div class="compare-box compare-box--stealth win">
                 <div class="cb-top">
                   <span class="cb-k">Stealth AI</span>
-                  <span class="cb-tag cb-tag--win">Recommended &middot; Own Forever</span>
+                  <span class="cb-tag cb-tag--win">Own Forever</span>
                 </div>
                 <span class="cb-v">One-time fee &middot; Real results forever</span>
-                <p class="cb-desc">Runs inside your real Chrome forever. Pulls live competitor buyers, warms naturally, DMs, and grows your brand with $0 API burn.</p>
+                <p class="cb-desc">Runs locally on your device forever. Pulls rival buyers, warms naturally, DMs, and grows your brand with $0 API burn.</p>
               </div>
             </div>
           </div>
@@ -374,7 +366,7 @@
                 </span>
               </button>
               <ul class="tier-perks">
-                <li>Embedded Chrome profile browser engine</li>
+                <li>Embedded local browser session engine</li>
                 <li>Google Maps + website competitor scanner</li>
                 <li>Local SQLite lead database</li>
               </ul>
@@ -566,9 +558,11 @@
           </a>
         </div>
 
-        <div class="wordmark-clip" aria-hidden="true">
-          <p class="wordmark-giant">stealth</p>
-          <p class="wordmark-giant wordmark-lightning">stealth</p>
+        <div class="footer-logo-clip" aria-hidden="true">
+          <div class="footer-logo-stage">
+            <img src="./stealth-logo.png" alt="" class="footer-logo-base">
+            <div class="footer-logo-lightning"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -615,6 +609,6 @@
     </div>
   </div>
 
-  <script src="./script.js?v=47"></script>
+  <script src="./script.js?v=48"></script>
 </body>
 </html>

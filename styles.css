@@ -2034,22 +2034,14 @@ button {
 
 .process-pin-outer {
   position: relative;
+  min-height: 240vh;
 }
 
 .process-sticky-frame {
-  position: relative;
+  position: sticky;
+  top: var(--nav-h-compact);
   width: 100%;
-}
-
-@media (min-width: 960px) {
-  .process-pin-outer {
-    min-height: 245vh;
-  }
-  .process-sticky-frame {
-    position: sticky;
-    top: var(--nav-h-compact);
-    z-index: 2;
-  }
+  z-index: 2;
 }
 
 .process-rail-inner {
@@ -3032,6 +3024,14 @@ button {
   display: block;
 }
 
+.ug-leg--api i {
+  background: #60a5fa;
+}
+
+.ug-leg--saas i {
+  background: #f59e0b;
+}
+
 .ug-leg--stealth {
   color: var(--ink);
 }
@@ -3039,10 +3039,6 @@ button {
 .ug-leg--stealth i {
   background: var(--accent-bright);
   box-shadow: 0 0 10px rgba(239, 68, 68, 0.7);
-}
-
-.ug-leg--other i {
-  background: var(--ink-muted);
 }
 
 .ug-compare-cue {
@@ -3074,7 +3070,8 @@ button {
 .usage-canvas-wrap {
   position: relative;
   width: 100%;
-  height: 196px;
+  height: 204px;
+  cursor: crosshair;
 }
 
 .usage-canvas-wrap canvas {
@@ -3168,89 +3165,52 @@ button {
   cursor: pointer;
 }
 
-.compare-wrap {
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  padding: 28px var(--pad) 34px;
-  background: var(--bg);
-}
-
-.compare-head-bar {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 20px;
-}
-
-.compare-head-bar h3 {
-  font-family: var(--font-tight);
-  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-}
-
-.compare-head-bar p {
-  font-size: 0.92rem;
-  color: var(--ink-muted);
-}
-
 .compare-strip {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 14px;
+  gap: 0;
+  margin-left: calc(var(--pad) * -1);
+  margin-right: calc(var(--pad) * -1);
+  border-top: 1px solid var(--line);
 }
 
 @media (min-width: 900px) {
   .compare-strip {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
+    grid-template-columns: 0.9fr 1.15fr 1.25fr;
   }
 }
 
 .compare-box {
-  padding: 22px;
-  border-radius: 16px;
+  padding: 22px var(--pad);
+  border-radius: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  border: 1px solid var(--line);
-  background: var(--surface);
+  gap: 8px;
+  background: var(--bg);
+  border: 1px solid transparent;
+  position: relative;
 }
 
-/* Box 1: Blue-Slate Tint (Claude / API Agents) */
+/* Box 1: Blue Glowing Outline only — Pure Black/Surface Inside */
 .compare-box--api {
-  background: linear-gradient(160deg, rgba(59, 130, 246, 0.12) 0%, rgba(15, 23, 42, 0.45) 100%);
-  border-color: rgba(96, 165, 250, 0.28);
+  border-color: rgba(96, 165, 250, 0.55);
+  box-shadow: inset 0 1px 0 rgba(96, 165, 250, 0.55), inset 0 0 20px rgba(59, 130, 246, 0.08);
 }
 
-[data-theme="light"] .compare-box--api {
-  background: linear-gradient(160deg, rgba(239, 246, 255, 0.95) 0%, rgba(248, 250, 252, 0.98) 100%);
-  border-color: rgba(59, 130, 246, 0.28);
-}
-
-/* Box 2: Warm Amber Tint (Monthly SaaS $39+/mo) */
+/* Box 2: Amber Glowing Outline only — Pure Black/Surface Inside */
 .compare-box--saas {
-  background: linear-gradient(160deg, rgba(245, 158, 11, 0.13) 0%, rgba(24, 18, 12, 0.45) 100%);
-  border-color: rgba(245, 158, 11, 0.3);
+  border-color: rgba(245, 158, 11, 0.58);
+  box-shadow: inset 0 1px 0 rgba(245, 158, 11, 0.55), inset 0 0 20px rgba(245, 158, 11, 0.08);
 }
 
-[data-theme="light"] .compare-box--saas {
-  background: linear-gradient(160deg, rgba(255, 251, 235, 0.96) 0%, rgba(254, 249, 239, 0.98) 100%);
-  border-color: rgba(245, 158, 11, 0.34);
-}
-
-/* Box 3: Crimson Red Spotlight Card (Stealth AI) */
+/* Box 3: Crimson Red Spotlight Outline — Pure Black/Surface Inside */
 .compare-box--stealth {
-  background: linear-gradient(155deg, rgba(220, 38, 38, 0.32) 0%, rgba(127, 29, 29, 0.34) 55%, rgba(24, 12, 14, 0.88) 100%);
-  border: 1.5px solid rgba(239, 68, 68, 0.72);
-  box-shadow: 0 18px 44px rgba(220, 38, 38, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-}
-
-[data-theme="light"] .compare-box--stealth {
-  background: linear-gradient(155deg, rgba(254, 226, 226, 0.96) 0%, rgba(254, 242, 242, 0.98) 100%);
-  border: 1.5px solid rgba(220, 38, 38, 0.65);
-  box-shadow: 0 16px 38px rgba(220, 38, 38, 0.14);
+  border: 1.5px solid #ef4444;
+  z-index: 2;
+  box-shadow:
+    inset 0 2px 0 #ef4444,
+    inset 0 0 26px rgba(220, 38, 38, 0.16),
+    0 0 28px rgba(220, 38, 38, 0.28);
 }
 
 .cb-top {
@@ -3548,63 +3508,74 @@ button {
   color: var(--ink-muted);
 }
 
-.wordmark-clip {
+.footer-logo-clip {
   position: relative;
-  container-type: inline-size;
-  overflow: hidden;
   border-top: 1px solid var(--line);
-}
-
-.wordmark-giant {
-  font-family: var(--font-tight);
-  text-align: center;
-  font-weight: 500;
-  font-size: 32cqw;
-  line-height: 1.18;
-  letter-spacing: -0.03em;
-  margin-top: -0.30em;
-  margin-bottom: -0.38em;
-  color: transparent;
-  background-image: linear-gradient(180deg, rgba(168, 173, 184, 0.34) 0%, rgba(110, 115, 128, 0.14) 70%, rgba(75, 80, 92, 0.05) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
+  height: clamp(120px, 19vw, 240px);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
   user-select: none;
 }
 
-[data-theme="light"] .wordmark-giant {
-  background-image: linear-gradient(180deg, rgba(100, 116, 139, 0.28) 0%, rgba(148, 163, 184, 0.14) 70%, rgba(203, 213, 225, 0.05) 100%);
+.footer-logo-stage {
+  position: relative;
+  width: clamp(240px, 38vw, 480px);
+  height: clamp(240px, 38vw, 480px);
+  margin-top: 16px;
 }
 
-.wordmark-lightning {
+.footer-logo-base {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: grayscale(1) brightness(0.75) opacity(0.32);
+}
+
+[data-theme="light"] .footer-logo-base {
+  filter: grayscale(1) brightness(0.35) opacity(0.24);
+}
+
+.footer-logo-lightning {
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(
-    108deg,
+  -webkit-mask-image: url('./stealth-logo.png');
+  mask-image: url('./stealth-logo.png');
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  background: linear-gradient(
+    112deg,
     transparent 34%,
-    rgba(220, 38, 38, 0.55) 45%,
-    rgba(239, 68, 68, 0.98) 49%,
-    rgba(255, 215, 215, 0.95) 50.5%,
-    rgba(220, 38, 38, 0.85) 52.5%,
-    transparent 63%
+    rgba(220, 38, 38, 0.65) 45%,
+    rgba(239, 68, 68, 1) 49.5%,
+    #ffffff 51%,
+    rgba(220, 38, 38, 0.9) 53%,
+    transparent 64%
   );
   background-size: 260% 100%;
   background-position: 140% 0;
-  filter: drop-shadow(0 0 18px rgba(239, 68, 68, 0.5));
-  animation: stealthRedLightning 4.2s cubic-bezier(0.35, 0, 0.2, 1) infinite;
+  filter: drop-shadow(0 0 24px rgba(239, 68, 68, 0.72));
+  animation: stealthRedLightning 4s cubic-bezier(0.35, 0, 0.2, 1) infinite;
   pointer-events: none;
 }
 
 @keyframes stealthRedLightning {
-  0%, 35% {
+  0%, 30% {
     background-position: 140% 0;
-    opacity: 0.25;
+    opacity: 0.15;
   }
-  52% {
+  50% {
     opacity: 1;
   }
   72%, 100% {
     background-position: -60% 0;
-    opacity: 0.25;
+    opacity: 0.15;
   }
 }
 
@@ -3784,42 +3755,55 @@ button {
 
 @media (max-width: 640px) {
   .process-rail-inner {
-    padding: 32px var(--pad) 38px;
+    padding: 20px var(--pad) 24px;
+  }
+  .ps-main-heading {
+    font-size: 1.48rem;
+    margin-bottom: 14px;
   }
   .ps-capsule {
-    height: 54px;
+    height: 48px;
     padding: 4px;
+    margin-bottom: 14px;
   }
   .ps-liquid-pill {
     top: 4px;
-    height: 44px;
+    height: 38px;
   }
   .ps-liquid-neck {
-    top: 9px;
-    height: 34px;
+    top: 8px;
+    height: 30px;
   }
   .ps-node-btn {
-    height: 44px;
-    padding: 0 4px;
+    height: 38px;
+    padding: 0 3px;
   }
   .ps-node-btn[aria-selected="true"] {
-    padding: 0 12px 0 4px;
+    padding: 0 10px 0 4px;
   }
   .ps-node-dot {
-    width: 34px;
-    height: 34px;
-    font-size: 0.85rem;
+    width: 30px;
+    height: 30px;
+    font-size: 0.8rem;
   }
   .ps-node-name {
-    font-size: 0.78rem;
+    font-size: 0.76rem;
   }
   .ps-card-left {
-    padding: 20px;
-    gap: 20px;
+    padding: 16px 18px;
+    gap: 12px;
+  }
+  .ps-circle-badge {
+    width: 32px;
+    height: 32px;
+    font-size: 0.82rem;
   }
   .ps-art-panel {
-    margin: 8px;
-    min-height: 230px;
+    margin: 6px;
+    min-height: 185px;
+  }
+  .ps-art-canvas {
+    padding: 10px;
   }
   .ok-h26-logomark {
     width: 30px;
