@@ -163,6 +163,22 @@
 
     const COLS = 96;
     const ROWS = 52;
+    const GREEN_ANCHORS = [
+      { r: 10, c: 58 }, { r: 12, c: 64 }, { r: 14, c: 44 }, { r: 14, c: 72 },
+      { r: 16, c: 78 }, { r: 18, c: 24 }, { r: 18, c: 52 }, { r: 20, c: 82 },
+      { r: 22, c: 70 }, { r: 24, c: 38 }, { r: 24, c: 64 }, { r: 28, c: 48 },
+      { r: 28, c: 76 }, { r: 30, c: 84 }, { r: 32, c: 30 }, { r: 32, c: 58 },
+      { r: 36, c: 44 }, { r: 36, c: 70 },
+    ];
+    const greenLookup = new Map();
+    const beacons = GREEN_ANCHORS.map((a, idx) => {
+      const b = { id: idx, r: a.r, c: a.c, x: -999, y: -999, onScreen: false };
+      greenLookup.set(`${a.r},${a.c}`, b);
+      return b;
+    });
+    window.__stealthWaveBeacons = beacons;
+    window.__stealthActiveWaveDotIds = new Set();
+
     let t = 0;
 
     function render() {
@@ -192,7 +208,30 @@
 
             const sx = centerX + xNorm * 2.65 * rowScale;
             const sy = baseY + yWorld * rowScale * 0.64;
-            if (sx < -12 || sx > w + 12 || sy < -12 || sy > h + 12) continue;
+            const gBeacon = greenLookup.get(`${r},${c}`);
+
+            if (sx < -12 || sx > w + 12 || sy < -12 || sy > h + 12) {
+              if (gBeacon) gBeacon.onScreen = false;
+              continue;
+            }
+
+            if (gBeacon) {
+              gBeacon.x = sx;
+              gBeacon.y = sy;
+              gBeacon.onScreen = true;
+              const isSelected = window.__stealthActiveWaveDotIds.has(gBeacon.id);
+              const pulse = 0.72 + 0.28 * Math.sin(t * 2.8 + gBeacon.id);
+              ctx.fillStyle = `rgba(16, 185, 129, ${isSelected ? 0.32 : 0.2 * pulse})`;
+              ctx.beginPath();
+              ctx.arc(sx, sy, isSelected ? 9 : 6.5, 0, Math.PI * 2);
+              ctx.fill();
+
+              ctx.fillStyle = `rgba(52, 211, 153, ${isSelected ? 1 : 0.88})`;
+              ctx.beginPath();
+              ctx.arc(sx, sy, isSelected ? 3.8 : 2.9, 0, Math.PI * 2);
+              ctx.fill();
+              continue;
+            }
 
             const crest = Math.max(0, Math.min(1, (ridge + osc1) * 0.65));
             const alpha = Math.min(0.95, (0.22 + crest * 0.78) * (0.38 + zNorm * 0.62));
@@ -217,6 +256,7 @@
             ctx.fill();
           }
         }
+        window.__stealthSyncWaveNotifs?.();
         if (!REDUCED_MOTION) t += 0.016;
       }
       if (!REDUCED_MOTION) requestAnimationFrame(render);
@@ -226,47 +266,148 @@
 
   function initHeroNotifStack() {
     const stack = document.getElementById('heroNotifStack');
-    if (!stack) return;
+    const heroEl = document.getElementById('top');
+    const contentEl = heroEl?.querySelector('.ok-h26-hero-content');
+    if (!stack || !heroEl) return;
 
     const NOTIFS = [
-      { app: 'Instagram', icon: 'instagram', time: 'now', msg: 'arjun.design commented "Price & link?" on a rival Reel — warmed & DM sent' },
-      { app: 'WhatsApp', icon: 'whatsapp', time: '1m ago', msg: 'Riya K. replied: "Done waiting on them — send me your pricing here"' },
-      { app: 'YouTube', icon: 'youtube', time: '2m ago', msg: 'dev_sam asked for alternatives under rival Shorts — offered yours first' },
-      { app: 'Google Maps', icon: 'googlemaps', time: '3m ago', msg: 'Captured 2★ rival reviewer ("Slow replies") — warm outreach queued' },
-      { app: 'LinkedIn', icon: 'linkedin', time: '4m ago', msg: 'Marcus Chen (Founder) accepted your warm intro & asked for a demo' },
-      { app: 'TikTok', icon: 'tiktok', time: '5m ago', msg: 'Pulled 48 active buyers from viral competitor comment thread' },
+      { app: 'Instagram', icon: 'instagram', time: 'now', msg: 'Buyer commented "Price?" on competitor Reel — warmed & DM sent' },
+      { app: 'WhatsApp', icon: 'whatsapp', time: 'now', msg: 'Qualified lead replied directly asking for package details' },
+      { app: 'YouTube', icon: 'youtube', time: '1m ago', msg: 'Viewer asked for tool recommendation on rival video — replied first' },
+      { app: 'Google Maps', icon: 'googlemaps', time: '2m ago', msg: 'Captured 2★ competitor review lead — warm offer queued' },
+      { app: 'LinkedIn', icon: 'linkedin', time: '2m ago', msg: 'Founder accepted warm intro & requested a walkthrough' },
+      { app: 'TikTok', icon: 'tiktok', time: '3m ago', msg: 'Active buyers pulled from viral competitor comment thread' },
     ];
 
-    let cursor = 0;
+    const activeItems = [];
+    let msgIdx = 0;
 
-    function renderStack() {
-      const visible = [
-        NOTIFS[cursor % NOTIFS.length],
-        NOTIFS[(cursor + 1) % NOTIFS.length],
-        NOTIFS[(cursor + 2) % NOTIFS.length],
-      ];
-      stack.innerHTML = visible.map((n, idx) => `
-        <div class="lg-notif${idx === 1 ? ' depth-1' : idx === 2 ? ' depth-2' : ''}">
-          <div class="lg-notif-icon">
-            <img src="./icons/${n.icon}.svg" alt="">
-          </div>
-          <div class="lg-notif-body">
-            <div class="lg-notif-top">
-              <span class="lg-notif-app">${n.app}</span>
-              <span class="lg-notif-time">${n.time}</span>
-            </div>
-            <div class="lg-notif-msg">${n.msg}</div>
-          </div>
-        </div>
-      `).join('');
+    function getSafeBeacons() {
+      const beacons = window.__stealthWaveBeacons || [];
+      const hRect = heroEl.getBoundingClientRect();
+      const cRect = contentEl?.getBoundingClientRect();
+      const mobile = hRect.width < 768;
+      const cardW = mobile ? 266 : 312;
+      const cardH = 88;
+      const halfW = cardW / 2;
+
+      return beacons.filter((b) => {
+        if (!b.onScreen) return false;
+        if (b.x < halfW + 16 || b.x > hRect.width - halfW - 16) return false;
+        if (b.y < 146 || b.y > hRect.height - 22) return false;
+        if (!mobile && cRect) {
+          const cx1 = cRect.left - hRect.left - 18;
+          const cy1 = cRect.top - hRect.top - 18;
+          const cx2 = cRect.right - hRect.left + 18;
+          const cy2 = cRect.bottom - hRect.top + 18;
+          const nx1 = b.x - halfW;
+          const nx2 = b.x + halfW;
+          const ny1 = b.y - cardH - 16;
+          const ny2 = b.y;
+          const overlapsCopy = !(nx2 < cx1 || nx1 > cx2 || ny2 < cy1 || ny1 > cy2);
+          if (overlapsCopy) return false;
+        }
+        return true;
+      });
     }
 
-    renderStack();
+    function pickRandomBeacon(candidates) {
+      const occupiedIds = new Set(activeItems.map((it) => it.beacon.id));
+      const free = candidates.filter((b) => !occupiedIds.has(b.id));
+      if (!free.length) return null;
+
+      if (activeItems.length === 0) {
+        return free[Math.floor(Math.random() * free.length)];
+      }
+
+      const MIN_DIST = 235;
+      const MAX_DIST = 620;
+      const spaced = free.filter((b) => {
+        let minD = Infinity;
+        for (const a of activeItems) {
+          const dx = Math.abs(b.x - a.beacon.x);
+          const dy = Math.abs(b.y - a.beacon.y);
+          const noOverlap = dx > 255 || dy > 105;
+          if (!noOverlap) return false;
+          const dist = Math.hypot(dx, dy);
+          if (dist < minD) minD = dist;
+        }
+        return minD >= MIN_DIST && minD <= MAX_DIST;
+      });
+
+      const pool = spaced.length ? spaced : free.filter((b) => activeItems.every((a) => Math.hypot(b.x - a.beacon.x, b.y - a.beacon.y) >= 180));
+      if (!pool.length) return null;
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function spawnOne() {
+      const maxActive = window.innerWidth < 768 ? 1 : 3;
+      if (activeItems.length >= maxActive) return;
+
+      const safe = getSafeBeacons();
+      const beacon = pickRandomBeacon(safe);
+      if (!beacon) return;
+
+      const n = NOTIFS[msgIdx % NOTIFS.length];
+      msgIdx++;
+
+      const el = document.createElement('div');
+      el.className = 'lg-notif';
+      el.style.left = `${beacon.x.toFixed(1)}px`;
+      el.style.top = `${beacon.y.toFixed(1)}px`;
+      el.innerHTML = `
+        <span class="lg-notif-beacon" aria-hidden="true"></span>
+        <div class="lg-notif-icon">
+          <img src="./icons/${n.icon}.svg" alt="">
+        </div>
+        <div class="lg-notif-body">
+          <div class="lg-notif-top">
+            <span class="lg-notif-app">${n.app}</span>
+            <span class="lg-notif-time">${n.time}</span>
+          </div>
+          <div class="lg-notif-msg">${n.msg}</div>
+        </div>
+      `;
+
+      stack.appendChild(el);
+      const item = { el, beacon };
+      activeItems.push(item);
+      window.__stealthActiveWaveDotIds.add(beacon.id);
+
+      const dwellMs = 3400 + Math.random() * 1200;
+      setTimeout(() => {
+        el.classList.add('exiting');
+        window.__stealthActiveWaveDotIds.delete(beacon.id);
+        setTimeout(() => {
+          el.remove();
+          const idx = activeItems.indexOf(item);
+          if (idx !== -1) activeItems.splice(idx, 1);
+        }, 680);
+      }, dwellMs);
+    }
+
+    window.__stealthSyncWaveNotifs = () => {
+      for (const item of activeItems) {
+        if (!item.beacon.onScreen) continue;
+        item.el.style.left = `${item.beacon.x.toFixed(1)}px`;
+        item.el.style.top = `${item.beacon.y.toFixed(1)}px`;
+      }
+    };
+
+    requestAnimationFrame(() => {
+      spawnOne();
+      if (!REDUCED_MOTION) {
+        setTimeout(spawnOne, 900);
+        setTimeout(spawnOne, 1800);
+      }
+    });
+
     if (!REDUCED_MOTION) {
-      setInterval(() => {
-        cursor = (cursor + 1) % NOTIFS.length;
-        renderStack();
-      }, 3200);
+      const loop = () => {
+        spawnOne();
+        setTimeout(loop, 1450 + Math.random() * 850);
+      };
+      setTimeout(loop, 2400);
     }
   }
 
