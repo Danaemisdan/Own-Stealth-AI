@@ -1036,7 +1036,6 @@
     if (!tablist || !panel) return;
 
     let activeIdx = 0;
-    let paused = false;
     let timer = null;
 
     function selectTab(idx) {
@@ -1075,13 +1074,9 @@
       if (timer) clearInterval(timer);
       if (REDUCED_MOTION) return;
       timer = setInterval(() => {
-        if (!paused) selectTab((activeIdx + 1) % CUSTOMERS.length);
-      }, 6000);
+        selectTab((activeIdx + 1) % CUSTOMERS.length);
+      }, 3400);
     }
-
-    const sec = document.getElementById('customers');
-    sec?.addEventListener('mouseenter', () => { paused = true; });
-    sec?.addEventListener('mouseleave', () => { paused = false; });
 
     selectTab(0);
     restartTimer();

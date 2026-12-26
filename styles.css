@@ -345,7 +345,7 @@ button {
 }
 
 .lc-progress {
-  animation: lc-fill 6000ms linear both;
+  animation: lc-fill 3400ms linear both;
 }
 
 @media (prefers-reduced-motion: reduce) {
