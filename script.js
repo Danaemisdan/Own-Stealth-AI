@@ -652,14 +652,12 @@
     function syncCapsuleAndTicks(animateNeck) {
       const btn = stepBtns[activeIdx];
       if (!btn || !rulerSurface || !liquidPill) return;
-      const surfRect = rulerSurface.getBoundingClientRect();
-      const btnRect = btn.getBoundingClientRect();
-      if (!surfRect.width || !btnRect.width) return;
+      const surfWidth = rulerSurface.clientWidth;
+      const widthPx = btn.offsetWidth + 2;
+      const leftPx = stepsRow.offsetLeft + btn.offsetLeft - 1;
+      if (!surfWidth || !widthPx) return;
 
-      const leftPx = btnRect.left - surfRect.left;
-      const widthPx = btnRect.width;
       const centerPx = leftPx + widthPx / 2;
-
       liquidPill.style.left = `${leftPx.toFixed(1)}px`;
       liquidPill.style.width = `${widthPx.toFixed(1)}px`;
 
@@ -682,6 +680,8 @@
       lastPillCenter = centerPx;
 
       // Hide ruler ticks covered by any step button & swell ticks flanking the pill
+      const surfRect = rulerSurface.getBoundingClientRect();
+      const btnRect = btn.getBoundingClientRect();
       const btnBoxes = stepBtns.map((b) => b.getBoundingClientRect());
       const pillRight = btnRect.right;
       tickEls.forEach((tick) => {
@@ -689,7 +689,7 @@
         const tx = tRect.left + tRect.width / 2;
         const isCovered = btnBoxes.some((box) => tx >= box.left - 4 && tx <= box.right + 4);
         tick.classList.toggle('covered', isCovered);
-        if (!isCovered) {
+        if (!isCovered && surfRect.width) {
           const distEdge = Math.min(Math.abs(tx - btnRect.left), Math.abs(tx - pillRight));
           const swell = Math.max(0, 1 - distEdge / 68);
           tick.style.transform = `scaleY(${(1 + swell * 0.55).toFixed(2)})`;
@@ -751,6 +751,23 @@
         jumpToStep((activeIdx - 1 + PROCESS_STEPS.length) % PROCESS_STEPS.length);
       }
     });
+
+    const onWheelLock = (e) => {
+      if (REDUCED_MOTION || performance.now() < manualLockUntil) return;
+      const rect = outer.getBoundingClientRect();
+      const stickyFrame = outer.querySelector('.process-sticky-frame');
+      const frameH = stickyFrame?.offsetHeight || 620;
+      const inStickyZone = rect.top <= 62 && rect.bottom >= frameH + 70;
+      if (!inStickyZone) return;
+
+      // Normalize huge trackpad / fast wheel flicks so user sees every step at constant pace
+      const MAX_STEP_PX = 42;
+      if (Math.abs(e.deltaY) > MAX_STEP_PX) {
+        e.preventDefault();
+        window.scrollBy({ top: Math.sign(e.deltaY) * MAX_STEP_PX, behavior: 'auto' });
+      }
+    };
+    window.addEventListener('wheel', onWheelLock, { passive: false });
 
     const onScroll = () => {
       if (performance.now() < manualLockUntil) return;
@@ -1203,7 +1220,6 @@
             x: hx, y: hy,
             vx: 0, vy: 0,
             zone,
-            emerald: zone === 'stealth' && hy < topY + 26 && ((Math.round(hx) + Math.round(hy)) % 5 === 0),
           });
         }
       }
@@ -1266,14 +1282,12 @@
             d.y += d.vy;
           }
 
-          if (d.emerald) {
-            ctx.fillStyle = dark ? '#10b981' : '#059669';
-          } else if (d.zone === 'api') {
-            ctx.fillStyle = dark ? 'rgba(96, 165, 250, 0.52)' : 'rgba(59, 130, 246, 0.55)';
+          if (d.zone === 'api') {
+            ctx.fillStyle = dark ? 'rgba(96, 165, 250, 0.56)' : 'rgba(59, 130, 246, 0.58)';
           } else if (d.zone === 'saas') {
-            ctx.fillStyle = dark ? 'rgba(245, 158, 11, 0.58)' : 'rgba(217, 119, 6, 0.6)';
+            ctx.fillStyle = dark ? 'rgba(245, 158, 11, 0.6)' : 'rgba(217, 119, 6, 0.6)';
           } else {
-            ctx.fillStyle = dark ? 'rgba(239, 68, 68, 0.85)' : 'rgba(220, 38, 38, 0.8)';
+            ctx.fillStyle = dark ? 'rgba(239, 68, 68, 0.88)' : 'rgba(220, 38, 38, 0.84)';
           }
 
           ctx.beginPath();
@@ -1281,7 +1295,7 @@
           ctx.fill();
         }
 
-        // Clean stepped/rising trend line connecting top of dots
+        // Crisp white trend line connecting top of dots
         ctx.beginPath();
         for (let i = 0; i <= 60; i++) {
           const u = i / 60;
@@ -1290,7 +1304,7 @@
           if (i === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
-        ctx.strokeStyle = dark ? '#ef4444' : '#dc2626';
+        ctx.strokeStyle = dark ? 'rgba(255, 255, 255, 0.92)' : 'rgba(15, 23, 42, 0.88)';
         ctx.lineWidth = 2;
         ctx.stroke();
       }

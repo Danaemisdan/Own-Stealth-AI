@@ -2034,7 +2034,7 @@ button {
 
 .process-pin-outer {
   position: relative;
-  min-height: 240vh;
+  min-height: 310vh;
 }
 
 .process-sticky-frame {
@@ -2174,12 +2174,11 @@ button {
   align-items: center;
   gap: 10px;
   height: 46px;
-  padding: 0 8px;
+  padding: 0 6px;
   border-radius: 999px;
   cursor: pointer;
   user-select: none;
   white-space: nowrap;
-  transition: padding 0.36s var(--smooth-ease);
 }
 
 .ps-node-btn[aria-selected="true"] {
@@ -2187,8 +2186,8 @@ button {
 }
 
 .ps-node-dot {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 999px;
   display: grid;
   place-items: center;
@@ -2209,8 +2208,8 @@ button {
 }
 
 .ps-node-btn[aria-selected="true"] .ps-node-dot {
-  background: rgba(255, 255, 255, 0.18);
-  border-color: rgba(255, 255, 255, 0.36);
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.42);
   color: #ffffff;
   transform: none;
 }
@@ -3168,15 +3167,16 @@ button {
 .compare-strip {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0;
+  gap: 10px;
   margin-left: calc(var(--pad) * -1);
   margin-right: calc(var(--pad) * -1);
-  border-top: 1px solid var(--line);
+  background: var(--bg);
 }
 
 @media (min-width: 900px) {
   .compare-strip {
     grid-template-columns: 0.9fr 1.15fr 1.25fr;
+    gap: 12px;
   }
 }
 
@@ -3193,14 +3193,14 @@ button {
 
 /* Box 1: Blue Glowing Outline only — Pure Black/Surface Inside */
 .compare-box--api {
-  border-color: rgba(96, 165, 250, 0.55);
-  box-shadow: inset 0 1px 0 rgba(96, 165, 250, 0.55), inset 0 0 20px rgba(59, 130, 246, 0.08);
+  border-color: rgba(96, 165, 250, 0.65);
+  box-shadow: inset 0 1px 0 rgba(96, 165, 250, 0.55), 0 0 14px rgba(59, 130, 246, 0.14);
 }
 
 /* Box 2: Amber Glowing Outline only — Pure Black/Surface Inside */
 .compare-box--saas {
-  border-color: rgba(245, 158, 11, 0.58);
-  box-shadow: inset 0 1px 0 rgba(245, 158, 11, 0.55), inset 0 0 20px rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.68);
+  box-shadow: inset 0 1px 0 rgba(245, 158, 11, 0.55), 0 0 14px rgba(245, 158, 11, 0.14);
 }
 
 /* Box 3: Crimson Red Spotlight Outline — Pure Black/Surface Inside */
@@ -3209,8 +3209,7 @@ button {
   z-index: 2;
   box-shadow:
     inset 0 2px 0 #ef4444,
-    inset 0 0 26px rgba(220, 38, 38, 0.16),
-    0 0 28px rgba(220, 38, 38, 0.28);
+    0 0 22px rgba(239, 68, 68, 0.28);
 }
 
 .cb-top {
@@ -3511,7 +3510,7 @@ button {
 .footer-logo-clip {
   position: relative;
   border-top: 1px solid var(--line);
-  height: clamp(120px, 19vw, 240px);
+  height: clamp(200px, 28vw, 340px);
   overflow: hidden;
   display: flex;
   justify-content: center;
@@ -3521,9 +3520,9 @@ button {
 
 .footer-logo-stage {
   position: relative;
-  width: clamp(240px, 38vw, 480px);
-  height: clamp(240px, 38vw, 480px);
-  margin-top: 16px;
+  width: clamp(260px, 37vw, 450px);
+  height: clamp(260px, 37vw, 450px);
+  margin-top: 6px;
 }
 
 .footer-logo-base {
@@ -3531,11 +3530,11 @@ button {
   height: 100%;
   object-fit: contain;
   display: block;
-  filter: grayscale(1) brightness(0.75) opacity(0.32);
+  filter: grayscale(1) brightness(0.85) opacity(0.45);
 }
 
 [data-theme="light"] .footer-logo-base {
-  filter: grayscale(1) brightness(0.35) opacity(0.24);
+  filter: grayscale(1) brightness(0.35) opacity(0.32);
 }
 
 .footer-logo-lightning {
