@@ -163,12 +163,12 @@
     observeVisibility(canvas, (v) => { isVisible = v; });
 
     const SIGNAL_TEXTS = [
+      'YouTube · Rival commenter warmed',
       'IG Reel · "Price?" buyer captured',
-      '2★ Maps Review · Ready-to-switch lead',
-      'LinkedIn · Decision-maker warmed',
-      'Rival follower · Warm DM queued',
-      'Local business · Verified contact saved',
-      'WhatsApp · Quote requested',
+      '2★ Maps Review · Ready client found',
+      'LinkedIn · Startup founder connected',
+      'Freelance · Warm project inquiry',
+      'TikTok · Viral audience captured',
     ];
 
     // Two live green beacon dots riding the wave
@@ -358,79 +358,79 @@
      ------------------------------------------------------------------------ */
   const BROWSER_MODES = {
     reels: {
-      tab: 'Instagram · @rival_studio/reels',
-      url: 'https://instagram.com/rival_studio/reels/',
-      hud: 'Agent Running · Extracting Reel "others" likers & price comments...',
-      foot: 'LOCAL CHROME SESSION · 0 API TOKENS BURNED',
+      tab: 'Instagram & YouTube · Rival Audience',
+      url: 'https://instagram.com/rival_channel/reels/',
+      hud: 'Agent Running · Capturing Reel likers, YouTube commenters & active buyers...',
+      foot: 'FOR CREATORS, CHANNELS & BRANDS · $0 API FEES',
       captured: '1,420',
       targets: [
-        { cls: 'hot', tag: 'COMMENT · PRICE ASK', title: '@arjun_garments', sub: 'Commented "Price & wholesale MOQ?" 2m ago' },
-        { cls: 'win', tag: 'REEL LIKERS ("OTHERS")', title: '1,420 Hidden Buyers', sub: 'Extracted straight from active Reel engagement' },
-        { cls: '', tag: 'FOLLOWER GRAPH', title: '@mehta_exports', sub: 'Follows 3 rivals · High-intent local buyer' },
-        { cls: 'win', tag: 'SAVED LOCALLY', title: 'SQLite + CSV Ready', sub: 'Zero credit cap · 100% yours on disk' },
+        { cls: 'hot', tag: 'COMMENT · BUYER INTENT', title: '@arjun_studio', sub: 'Asked "Price & link?" on rival Reel 2m ago' },
+        { cls: 'win', tag: 'SHORTS & REEL LIKERS', title: '1,420 Active Viewers', sub: 'Pulled straight from high-engagement rival drops' },
+        { cls: '', tag: 'YOUTUBE COMMENTS', title: '312 Channel Subscribers', sub: 'People asking for tools & alternatives in comments' },
+        { cls: 'win', tag: 'VIRAL LOOP READY', title: 'SQLite + CSV Owned', sub: 'Use for DMs, collabs, or instant sales outreach' },
       ],
       feed: [
-        { name: '@arjun_garments', meta: 'Asked "Price?" on Reel', badge: 'HOT INTENT', cls: 'red' },
-        { name: '@mehta_exports', meta: 'Rival Reel liker', badge: 'WARMED ✓', cls: 'green' },
-        { name: '@studio_karthik', meta: 'Asked "Delivery time?"', badge: 'DM SENT', cls: 'red' },
-        { name: 'buyers_export.csv', meta: '1,420 rows saved locally', badge: 'EXPORTED', cls: 'green' },
+        { name: '@arjun_studio', meta: 'Asked "Price?" on Reel', badge: 'HOT BUYER', cls: 'red' },
+        { name: 'YouTube Commenter', meta: 'Asked for alternative', badge: 'WARMED ✓', cls: 'green' },
+        { name: '@creator_hub', meta: 'Rival Reel liker', badge: 'DM SENT', cls: 'red' },
+        { name: 'audience_export.csv', meta: '1,420 active profiles', badge: 'EXPORTED', cls: 'green' },
       ],
     },
     maps: {
-      tab: 'Google Maps · Competitors Nearby',
-      url: 'https://google.com/maps/search/competitors',
-      hud: 'Agent Running · Scraping websites, phones & 1–3★ rival reviews...',
-      foot: 'GLOBAL + LOCAL MAPS ENGINE · UNLIMITED',
+      tab: 'Google Maps · Freelance & B2B Clients',
+      url: 'https://google.com/maps/search/businesses',
+      hud: 'Agent Running · Pulling websites, phones & 1–3★ rival reviews...',
+      foot: 'FREELANCERS · AGENCIES · STARTUPS · COMPANIES',
       captured: '684',
       targets: [
-        { cls: 'hot', tag: '2★ RIVAL REVIEW', title: '"Took 2 weeks to reply"', sub: 'Captured buyer frustrated with slow rival support' },
-        { cls: 'win', tag: 'WEBSITE + PHONE', title: '312 Local Businesses', sub: 'Phones, emails & IG/LinkedIn handles mapped' },
-        { cls: '', tag: 'COMPETITOR RATING', title: '42 Rivals Ranked', sub: 'Sorted by review weakness & response gaps' },
-        { cls: 'win', tag: 'WIN-OVER QUEUE', title: 'Auto-Pitch Ready', sub: 'Addresses exact complaint in warm outreach' },
+        { cls: 'hot', tag: '2★ RIVAL REVIEW', title: '"Slow support & delays"', sub: 'Turn frustrated rival customers into your clients' },
+        { cls: 'win', tag: 'DIRECT CONTACTS', title: '312 Companies Mapped', sub: 'Websites, phones, emails & LinkedIn handles ready' },
+        { cls: '', tag: 'FREELANCE & AGENCY', title: '42 Local Leads Ranked', sub: 'Spots businesses needing better sites, ads, or video' },
+        { cls: 'win', tag: 'WIN-OVER QUEUE', title: 'Personalized Pitch', sub: 'Reaches out calmly with the exact fix they want' },
       ],
       feed: [
-        { name: '2★ Reviewer · Mumbai', meta: '"No reply for 10 days"', badge: 'WIN-OVER', cls: 'red' },
-        { name: 'Apex Prints · +91-98...', meta: 'Website + IG + Email', badge: 'MAPPED ✓', cls: 'green' },
-        { name: 'Craft Co · 3.4★ Maps', meta: '18 low-star buyer leads', badge: 'QUEUED', cls: 'red' },
-        { name: 'maps_rivals.xlsx', meta: '684 verified contacts', badge: 'SAVED', cls: 'green' },
+        { name: '2★ Reviewer · Local', meta: '"No reply for 10 days"', badge: 'WIN-OVER', cls: 'red' },
+        { name: 'Apex Studio · +91-98...', meta: 'Site + IG + Direct Mail', badge: 'MAPPED ✓', cls: 'green' },
+        { name: 'SaaS Startup · LI', meta: 'Founder & growth lead', badge: 'QUEUED', cls: 'red' },
+        { name: 'clients_list.xlsx', meta: '684 verified contacts', badge: 'SAVED', cls: 'green' },
       ],
     },
     warm: {
-      tab: 'Chrome Warm-Up · Signed-In Profile',
+      tab: 'Chrome Warm-Up · Sales & Subscribers',
       url: 'https://instagram.com/direct/inbox/',
-      hud: 'Agent Running · Human-paced follow + context-aware warm DM...',
-      foot: 'ZERO CLOUD BOTS · REAL CHROME PROFILE',
+      hud: 'Agent Running · Human-paced warm-up + personal DM for sales...',
+      foot: 'ZERO CLOUD BOTS · REAL CHROME SESSION',
       captured: '391',
       targets: [
-        { cls: 'win', tag: 'STEP 01 · WARM-UP', title: 'Polite Follow + View', sub: 'Prospect recognizes your brand before any DM' },
-        { cls: 'hot', tag: 'STEP 02 · HUMAN TYPING', title: '45–110ms Keystrokes', sub: 'Randomized delays mimic real manual browsing' },
-        { cls: 'win', tag: 'STEP 03 · CONTEXT DM', title: 'No Cold Templates', sub: 'References their exact comment or review gap' },
-        { cls: '', tag: 'STEP 04 · REPLY', title: '"Send pricing on WhatsApp"', sub: 'Warm lead moved straight to your close list' },
+        { cls: 'win', tag: 'STEP 01 · NOTICE YOU', title: 'Follow + Story View', sub: 'Prospect sees your channel before any message' },
+        { cls: 'hot', tag: 'STEP 02 · HUMAN PACING', title: '45–110ms Keystrokes', sub: 'Natural pauses keep every account safe' },
+        { cls: 'win', tag: 'STEP 03 · REAL CONTEXT', title: 'Zero Cold Spam', sub: 'Mentions their comment, niche, or rival review' },
+        { cls: '', tag: 'STEP 04 · CLOSE SALE', title: '"Send link / pricing"', sub: 'Converts viewers and leads straight to WhatsApp or site' },
       ],
       feed: [
-        { name: '@rahul_traders', meta: 'Warm DM delivered', badge: 'REPLIED ✓', cls: 'green' },
-        { name: 'Priya K. · 2★ Lead', meta: 'Followed 3h before DM', badge: 'WARMED ✓', cls: 'green' },
-        { name: '@kora_supply', meta: 'Human pause: 48s', badge: 'ACTIVE', cls: 'red' },
-        { name: 'Account Trust Shield', meta: '0 flags · Local IP', badge: '100% SAFE', cls: 'green' },
+        { name: '@rahul_traders', meta: 'Warm DM replied', badge: 'SALE CLOSED ✓', cls: 'green' },
+        { name: 'YouTube Viewer', meta: 'Subscribed & replied', badge: 'CONVERTED ✓', cls: 'green' },
+        { name: '@kora_supply', meta: 'Human pause: 48s', badge: 'WARMING', cls: 'red' },
+        { name: 'Chrome Trust Shield', meta: '0 flags · Local IP', badge: '100% SAFE', cls: 'green' },
       ],
     },
     feeds: {
-      tab: 'Auto-Publisher · IG · LI · FB · X',
-      url: 'https://stealth.local/feed-scheduler',
-      hud: 'Agent Running · Publishing daily proof & offers across 4 feeds...',
-      foot: 'COMPOUNDING ORGANIC REACH · ZERO AD SPEND',
+      tab: 'Viral Growth · IG · YT · LI · X · FB',
+      url: 'https://stealth.local/viral-growth',
+      hud: 'Agent Running · Posting daily offers & content across every channel...',
+      foot: 'GO VIRAL · BUILD AUDIENCE · COMPOUND SALES',
       captured: '48,300',
       targets: [
-        { cls: 'hot', tag: 'INSTAGRAM FEED', title: 'Daily Proof Reels', sub: 'Keeps warmed rival buyers coming back daily' },
-        { cls: 'win', tag: 'LINKEDIN B2B', title: 'Founder Authority Posts', sub: 'Converts profile visitors into inbound DMs' },
-        { cls: '', tag: 'FACEBOOK + GROUPS', title: 'Local Offer Drops', sub: 'Auto-published from your signed-in Chrome' },
-        { cls: 'win', tag: 'X / TWITTER', title: 'Threads & Replies', sub: 'Zero external scheduler subscriptions needed' },
+        { cls: 'hot', tag: 'REELS & SHORTS', title: 'Daily Viral Hooks', sub: 'Keeps rival viewers coming back to your channel' },
+        { cls: 'win', tag: 'LINKEDIN & X', title: 'Founder & Creator Posts', sub: 'Turns profile traffic into inbound clients & users' },
+        { cls: '', tag: 'FACEBOOK + GROUPS', title: 'Community Offer Drops', sub: 'Auto-published from your signed-in Chrome' },
+        { cls: 'win', tag: 'COMPOUNDING REACH', title: 'You Own Every Follower', sub: 'No external scheduler fees — grows your brand 24/7' },
       ],
       feed: [
-        { name: 'Instagram Reel', meta: 'Published · 48h Dispatch', badge: 'LIVE ✓', cls: 'green' },
-        { name: 'LinkedIn Post', meta: 'Published · Case Proof', badge: 'LIVE ✓', cls: 'green' },
-        { name: 'Facebook Page', meta: 'Published · Offer Card', badge: 'LIVE ✓', cls: 'green' },
-        { name: 'X / Twitter Thread', meta: 'Scheduled · +4h', badge: 'QUEUED', cls: 'red' },
+        { name: 'Instagram Reel', meta: 'Published · Viral Hook', badge: 'LIVE ✓', cls: 'green' },
+        { name: 'YouTube Shorts', meta: 'Engaged 140 commenters', badge: 'GROWING ✓', cls: 'green' },
+        { name: 'LinkedIn Post', meta: 'Inbound client DM', badge: 'LIVE ✓', cls: 'green' },
+        { name: 'X / Twitter Thread', meta: 'Auto-posted · 4.2K views', badge: 'VIRAL', cls: 'red' },
       ],
     },
   };
@@ -911,16 +911,18 @@
     observeVisibility(canvas, (v) => { isVisible = v; });
 
     const DOME_PTS = [];
-    for (let i = 0; i < 420; i++) {
-      const u = Math.random();
-      const v = Math.random();
-      const theta = u * 2 * Math.PI;
-      const phi = Math.acos(v); // top hemisphere only
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    const DOME_N = 960;
+    for (let i = 0; i < DOME_N; i++) {
+      const y = 1 - (i / (DOME_N - 1)); // 1..0 top hemisphere only
+      const r = Math.sqrt(Math.max(0, 1 - y * y));
+      const theta = golden * i;
       DOME_PTS.push({
-        x: Math.sin(phi) * Math.cos(theta),
-        y: -Math.cos(phi),
-        z: Math.sin(phi) * Math.sin(theta),
-        spark: i % 15 === 0,
+        x: Math.cos(theta) * r,
+        y: -y,
+        z: Math.sin(theta) * r,
+        spark: i % 23 === 0,
+        emerald: i % 41 === 0,
       });
     }
 
@@ -928,7 +930,7 @@
       if (isVisible) {
         ctx.clearRect(0, 0, w, h);
         const dark = getTheme() === 'dark';
-        const rad = Math.min(w * 0.44, h * 0.65);
+        const rad = Math.min(w * 0.46, h * 0.68);
         const cx = w * 0.5;
         const cy = h * 0.98;
         const cos = Math.cos(t);
@@ -937,18 +939,22 @@
         for (const pt of DOME_PTS) {
           const rx = pt.x * cos - pt.z * sin;
           const rz = pt.z * cos + pt.x * sin;
-          if (rz < -0.25) continue;
+          if (rz < -0.22) continue;
           const sx = cx + rx * rad;
           const sy = cy + pt.y * rad;
-          const depth = Math.max(0.15, (rz + 0.3) / 1.3);
-          ctx.fillStyle = pt.spark
-            ? `rgba(255, 255, 255, ${depth * 0.9})`
-            : (dark ? `rgba(220, 38, 38, ${depth * 0.72})` : `rgba(185, 28, 28, ${depth * 0.55})`);
+          const depth = Math.max(0.18, (rz + 0.25) / 1.25);
+          if (pt.emerald) {
+            ctx.fillStyle = `rgba(16, 185, 129, ${depth * 0.9})`;
+          } else if (pt.spark) {
+            ctx.fillStyle = `rgba(255, 255, 255, ${depth * 0.95})`;
+          } else {
+            ctx.fillStyle = dark ? `rgba(239, 68, 68, ${depth * 0.78})` : `rgba(185, 28, 28, ${depth * 0.62})`;
+          }
           ctx.beginPath();
-          ctx.arc(sx, sy, pt.spark ? 2.4 : 1.7, 0, Math.PI * 2);
+          ctx.arc(sx, sy, pt.spark || pt.emerald ? 2.6 : 1.75, 0, Math.PI * 2);
           ctx.fill();
         }
-        if (!REDUCED_MOTION) t += 0.0025;
+        if (!REDUCED_MOTION) t += 0.0028;
       }
       if (!REDUCED_MOTION) requestAnimationFrame(render);
     }
