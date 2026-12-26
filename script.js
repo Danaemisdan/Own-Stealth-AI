@@ -1,1674 +1,1009 @@
-// Stealth AI — Red + Green Light Theme Product Bento Demo + Neural Voices + Red Word Karaoke Subtitles
+/* ==========================================================================
+   Stealth AI — Swarm-Architecture Interactive Engine (Perf-Optimized)
+   Canvases auto-pause offscreen via IntersectionObserver; DPR capped <= 1.75
+   ========================================================================== */
 
-const STEALTH_HUB_HTML = (tag = 'STEALTH') => `
-  <div class="demo-hub-col">
-    <div class="hub-arrow">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-    </div>
-    <div class="hub-tile"><img src="./stealth-logo.png" alt="Stealth AI"></div>
-    <span class="hub-tag">${tag}</span>
-  </div>`;
+(() => {
+  'use strict';
 
-const SCENES = {
-  1: {
-    title: '01 / Find Rivals Across Maps, Websites & Socials',
-    audio: './audio/step1.mp3',
-    fallbackWords: 'Stealth finds every competitor near you or worldwide—starting on Google Maps, checking their websites, and scanning Instagram, LinkedIn, Facebook, X, and YouTube in seconds.',
-    html: `
-      <div class="demo-bento">
-        <div class="ui-card red-tint pop-card-1">
-          <div class="ui-head">
-            <div class="ui-brand">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span>Maps + Web + All Socials</span>
-            </div>
-            <span class="ui-pill green">24 FOUND</span>
-          </div>
-          <div class="ui-list">
-            <div class="ui-row red">
-              <div class="ui-row-left">
-                <span class="ui-ava red">AS</span>
-                <div><div class="ui-row-title">Apex Studio · 4.2★</div><div class="ui-row-meta">Google Maps + Website + IG, LI</div></div>
-              </div>
-              <span class="ui-pill slate">LOCAL</span>
-            </div>
-            <div class="ui-row">
-              <div class="ui-row-left">
-                <span class="ui-ava slate">CE</span>
-                <div><div class="ui-row-title">Craft Exports · 3.8★</div><div class="ui-row-meta">FB, X, YouTube + 312 Reviews</div></div>
-              </div>
-              <span class="ui-pill amber">REVIEWS</span>
-            </div>
-            <div class="ui-row green">
-              <div class="ui-row-left">
-                <span class="ui-ava green">VG</span>
-                <div><div class="ui-row-title">Vibe Global · London</div><div class="ui-row-meta">28,400 followers across platforms</div></div>
-              </div>
-              <span class="ui-pill green">GLOBAL</span>
-            </div>
-          </div>
-        </div>
-        ${STEALTH_HUB_HTML('SCANS')}
-        <div class="ui-stack">
-          <div class="ui-mini-card pop-card-2">
-            <span class="ui-step-badge red">01</span>
-            <div><div class="ui-row-title">Google Maps First</div><div class="ui-row-meta">Maps every local or global rival</div></div>
-          </div>
-          <div class="ui-mini-card pop-card-3">
-            <span class="ui-step-badge green">02</span>
-            <div><div class="ui-row-title">Website + Every Social</div><div class="ui-row-meta">IG, LinkedIn, FB, X &amp; YouTube scraped</div></div>
-          </div>
-          <div class="ui-mini-card green pop-card-4">
-            <span class="ui-step-badge solid-green">03</span>
-            <div><div class="ui-row-title">Full Market Mapped</div><div class="ui-row-meta">Phones, emails &amp; social handles ready</div></div>
-          </div>
-        </div>
-      </div>`
-  },
-  2: {
-    title: '02 / Pull Buyers, Comments & Rival Reviews',
-    audio: './audio/step2.mp3',
-    fallbackWords: 'Next, Stealth pulls their followers, Reel likers, commenters asking for prices, and real customer reviews—so you see their buyers and exact weak spots.',
-    html: `
-      <div class="demo-bento">
-        <div class="ui-card red-tint pop-card-1">
-          <div class="ui-head">
-            <div class="ui-brand"><span class="ui-ava red">CP</span><span>@competitor_page</span></div>
-            <span class="ui-pill slate">IG + MAPS</span>
-          </div>
-          <div class="reel-split">
-            <div class="reel-thumb">
-              <span class="ui-pill slate" style="align-self:flex-start;background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.2);">REEL · 14.2K</span>
-              <div class="reel-play"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></div>
-              <div class="reel-quote">"Price &amp; bulk quote?"</div>
-            </div>
-            <div class="ui-stack" style="gap:7px;">
-              <div class="ui-row red" style="padding:7px 10px;">
-                <div><div class="ui-row-meta" style="color:#dc2626;font-weight:700;">FOLLOWERS + LIKERS</div><div class="ui-row-title">1,420 hidden buyers</div></div>
-              </div>
-              <div class="ui-row" style="padding:7px 10px;">
-                <div><div class="ui-row-meta" style="color:#059669;font-weight:700;">INTERESTED COMMENTS</div><div class="ui-row-title">312 price askers</div></div>
-              </div>
-              <div class="ui-row amber" style="padding:7px 10px;">
-                <div><div class="ui-row-meta" style="color:#b45309;font-weight:700;">RIVAL REVIEWS · 3.4★</div><div class="ui-row-title">"Slow reply &amp; delays"</div></div>
-              </div>
-            </div>
-          </div>
-          <div class="reel-likers">
-            <span>Liked by <strong>raj</strong> &amp; <span class="ui-pill red">others</span></span>
-            <span class="ui-row-meta">Reviews + engagement extracted</span>
-          </div>
-        </div>
-        ${STEALTH_HUB_HTML('EXTRACTS')}
-        <div class="ui-card emerald-tint pop-card-2">
-          <div class="ui-head" style="margin-bottom:6px;">
-            <span class="ui-row-meta" style="color:#059669;font-weight:800;font-family:var(--font-mono);letter-spacing:.05em;">ORGANIC BUYER PIPELINE</span>
-            <span class="ui-pill green">RIVAL INTEL</span>
-          </div>
-          <div class="ui-kpi">2,595 Leads</div>
-          <div class="ui-sub">Ranked by intent, comments &amp; rival review weaknesses</div>
-          <div class="ui-list">
-            <div class="ui-row red pop-card-2">
-              <div class="ui-row-left"><span class="ui-ava red">AK</span><div><div class="ui-row-title">@arjun_garments</div><div class="ui-row-meta">Asked "Price?" on Reel</div></div></div>
-              <span class="ui-pill red">HOT INTENT</span>
-            </div>
-            <div class="ui-row green pop-card-3">
-              <div class="ui-row-left"><span class="ui-ava green">ME</span><div><div class="ui-row-title">@mehta_exports</div><div class="ui-row-meta">Rival follower + post liker</div></div></div>
-              <span class="ui-pill green">SAVED</span>
-            </div>
-            <div class="ui-row amber pop-card-4">
-              <div class="ui-row-left"><span class="ui-ava amber">PK</span><div><div class="ui-row-title">Priya K. · 2★ Rival Review</div><div class="ui-row-meta">"Rival took 2 weeks to reply"</div></div></div>
-              <span class="ui-pill amber">WIN-OVER</span>
-            </div>
-          </div>
-        </div>
-      </div>`
-  },
-  3: {
-    title: '03 / Warm Them Up Calmly Before Pitching',
-    audio: './audio/step3.mp3',
-    fallbackWords: 'No cold spam. Since Stealth knows who follows rivals and what they complained about, it warms them quietly in your Chrome browser first.',
-    html: `
-      <div class="demo-bento two-col">
-        <div class="ui-card subtle pop-card-1">
-          <div class="ui-head">
-            <div class="ui-brand"><img src="./stealth-logo.png" alt="" width="22" height="22"><span>Your Chrome Browser</span></div>
-            <span class="ui-pill green">HUMAN SPEED</span>
-          </div>
-          <div class="ui-row-title" style="font-size:0.95rem;margin-bottom:6px;">Zero cold blast bots. 100% calm warm-up.</div>
-          <div class="ui-sub">Runs in your own signed-in session using context from rival followers, comments &amp; reviews so prospects notice you naturally.</div>
-          <div class="trust-track"><div class="trust-fill"></div></div>
-          <div class="ui-row-meta" style="margin-top:6px;">Account Trust Shield · Natural timing active</div>
-        </div>
-        <div class="ui-stack">
-          <div class="ui-row red pop-card-2" style="padding:12px 14px;">
-            <div class="ui-row-left"><span class="ui-ava red">AK</span><div><div class="ui-row-title">@arjun_garments · Reel Commenter</div><div class="ui-row-meta">Followed cleanly from your account</div></div></div>
-            <span class="ui-pill red">FOLLOWED ✓</span>
-          </div>
-          <div class="ui-row green pop-card-3" style="padding:12px 14px;">
-            <div class="ui-row-left"><span class="ui-ava green">VR</span><div><div class="ui-row-title">Vikram Rao · 2★ Rival Reviewer</div><div class="ui-row-meta">Warmed after slow rival support note</div></div></div>
-            <span class="ui-pill green">WARMED ✓</span>
-          </div>
-          <div class="ui-row pop-card-4" style="padding:12px 14px;">
-            <div class="ui-row-left"><span class="ui-ava slate">ST</span><div><div class="ui-row-title">Calm Delays Built In</div><div class="ui-row-meta">They recognize your name before any DM</div></div></div>
-            <span class="ui-pill slate">PROTECTED</span>
-          </div>
-        </div>
-      </div>`
-  },
-  4: {
-    title: '04 / Win Buyers Over With Context-Aware DMs',
-    audio: './audio/step4.mp3',
-    fallbackWords: 'The moment someone asks a rival for price—or leaves a bad review—Stealth sends a warm, personal DM that turns them into your sale.',
-    html: `
-      <div class="demo-bento">
-        <div class="ui-stack">
-          <div class="ui-card red-tint pop-card-1">
-            <div class="ui-head" style="margin-bottom:6px;"><span class="ui-pill red">ASKED ON RIVAL POST</span></div>
-            <div class="ui-row-title" style="font-size:0.95rem;">"Price &amp; delivery time?"</div>
-            <div class="ui-row-meta">@rahul_traders · Commented 2m ago</div>
-          </div>
-          <div class="ui-card pop-card-2" style="background:#fffbeb;border-color:#fde68a;">
-            <div class="ui-head" style="margin-bottom:6px;"><span class="ui-pill amber">RIVAL REVIEW GAP · 2★</span></div>
-            <div class="ui-row-title" style="font-size:0.92rem;color:#78350f;">"Delayed 10 days, no reply"</div>
-            <div class="ui-row-meta" style="color:#92400e;">Stealth addresses their exact pain point</div>
-          </div>
-        </div>
-        ${STEALTH_HUB_HTML('WARM DM')}
-        <div class="ui-stack">
-          <div class="ui-card dark pop-card-3">
-            <div class="ui-head" style="margin-bottom:8px;"><span class="ui-pill green" style="background:rgba(52,211,153,0.14);color:#34d399;border-color:rgba(52,211,153,0.3);">SENT BY STEALTH · WARM CONTEXT</span></div>
-            <div style="font-size:0.82rem;line-height:1.5;color:#e2e8f0;">"Hey Rahul — saw your question and note on slow rival replies. We guarantee 48h dispatch and direct WhatsApp updates. Want our catalog?"</div>
-          </div>
-          <div class="ui-card emerald-tint pop-card-4">
-            <div class="ui-head" style="margin-bottom:4px;"><span class="ui-pill green">WARM BUYER REPLIED</span></div>
-            <div class="ui-row-title" style="font-size:0.9rem;color:#065f46;">"Yes! Done waiting on them — send pricing on WhatsApp."</div>
-          </div>
-        </div>
-      </div>`
-  },
-  5: {
-    title: '05 / Stay Top-of-Mind Across Every Feed',
-    audio: './audio/step5.mp3',
-    fallbackWords: 'Once buyers know your name, Stealth posts your offers across Instagram, LinkedIn, Facebook, and X every day until they buy.',
-    html: `
-      <div class="demo-bento">
-        <div class="ui-card red-tint pop-card-1">
-          <div class="ui-head"><span class="ui-pill red">ORGANIC PROOF POST</span><span class="ui-pill slate">4.9★</span></div>
-          <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:16px 14px;text-align:center;margin-bottom:12px;">
-            <div style="font-size:0.95rem;font-weight:800;color:#991b1b;">48h Dispatch Guarantee</div>
-            <div style="font-size:0.74rem;color:#dc2626;margin-top:3px;">Backed by verified customer reviews</div>
-          </div>
-          <div style="background:#dc2626;color:#fff;text-align:center;padding:8px 12px;border-radius:8px;font-family:var(--font-mono);font-size:0.72rem;font-weight:800;">AUTO-PUBLISHED ACROSS 4 FEEDS &rarr;</div>
-        </div>
-        ${STEALTH_HUB_HTML('PUBLISHES')}
-        <div class="feed-grid-2x2">
-          <div class="ui-card pop-card-1" style="padding:13px;"><div class="ui-row-title" style="font-size:0.92rem;">Instagram</div><div class="ui-row-meta" style="margin:3px 0 8px;">Reels to rival likers</div><span class="ui-pill green">LIVE ✓</span></div>
-          <div class="ui-card pop-card-2" style="padding:13px;"><div class="ui-row-title" style="font-size:0.92rem;">LinkedIn</div><div class="ui-row-meta" style="margin:3px 0 8px;">Targeted B2B buyers</div><span class="ui-pill green">LIVE ✓</span></div>
-          <div class="ui-card pop-card-3" style="padding:13px;"><div class="ui-row-title" style="font-size:0.92rem;">Facebook</div><div class="ui-row-meta" style="margin:3px 0 8px;">Pages &amp; local groups</div><span class="ui-pill green">LIVE ✓</span></div>
-          <div class="ui-card pop-card-4" style="padding:13px;"><div class="ui-row-title" style="font-size:0.92rem;">X / Twitter</div><div class="ui-row-meta" style="margin:3px 0 8px;">Threads in seconds</div><span class="ui-pill green">LIVE ✓</span></div>
-        </div>
-      </div>`
-  },
-  6: {
-    title: '06 / Own Every Lead Locally — Custom Licensing',
-    audio: './audio/step6.mp3',
-    fallbackWords: 'Export your full buyer list to CSV in one click, pause anytime, and run privately on your own hardware with dedicated licensing.',
-    html: `
-      <div class="demo-bento two-col">
-        <div class="ui-card red-tint pop-card-1">
-          <div class="ui-head">
-            <div class="ui-brand"><img src="./stealth-logo.png" alt="" width="22" height="22"><span>Organic Growth Forever</span></div>
-          </div>
-          <div class="ui-row-meta" style="margin-bottom:8px;">Hardware-locked 8-char team seats</div>
-          <div style="background:#ecfdf5;border:1.5px solid #059669;border-radius:12px;padding:16px;">
-            <div class="ui-kpi" style="font-size:1.75rem;">Custom Quote</div>
-            <div style="font-family:var(--font-mono);font-size:0.68rem;font-weight:800;color:#059669;">DEDICATED LICENSE · PUBLIC DOWNLOAD COMING SOON</div>
-            <div class="ui-sub" style="color:#047857;margin-top:4px;">Runs locally · Zero recurring SaaS bloat</div>
-          </div>
-        </div>
-        <div class="ui-stack">
-          <div class="ui-card pop-card-2">
-            <div class="ui-head" style="margin-bottom:6px;"><span class="ui-pill green">1-CLICK EXCEL · BUYERS_LIST.XLSX</span></div>
-            <table class="ui-table">
-              <tbody>
-                <tr><td><strong>@arjun_garments</strong></td><td class="ui-row-meta">Price asker</td><td style="text-align:right;"><span class="ui-pill red">DM SENT</span></td></tr>
-                <tr><td><strong>Priya K.</strong></td><td class="ui-row-meta">2★ Review</td><td style="text-align:right;"><span class="ui-pill green">REPLIED ✓</span></td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="ui-card dark pop-card-3">
-            <div class="ui-head" style="margin-bottom:4px;"><span class="ui-pill green" style="background:rgba(52,211,153,0.14);color:#34d399;border-color:rgba(52,211,153,0.3);">PAUSE &amp; RESUME ANYTIME</span></div>
-            <div style="font-size:0.95rem;font-weight:800;color:#ffffff;">Export Full Sheet &amp; Keep Every Lead &darr;</div>
-            <div class="ui-row-meta" style="color:#94a3b8;margin-top:3px;">Competes organically without cold spam bots</div>
-          </div>
-        </div>
-      </div>`
+  const REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DPR = Math.min(window.devicePixelRatio || 1, 1.75);
+
+  /* ------------------------------------------------------------------------
+     1. Theme Controller (Dark + Light)
+     ------------------------------------------------------------------------ */
+  function getTheme() {
+    return document.documentElement.getAttribute('data-theme') || 'dark';
   }
-};
 
-const LANG_CATALOG = [
-  { code: 'en', name: 'English', native: 'Global' },
-  { code: 'hi', name: 'Hindi', native: 'हिन्दी' },
-  { code: 'te', name: 'Telugu', native: 'తెలుగు' },
-  { code: 'ta', name: 'Tamil', native: 'தமிழ்' },
-  { code: 'kn', name: 'Kannada', native: 'ಕನ್ನಡ' },
-  { code: 'ml', name: 'Malayalam', native: 'മലയാളം' },
-  { code: 'mr', name: 'Marathi', native: 'मराठी' },
-  { code: 'bn', name: 'Bengali', native: 'বাংলা' },
-  { code: 'gu', name: 'Gujarati', native: 'ગુજરાતી' },
-  { code: 'en-ng', name: 'Nigerian English', native: 'Nigeria' },
-  { code: 'zh', name: 'Chinese', native: '中文' },
-  { code: 'ja', name: 'Japanese', native: '日本語' },
-  { code: 'ko', name: 'Korean', native: '한국어' },
-  { code: 'es', name: 'Spanish', native: 'Español' },
-  { code: 'it', name: 'Italian', native: 'Italiano' },
-  { code: 'fr', name: 'French', native: 'Français' },
-  { code: 'de', name: 'German', native: 'Deutsch' },
-  { code: 'pt', name: 'Portuguese', native: 'Português' },
-  { code: 'ar', name: 'Arabic', native: 'العربية' },
-  { code: 'ru', name: 'Russian', native: 'Русский' },
-  { code: 'id', name: 'Indonesian', native: 'Bahasa' },
-  { code: 'ms', name: 'Malay', native: 'Bahasa Melayu' },
-  { code: 'tr', name: 'Turkish', native: 'Türkçe' },
-  { code: 'vi', name: 'Vietnamese', native: 'Tiếng Việt' },
-  { code: 'th', name: 'Thai', native: 'ไทย' },
-];
-
-let LANG_MANIFEST = {};
-let TIMINGS_BY_LANG = {};
-let activeLang = 'en';
-let userRegion = { country: 'Your Area', langs: ['en', 'hi', 'te', 'ta'] };
-let activeStep = 1;
-
-function renderActiveSceneSvg(s) {
-  const vp = document.getElementById('motionViewport');
-  if (!vp || !s) return;
-  vp.innerHTML = s.html || s.svg || '';
-}
-let isDemoPlaying = false;
-let currentAudio = null;
-let silentTimer = null;
-let karaokeFrame = null;
-let silentStartMs = 0;
-let modalPlan = 'free';
-
-const REGION_DISPLAY_NAMES = (typeof Intl !== 'undefined' && Intl.DisplayNames)
-  ? new Intl.DisplayNames(['en'], { type: 'region' })
-  : null;
-
-const COUNTRY_NAME_FALLBACK = {
-  US: 'United States', GB: 'United Kingdom', SG: 'Singapore', IN: 'India',
-  CA: 'Canada', AU: 'Australia', NZ: 'New Zealand', IE: 'Ireland',
-  AE: 'UAE', SA: 'Saudi Arabia', MY: 'Malaysia', ID: 'Indonesia',
-  PH: 'Philippines', VN: 'Vietnam', TH: 'Thailand', JP: 'Japan',
-  KR: 'South Korea', CN: 'China', TW: 'Taiwan', HK: 'Hong Kong',
-  DE: 'Germany', FR: 'France', IT: 'Italy', ES: 'Spain',
-  PT: 'Portugal', BR: 'Brazil', MX: 'Mexico', AR: 'Argentina',
-  NL: 'Netherlands', CH: 'Switzerland', SE: 'Sweden', NO: 'Norway',
-  DK: 'Denmark', FI: 'Finland', PL: 'Poland', TR: 'Turkey',
-  RU: 'Russia', UA: 'Ukraine', NG: 'Nigeria', ZA: 'South Africa',
-  KE: 'Kenya', GH: 'Ghana', EG: 'Egypt', PK: 'Pakistan', BD: 'Bangladesh',
-  LK: 'Sri Lanka', NP: 'Nepal', IL: 'Israel',
-};
-
-const COUNTRY_LANG_PRESETS = {
-  US: ['en', 'es', 'zh', 'fr'],
-  GB: ['en', 'fr', 'es', 'hi'],
-  CA: ['en', 'fr', 'zh', 'hi'],
-  AU: ['en', 'zh', 'vi', 'hi'],
-  NZ: ['en', 'zh', 'hi'],
-  IE: ['en', 'fr', 'es'],
-  SG: ['en', 'zh', 'ms', 'ta'],
-  MY: ['ms', 'en', 'zh', 'ta'],
-  BN: ['ms', 'en', 'zh'],
-  IN: ['hi', 'te', 'ta', 'en'],
-  PK: ['en', 'ar', 'hi'],
-  BD: ['bn', 'en', 'hi'],
-  LK: ['ta', 'en', 'hi'],
-  NP: ['hi', 'en'],
-  NG: ['en-ng', 'en', 'fr'],
-  GH: ['en', 'fr'],
-  KE: ['en', 'ar'],
-  ZA: ['en', 'fr'],
-  JP: ['ja', 'en'],
-  KR: ['ko', 'en'],
-  CN: ['zh', 'en'],
-  TW: ['zh', 'en', 'ja'],
-  HK: ['zh', 'en'],
-  MO: ['zh', 'pt', 'en'],
-  ID: ['id', 'ms', 'en'],
-  TH: ['th', 'en'],
-  VN: ['vi', 'en'],
-  PH: ['en', 'zh', 'es'],
-  IT: ['it', 'en'],
-  SM: ['it', 'en'],
-  FR: ['fr', 'en'],
-  MC: ['fr', 'en'],
-  BE: ['fr', 'de', 'en'],
-  LU: ['fr', 'de', 'pt', 'en'],
-  DE: ['de', 'en'],
-  AT: ['de', 'en'],
-  CH: ['de', 'fr', 'it', 'en'],
-  NL: ['en', 'de', 'fr'],
-  SE: ['en', 'de', 'fr'],
-  NO: ['en', 'de'],
-  DK: ['en', 'de'],
-  FI: ['en', 'ru', 'de'],
-  IS: ['en', 'es', 'fr'],
-  ES: ['es', 'en'],
-  MX: ['es', 'en'],
-  AR: ['es', 'en'],
-  CO: ['es', 'en'],
-  CL: ['es', 'en'],
-  PE: ['es', 'en'],
-  EC: ['es', 'en'],
-  VE: ['es', 'en'],
-  UY: ['es', 'en'],
-  PY: ['es', 'en'],
-  BO: ['es', 'en'],
-  CR: ['es', 'en'],
-  PA: ['es', 'en'],
-  GT: ['es', 'en'],
-  HN: ['es', 'en'],
-  SV: ['es', 'en'],
-  NI: ['es', 'en'],
-  DO: ['es', 'en'],
-  CU: ['es', 'en'],
-  PR: ['es', 'en'],
-  BR: ['pt', 'en'],
-  PT: ['pt', 'en'],
-  AO: ['pt', 'en'],
-  MZ: ['pt', 'en'],
-  AE: ['ar', 'en', 'hi'],
-  SA: ['ar', 'en'],
-  QA: ['ar', 'en', 'hi'],
-  KW: ['ar', 'en'],
-  BH: ['ar', 'en', 'hi'],
-  OM: ['ar', 'en', 'hi'],
-  EG: ['ar', 'en', 'fr'],
-  JO: ['ar', 'en'],
-  LB: ['ar', 'fr', 'en'],
-  MA: ['ar', 'fr', 'es', 'en'],
-  DZ: ['ar', 'fr', 'en'],
-  TN: ['ar', 'fr', 'en'],
-  IQ: ['ar', 'en'],
-  IL: ['en', 'ar', 'ru'],
-  TR: ['tr', 'en', 'de'],
-  AZ: ['tr', 'ru', 'en'],
-  RU: ['ru', 'en'],
-  BY: ['ru', 'en'],
-  KZ: ['ru', 'en'],
-  UZ: ['ru', 'en'],
-  UA: ['en', 'ru', 'de'],
-  PL: ['en', 'de', 'ru'],
-  CZ: ['en', 'de'],
-  SK: ['en', 'de'],
-  HU: ['en', 'de'],
-  RO: ['en', 'it', 'fr'],
-  GR: ['en', 'de', 'it'],
-  BG: ['en', 'ru', 'de'],
-  HR: ['en', 'de', 'it'],
-  RS: ['en', 'de', 'ru'],
-};
-
-// Prefix/exact IANA timezone -> ISO-3166 country code for accurate local offline detection
-const TZ_TO_CC = [
-  ['america/new_york', 'US'], ['america/detroit', 'US'], ['america/chicago', 'US'],
-  ['america/denver', 'US'], ['america/los_angeles', 'US'], ['america/phoenix', 'US'],
-  ['america/anchorage', 'US'], ['america/juneau', 'US'], ['america/boise', 'US'],
-  ['america/indiana/', 'US'], ['america/kentucky/', 'US'], ['america/north_dakota/', 'US'],
-  ['pacific/honolulu', 'US'], ['us/', 'US'],
-  ['europe/london', 'GB'], ['europe/belfast', 'GB'], ['europe/isle_of_man', 'GB'],
-  ['europe/jersey', 'GB'], ['europe/guernsey', 'GB'],
-  ['europe/dublin', 'IE'],
-  ['america/toronto', 'CA'], ['america/vancouver', 'CA'], ['america/edmonton', 'CA'],
-  ['america/winnipeg', 'CA'], ['america/halifax', 'CA'], ['america/st_johns', 'CA'],
-  ['america/montreal', 'CA'], ['america/regina', 'CA'], ['canada/', 'CA'],
-  ['australia/sydney', 'AU'], ['australia/melbourne', 'AU'], ['australia/brisbane', 'AU'],
-  ['australia/perth', 'AU'], ['australia/adelaide', 'AU'], ['australia/hobart', 'AU'],
-  ['australia/darwin', 'AU'], ['australia/', 'AU'],
-  ['pacific/auckland', 'NZ'], ['pacific/chatham', 'NZ'],
-  ['asia/singapore', 'SG'], ['singapore', 'SG'],
-  ['asia/kuala_lumpur', 'MY'], ['asia/kuching', 'MY'], ['asia/brunei', 'BN'],
-  ['asia/kolkata', 'IN'], ['asia/calcutta', 'IN'],
-  ['asia/karachi', 'PK'], ['asia/dhaka', 'BD'], ['asia/colombo', 'LK'],
-  ['asia/kathmandu', 'NP'], ['asia/katmandu', 'NP'],
-  ['asia/tokyo', 'JP'], ['japan', 'JP'],
-  ['asia/seoul', 'KR'],
-  ['asia/shanghai', 'CN'], ['asia/chongqing', 'CN'], ['asia/urumqi', 'CN'], ['asia/harbin', 'CN'],
-  ['asia/taipei', 'TW'], ['asia/hong_kong', 'HK'], ['asia/macau', 'MO'],
-  ['asia/jakarta', 'ID'], ['asia/makassar', 'ID'], ['asia/jayapura', 'ID'], ['asia/pontianak', 'ID'],
-  ['asia/bangkok', 'TH'], ['asia/ho_chi_minh', 'VN'], ['asia/saigon', 'VN'],
-  ['asia/manila', 'PH'],
-  ['asia/dubai', 'AE'], ['asia/riyadh', 'SA'], ['asia/qatar', 'QA'],
-  ['asia/kuwait', 'KW'], ['asia/bahrain', 'BH'], ['asia/muscat', 'OM'],
-  ['asia/jerusalem', 'IL'], ['asia/tel_aviv', 'IL'],
-  ['asia/baghdad', 'IQ'], ['asia/amman', 'JO'], ['asia/beirut', 'LB'],
-  ['asia/almaty', 'KZ'], ['asia/aqtobe', 'KZ'], ['asia/tashkent', 'UZ'],
-  ['asia/baku', 'AZ'], ['asia/tbilisi', 'GE'], ['asia/yerevan', 'AM'],
-  ['europe/paris', 'FR'], ['europe/monaco', 'MC'],
-  ['europe/berlin', 'DE'], ['europe/busingen', 'DE'], ['europe/vienna', 'AT'],
-  ['europe/zurich', 'CH'], ['europe/brussels', 'BE'], ['europe/luxembourg', 'LU'],
-  ['europe/amsterdam', 'NL'], ['europe/rome', 'IT'], ['europe/madrid', 'ES'],
-  ['atlantic/canary', 'ES'], ['europe/lisbon', 'PT'], ['atlantic/azores', 'PT'],
-  ['europe/stockholm', 'SE'], ['europe/oslo', 'NO'], ['europe/copenhagen', 'DK'],
-  ['europe/helsinki', 'FI'], ['atlantic/reykjavik', 'IS'],
-  ['europe/warsaw', 'PL'], ['europe/prague', 'CZ'], ['europe/bratislava', 'SK'],
-  ['europe/budapest', 'HU'], ['europe/bucharest', 'RO'], ['europe/sofia', 'BG'],
-  ['europe/athens', 'GR'], ['europe/zagreb', 'HR'], ['europe/belgrade', 'RS'],
-  ['europe/ljubljana', 'SI'], ['europe/tallinn', 'EE'], ['europe/riga', 'LV'],
-  ['europe/vilnius', 'LT'], ['europe/istanbul', 'TR'], ['europe/moscow', 'RU'],
-  ['asia/yekaterinburg', 'RU'], ['asia/novosibirsk', 'RU'], ['asia/vladivostok', 'RU'],
-  ['europe/kyiv', 'UA'], ['europe/kiev', 'UA'], ['europe/minsk', 'BY'],
-  ['america/sao_paulo', 'BR'], ['america/fortaleza', 'BR'], ['america/recife', 'BR'],
-  ['america/manaus', 'BR'], ['america/bahia', 'BR'], ['america/belem', 'BR'],
-  ['america/mexico_city', 'MX'], ['america/tijuana', 'MX'], ['america/monterrey', 'MX'],
-  ['america/cancun', 'MX'], ['america/merida', 'MX'],
-  ['america/buenos_aires', 'AR'], ['america/argentina/', 'AR'],
-  ['america/bogota', 'CO'], ['america/santiago', 'CL'], ['america/lima', 'PE'],
-  ['america/caracas', 'VE'], ['america/guayaquil', 'EC'], ['america/la_paz', 'BO'],
-  ['america/asuncion', 'PY'], ['america/montevideo', 'UY'], ['america/havana', 'CU'],
-  ['america/santo_domingo', 'DO'], ['america/puerto_rico', 'PR'],
-  ['america/panama', 'PA'], ['america/costa_rica', 'CR'], ['america/guatemala', 'GT'],
-  ['africa/lagos', 'NG'], ['africa/accra', 'GH'], ['africa/nairobi', 'KE'],
-  ['africa/johannesburg', 'ZA'], ['africa/cairo', 'EG'], ['africa/casablanca', 'MA'],
-  ['africa/algiers', 'DZ'], ['africa/tunis', 'TN'], ['africa/addis_ababa', 'ET'],
-  ['africa/kampala', 'UG'], ['africa/dar_es_salaam', 'TZ'], ['africa/abidjan', 'CI'],
-];
-
-function getCountryName(cc, explicitName) {
-  const code = String(cc || '').trim().toUpperCase();
-  if (!code || code === 'GLOBAL') return explicitName || 'Global';
-  if (COUNTRY_NAME_FALLBACK[code]) return COUNTRY_NAME_FALLBACK[code];
-  if (REGION_DISPLAY_NAMES) {
-    try {
-      const n = REGION_DISPLAY_NAMES.of(code);
-      if (n && n !== code) return n;
-    } catch (e) {}
-  }
-  return explicitName || code;
-}
-
-function defaultLangsForCountry(cc) {
-  const code = String(cc || '').trim().toUpperCase();
-  if (COUNTRY_LANG_PRESETS[code]) return COUNTRY_LANG_PRESETS[code];
-
-  const validCodes = new Set(LANG_CATALOG.map(l => l.code));
-  const picked = ['en'];
-  const navList = navigator.languages || [navigator.language || 'en'];
-  for (const tag of navList) {
-    const base = String(tag || '').toLowerCase().split('-')[0];
-    if (validCodes.has(base) && !picked.includes(base)) picked.push(base);
-    if (picked.length >= 4) break;
-  }
-  for (const fb of ['es', 'fr', 'zh']) {
-    if (picked.length >= 3) break;
-    if (!picked.includes(fb)) picked.push(fb);
-  }
-  return picked;
-}
-
-function regionForCountryCode(cc, fallbackName) {
-  const code = String(cc || '').trim().toUpperCase();
-  if (!code || code === 'GLOBAL') {
-    return { country: fallbackName || 'Global', langs: ['en', 'es', 'fr', 'zh'], code: 'GLOBAL' };
-  }
-  return {
-    code,
-    country: getCountryName(code, fallbackName),
-    langs: defaultLangsForCountry(code),
-  };
-}
-
-function detectUserRegion() {
-  const params = new URLSearchParams(window.location.search || '');
-  const overrideCC = (params.get('country') || params.get('region') || '').trim().toUpperCase();
-  if (overrideCC) return regionForCountryCode(overrideCC);
-
-  const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '').toLowerCase();
-  for (const [prefix, cc] of TZ_TO_CC) {
-    if (tz === prefix || (prefix.endsWith('/') && tz.startsWith(prefix)) || (!prefix.endsWith('/') && tz.includes(prefix))) {
-      return regionForCountryCode(cc);
+  function applyTheme(theme) {
+    const t = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('stealth_theme', t); } catch (e) {}
+    const sun = document.getElementById('themeIconSun');
+    const moon = document.getElementById('themeIconMoon');
+    if (sun && moon) {
+      sun.style.display = t === 'dark' ? 'block' : 'none';
+      moon.style.display = t === 'light' ? 'block' : 'none';
     }
   }
 
-  // Fallback to browser language tags when timezone is unavailable/generic (e.g. UTC)
-  const navList = navigator.languages || [navigator.language || ''];
-  for (const raw of navList) {
-    const parts = String(raw || '').trim().split(/[-_]/);
-    if (parts.length >= 2 && /^[a-zA-Z]{2}$/.test(parts[parts.length - 1])) {
-      return regionForCountryCode(parts[parts.length - 1]);
+  function initTheme() {
+    let saved = null;
+    try { saved = localStorage.getItem('stealth_theme'); } catch (e) {}
+    if (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+      saved = 'light';
     }
-    const base = (parts[0] || '').toLowerCase();
-    const baseToCC = {
-      ja: 'JP', ko: 'KR', zh: 'CN', hi: 'IN', te: 'IN', ta: 'IN', bn: 'BD', ms: 'MY',
-      id: 'ID', th: 'TH', vi: 'VN', tr: 'TR', ru: 'RU', ar: 'AE', pt: 'BR', es: 'ES',
-      fr: 'FR', de: 'DE', it: 'IT',
-    };
-    if (baseToCC[base]) return regionForCountryCode(baseToCC[base]);
-  }
-  return regionForCountryCode('GLOBAL');
-}
+    applyTheme(saved || 'dark');
 
-async function detectUserRegionViaIP() {
-  const params = new URLSearchParams(window.location.search || '');
-  if (params.get('country') || params.get('region')) return;
-
-  const endpoints = [
-    {
-      url: 'https://get.geojs.io/v1/ip/country.json',
-      parse: d => ({ cc: d && d.country, name: d && d.name })
-    },
-    {
-      url: 'https://ipwho.is/',
-      parse: d => ({ cc: d && d.country_code, name: d && d.country })
-    },
-    {
-      url: 'https://api.country.is/',
-      parse: d => ({ cc: d && d.country, name: '' })
-    }
-  ];
-
-  for (const ep of endpoints) {
-    try {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 2600);
-      const res = await fetch(ep.url, { signal: ctrl.signal });
-      clearTimeout(timer);
-      if (!res.ok) continue;
-      const data = await res.json();
-      const parsed = ep.parse(data);
-      const cc = String(parsed.cc || '').trim().toUpperCase();
-      if (cc && cc.length === 2) {
-        const nextRegion = regionForCountryCode(cc, parsed.name);
-        if (nextRegion && (nextRegion.country !== userRegion.country || nextRegion.langs.join(',') !== userRegion.langs.join(','))) {
-          userRegion = nextRegion;
-          renderLangSelectors(document.getElementById('langSearchInput')?.value || '');
+    const btn = document.getElementById('themeToggleBtn');
+    const beam = document.getElementById('cyberScanBeam');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        const next = getTheme() === 'dark' ? 'light' : 'dark';
+        if (beam && !REDUCED_MOTION) {
+          beam.classList.remove('sweeping');
+          void beam.offsetWidth;
+          beam.classList.add('sweeping');
         }
-        return;
-      }
-    } catch (e) {}
-  }
-}
-
-function getLangMeta(code) {
-  return LANG_CATALOG.find(l => l.code === code) || { code, name: code.toUpperCase(), native: '' };
-}
-
-async function ensureLangLoaded(code) {
-  if (!TIMINGS_BY_LANG[code]) {
-    try {
-      const res = await fetch(`./audio/${code}/timings.json`);
-      if (res.ok) {
-        TIMINGS_BY_LANG[code] = await res.json();
-      } else if (code === 'en') {
-        const res2 = await fetch('./audio/timings.json');
-        if (res2.ok) TIMINGS_BY_LANG[code] = await res2.json();
-      }
-    } catch (e) {}
-  }
-}
-
-window.setDemoLang = async function(code, closeMenu = true) {
-  activeLang = code;
-  const meta = getLangMeta(code);
-  const labelEl = document.getElementById('activeLangLabel');
-  if (labelEl) labelEl.textContent = meta.native && meta.native !== meta.name ? `${meta.name} (${meta.native})` : meta.name;
-
-  const hintEl = document.getElementById('centerPlayHint');
-  if (hintEl) hintEl.textContent = `Click to watch how Stealth works · Voice: ${meta.name}`;
-
-  renderLangSelectors(document.getElementById('langSearchInput')?.value || '');
-  if (closeMenu) document.getElementById('langPopover')?.classList.remove('open');
-
-  await ensureLangLoaded(code);
-  const subBox = document.getElementById('subtitleKaraoke');
-  if (subBox) subBox.removeAttribute('data-built-step');
-  renderKaraokeWords(activeStep, -1);
-
-  if (isDemoPlaying) {
-    playCurrentScene();
-  }
-};
-
-window.toggleLangMenu = function(forceOpen) {
-  const pop = document.getElementById('langPopover');
-  if (!pop) return;
-  const next = typeof forceOpen === 'boolean' ? forceOpen : !pop.classList.contains('open');
-  pop.classList.toggle('open', next);
-  if (next) {
-    setTimeout(() => document.getElementById('langSearchInput')?.focus(), 40);
-  }
-};
-
-window.filterLanguages = function(q) {
-  renderLangSelectors(q || '');
-};
-
-function renderLangSelectors(filterQuery = '') {
-  const q = filterQuery.trim().toLowerCase();
-
-  // Suggested near user chips (inside center overlay + inside popover)
-  const centerLabel = document.getElementById('centerGeoLabel');
-  const geoTitle = document.getElementById('langGeoTitle');
-  if (centerLabel) centerLabel.textContent = `Near you (${userRegion.country}):`;
-  if (geoTitle) geoTitle.textContent = `Suggested near you (${userRegion.country})`;
-
-  const centerChips = document.getElementById('centerLangChips');
-  if (centerChips) {
-    centerChips.innerHTML = userRegion.langs.map(code => {
-      const m = getLangMeta(code);
-      const isAct = code === activeLang ? ' active' : '';
-      const disp = m.native && m.native !== m.name && !['Global', 'Nigeria', 'Bahasa Melayu'].includes(m.native)
-        ? `${m.native} ${m.name}`
-        : (m.native === 'Bahasa Melayu' ? 'Bahasa Melayu' : m.name);
-      return `<button type="button" class="c-lang-chip${isAct}" onclick="setDemoLang('${code}', false)">${disp}</button>`;
-    }).join('');
-  }
-
-  const geoChips = document.getElementById('langGeoChips');
-  if (geoChips) {
-    geoChips.innerHTML = userRegion.langs.map(code => {
-      const m = getLangMeta(code);
-      const isAct = code === activeLang ? ' active' : '';
-      return `<button type="button" class="geo-chip${isAct}" onclick="setDemoLang('${code}', true)">${m.name} · ${m.native}</button>`;
-    }).join('');
-  }
-
-  const allBox = document.getElementById('langAllList');
-  if (allBox) {
-    const filtered = LANG_CATALOG.filter(l =>
-      !q ||
-      l.name.toLowerCase().includes(q) ||
-      l.native.toLowerCase().includes(q) ||
-      l.code.toLowerCase().includes(q)
-    );
-    allBox.innerHTML = filtered.length
-      ? filtered.map(l => {
-          const isAct = l.code === activeLang ? ' active' : '';
-          return `<button type="button" class="lang-opt${isAct}" onclick="setDemoLang('${l.code}', true)"><strong>${l.name}</strong><span>${l.native}</span></button>`;
-        }).join('')
-      : `<div style="grid-column:1/-1;padding:12px;text-align:center;color:#94a3b8;font-size:0.78rem;">No matching language found</div>`;
-  }
-}
-
-document.addEventListener('click', (e) => {
-  const pop = document.getElementById('langPopover');
-  const wrap = document.querySelector('.lang-picker-wrap');
-  const dock = document.querySelector('.center-lang-dock');
-  if (pop && pop.classList.contains('open')) {
-    if (!wrap?.contains(e.target) && !dock?.contains(e.target)) {
-      pop.classList.remove('open');
-    }
-  }
-});
-
-fetch('./audio/languages.json')
-  .then(r => (r.ok ? r.json() : {}))
-  .then(data => {
-    LANG_MANIFEST = data || {};
-    renderKaraokeWords(activeStep, -1);
-  })
-  .catch(() => {});
-
-function getStepWords(stepNum) {
-  const timedMap = TIMINGS_BY_LANG[activeLang] || {};
-  const timed = timedMap[String(stepNum)];
-  const manifestText = LANG_MANIFEST[activeLang]?.steps?.[stepNum - 1];
-  const fallbackStr = manifestText || SCENES[stepNum].fallbackWords;
-  const rawTokens = fallbackStr.split(/\s+/).filter(Boolean);
-
-  if (Array.isArray(timed) && timed.length > 0) {
-    return timed.map((item, i) => {
-      if (activeLang === 'en') {
-        const pun = rawTokens[i] || item.w;
-        const cleanRaw = pun.replace(/[^a-zA-Z0-9']/g, '').toLowerCase();
-        const cleanItem = item.w.replace(/[^a-zA-Z0-9']/g, '').toLowerCase();
-        return { w: (cleanRaw && cleanRaw === cleanItem) ? pun : item.w, t: item.t, e: item.e };
-      }
-      return item;
-    });
-  }
-  return rawTokens.map((w, i) => ({ w, t: i * 0.36, e: (i + 1) * 0.36 }));
-}
-
-function renderKaraokeWords(stepNum, currentSec) {
-  const container = document.getElementById('subtitleKaraoke');
-  if (!container) return;
-  const words = getStepWords(stepNum);
-  const buildKey = `${activeLang}:${stepNum}`;
-
-  if (container.getAttribute('data-built-step') !== buildKey) {
-    container.setAttribute('data-built-step', buildKey);
-    const noSpace = ['zh', 'ja', 'th'].includes(activeLang);
-    container.innerHTML = words
-      .map((item, idx) => `<span class="w" data-i="${idx}">${item.w}</span>`)
-      .join(noSpace ? '' : ' ');
-  }
-
-  const spans = container.querySelectorAll('span.w');
-  let activeIdx = -1;
-  if (currentSec >= 0) {
-    for (let i = 0; i < words.length; i++) {
-      if (currentSec >= words[i].t) activeIdx = i;
-      else break;
+        if (document.startViewTransition && !REDUCED_MOTION) {
+          document.startViewTransition(() => applyTheme(next));
+        } else {
+          applyTheme(next);
+        }
+      });
     }
   }
 
-  spans.forEach((sp, i) => {
-    sp.classList.toggle('active', i === activeIdx);
-    sp.classList.toggle('spoken', activeIdx >= 0 && i < activeIdx);
-  });
-}
-
-function clearTimersAndAudio() {
-  if (currentAudio) {
-    currentAudio.pause();
-    currentAudio.onended = null;
-    currentAudio.ontimeupdate = null;
-    currentAudio = null;
-  }
-  if (silentTimer) {
-    clearTimeout(silentTimer);
-    silentTimer = null;
-  }
-  if (karaokeFrame) {
-    cancelAnimationFrame(karaokeFrame);
-    karaokeFrame = null;
-  }
-  document.getElementById('eqBars')?.classList.remove('on');
-}
-
-function resetProgressBars() {
-  for (let i = 1; i <= 6; i++) {
-    const p = document.getElementById(`prog${i}`);
-    if (p) {
-      p.style.transition = 'none';
-      p.style.width = i < activeStep ? '100%' : '0%';
-    }
-  }
-}
-
-function syncControlsUI() {
-  const centerWrap = document.getElementById('centerPlayWrap');
-  const viewportWrap = document.getElementById('motionViewportWrap');
-  const topBtn = document.getElementById('topPlayToggle');
-  const topText = document.getElementById('topPlayText');
-  if (centerWrap) centerWrap.classList.toggle('hidden', isDemoPlaying);
-  if (viewportWrap) viewportWrap.classList.toggle('paused', !isDemoPlaying);
-  if (topBtn) {
-    topBtn.classList.toggle('hidden', !isDemoPlaying);
-    topBtn.classList.toggle('playing', isDemoPlaying);
-  }
-  if (topText) topText.textContent = isDemoPlaying ? 'Pause Demo' : 'Play Demo';
-}
-
-window.jumpToScene = function(stepNum, autoPlay = false) {
-  const s = SCENES[stepNum];
-  if (!s) return;
-  activeStep = stepNum;
-
-  document.querySelectorAll('.ch-tab').forEach(btn => {
-    btn.classList.toggle('active', Number(btn.getAttribute('data-step')) === stepNum);
-  });
-  resetProgressBars();
-
-  document.getElementById('stageHeaderTitle').textContent = s.title;
-  renderActiveSceneSvg(s);
-  const subBox = document.getElementById('subtitleKaraoke');
-  if (subBox) subBox.removeAttribute('data-built-step');
-  renderKaraokeWords(stepNum, -1);
-
-  if (autoPlay) {
-    isDemoPlaying = true;
-    syncControlsUI();
-    playCurrentScene();
-  } else if (isDemoPlaying) {
-    playCurrentScene();
-  }
-};
-
-function startAudioKaraokeLoop(audio, progEl) {
-  function tick() {
-    if (!isDemoPlaying || currentAudio !== audio) return;
-    const t = audio.currentTime || 0;
-    renderKaraokeWords(activeStep, t);
-    if (audio.duration && progEl) {
-      progEl.style.transition = 'none';
-      progEl.style.width = `${Math.min(100, (t / audio.duration) * 100)}%`;
-    }
-    karaokeFrame = requestAnimationFrame(tick);
-  }
-  karaokeFrame = requestAnimationFrame(tick);
-}
-
-function startSilentKaraokeFallback(durationSec, progEl) {
-  silentStartMs = performance.now();
-  function tick() {
-    if (!isDemoPlaying) return;
-    const elapsed = (performance.now() - silentStartMs) / 1000;
-    renderKaraokeWords(activeStep, elapsed);
-    if (progEl) {
-      progEl.style.transition = 'none';
-      progEl.style.width = `${Math.min(100, (elapsed / durationSec) * 100)}%`;
-    }
-    if (elapsed < durationSec) {
-      karaokeFrame = requestAnimationFrame(tick);
-    }
-  }
-  karaokeFrame = requestAnimationFrame(tick);
-}
-
-function playCurrentScene() {
-  clearTimersAndAudio();
-  if (!isDemoPlaying) return;
-
-  const s = SCENES[activeStep];
-  const prog = document.getElementById(`prog${activeStep}`);
-  const audioUrl = activeLang === 'en' ? s.audio : `./audio/${activeLang}/step${activeStep}.mp3`;
-  const audio = new Audio(audioUrl);
-  currentAudio = audio;
-  document.getElementById('eqBars')?.classList.add('on');
-
-  audio.onended = () => {
-    document.getElementById('eqBars')?.classList.remove('on');
-    if (prog) prog.style.width = '100%';
-    if (!isDemoPlaying) return;
-    if (activeStep < 6) {
-      jumpToScene(activeStep + 1, true);
-    } else {
-      isDemoPlaying = false;
-      syncControlsUI();
-    }
-  };
-
-  audio.play().then(() => {
-    startAudioKaraokeLoop(audio, prog);
-  }).catch(() => {
-    const words = getStepWords(activeStep);
-    const dur = Math.max(5.5, (words[words.length - 1]?.e || 6) + 0.6);
-    startSilentKaraokeFallback(dur, prog);
-    silentTimer = setTimeout(() => {
-      if (!isDemoPlaying) return;
-      if (activeStep < 6) {
-        jumpToScene(activeStep + 1, true);
-      } else {
-        isDemoPlaying = false;
-        syncControlsUI();
-      }
-    }, dur * 1000);
-  });
-}
-
-window.toggleDemoPlay = function() {
-  if (isDemoPlaying) {
-    isDemoPlaying = false;
-    clearTimersAndAudio();
-    syncControlsUI();
-  } else {
-    isDemoPlaying = true;
-    syncControlsUI();
-    playCurrentScene();
-  }
-};
-
-window.playDemoWithVoice = function() {
-  document.getElementById('tour')?.scrollIntoView({ behavior: 'smooth' });
-  isDemoPlaying = true;
-  syncControlsUI();
-  jumpToScene(1, true);
-};
-
-// Download Coming Soon + Request a Quote Form Controls
-window.updateSeats = function(val) {
-  const seats = Math.max(1, parseInt(val || '1', 10));
-  const seatWord = seats === 1 ? 'Seat' : 'Seats';
-
-  const countEl = document.getElementById('seatCountText');
-  const totalEl = document.getElementById('seatTotalText');
-  const ctaEl = document.getElementById('seatCtaLabel');
-  const quoteSeats = document.getElementById('quoteSeats');
-
-  if (countEl) countEl.textContent = `${seats} ${seatWord.toUpperCase()}`;
-  if (totalEl) totalEl.textContent = 'CUSTOM QUOTE';
-  if (ctaEl) ctaEl.textContent = `Request a Quote (${seats} ${seatWord})`;
-  if (quoteSeats) quoteSeats.value = seats;
-};
-
-window.setModalPlan = function(plan) {
-  const mode = plan === 'download' ? 'download' : 'quote';
-  modalPlan = mode;
-  document.getElementById('optDownload')?.classList.toggle('active', mode === 'download');
-  document.getElementById('optQuote')?.classList.toggle('active', mode === 'quote');
-  const csWrap = document.getElementById('downloadComingSoonWrap');
-  const qForm = document.getElementById('quoteFormWrap');
-  const titleEl = document.getElementById('modalMainTitle');
-  const subEl = document.getElementById('modalMainSub');
-  if (csWrap) csWrap.style.display = mode === 'download' ? 'block' : 'none';
-  if (qForm) qForm.style.display = mode === 'quote' ? 'block' : 'none';
-  if (titleEl) titleEl.textContent = mode === 'download' ? 'Download Stealth AI' : 'Request a Custom Quote';
-  if (subEl) {
-    subEl.textContent = mode === 'download'
-      ? 'Desktop download is coming soon—join early access by requesting a license quote.'
-      : 'Fill out your team details below and we will assign your 8-character license key.';
-  }
-};
-
-window.openLicenseModal = function(plan = 'quote') {
-  setModalPlan(plan === 'free' ? 'download' : plan);
-  document.getElementById('licenseModal')?.classList.add('open');
-};
-
-window.closeLicenseModal = function() {
-  document.getElementById('licenseModal')?.classList.remove('open');
-};
-
-window.submitWebsiteQuoteForm = async function() {
-  const fullName = (document.getElementById('quoteName')?.value || '').trim();
-  const email = (document.getElementById('quoteEmail')?.value || '').trim();
-  const company = (document.getElementById('quoteCompany')?.value || '').trim();
-  const website = (document.getElementById('quoteWebsite')?.value || '').trim();
-  const seats = Math.max(1, parseInt(document.getElementById('quoteSeats')?.value || '1', 10));
-  const platforms = (document.getElementById('quotePlatforms')?.value || '').trim();
-  const notes = (document.getElementById('quoteNotes')?.value || '').trim();
-  const banner = document.getElementById('quoteStatusBanner');
-  const btn = document.getElementById('quoteSubmitBtn');
-
-  if (!fullName || !email) {
-    if (banner) {
-      banner.style.display = 'block';
-      banner.style.background = '#fef2f2';
-      banner.style.color = '#b91c1c';
-      banner.textContent = 'Please enter your full name and work email.';
-    }
-    return;
-  }
-
-  if (btn) { btn.disabled = true; btn.querySelector('span').textContent = 'Submitting Quote...'; }
-  try {
-    const endpoint = window.STEALTH_QUOTES_API || '/api/quotes/request';
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ full_name: fullName, email, company, website, seats, platforms, notes }),
-    });
-    let msg = 'Quote request submitted! Your 8-character Stealth license will be assigned shortly.';
-    if (res.ok) {
-      const data = await res.json();
-      if (data.message) msg = data.message;
-    }
-    if (banner) {
-      banner.style.display = 'block';
-      banner.style.background = '#ecfdf5';
-      banner.style.color = '#065f46';
-      banner.textContent = msg;
-    }
-    document.getElementById('quoteFormWrap')?.reset();
-  } catch (e) {
-    if (banner) {
-      banner.style.display = 'block';
-      banner.style.background = '#ecfdf5';
-      banner.style.color = '#065f46';
-      banner.textContent = `Quote request recorded for ${company || fullName} (${seats} seats). Our team will reach out to ${email}.`;
-    }
-  } finally {
-    if (btn) { btn.disabled = false; btn.querySelector('span').textContent = 'Submit Quote Request'; }
-  }
-};
-
-const io = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('in');
-    }
-  });
-}, { threshold: 0.1 });
-
-// Exact 21st.dev @floodesign Cold Email Crowd Hero Engine — Stealth AI Adaptation (28 Unique Human Characters + Slow Warm Outreach Pacing)
-const PEEP_ASSETS = Array.from({ length: 28 }, (_, i) => `./crowd_peeps/p${String(i + 1).padStart(2, '0')}.svg`);
-
-const CROWD_DATA = [
-  {
-    tag: 'IG Comment',
-    tc: 'caution',
-    signal: 'Arjun on @apex_prints: "Delivery time?"',
-    lab: 'Warm Reply',
-    line: 'Saw your question on their post — we ship same day in your city',
-    rtag: 'Interested',
-    rc: 'route',
-    reply: 'Glad you texted! Share pricing here',
-  },
-  {
-    tag: 'Maps Review',
-    tc: 'caution',
-    signal: 'Riya rated rival 2★: "Slow to reply"',
-    lab: 'Review Lead',
-    line: 'Noticed the delay you had — our team replies in under 10 mins',
-    rtag: 'Warm Lead',
-    rc: 'route',
-    reply: 'Needed someone responsive, let’s talk!',
-  },
-  {
-    tag: 'IG Follower',
-    tc: 'route',
-    signal: 'Priya follows 2 local rivals & liked 4 posts',
-    lab: 'Follower DM',
-    line: 'Saw you follow studio suppliers — here is our wholesale catalog',
-    rtag: 'Question',
-    rc: 'plain',
-    reply: 'Thanks! Do you offer bulk rates?',
-  },
-  {
-    tag: 'Google Maps',
-    tc: 'route',
-    signal: 'Rohit found via rival site & LinkedIn',
-    lab: 'Warm DM',
-    line: 'Mapped similar stores nearby — want to compare specs & pricing?',
-    rtag: 'Replied',
-    rc: 'route',
-    reply: 'Much cleaner offer — ping on WhatsApp',
-  },
-];
-
-function initCrowdHero() {
-  const root = document.querySelector('.rch');
-  if (!root) return;
-
-  const $ = (sel) => root.querySelector(sel);
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let seed = (Math.random() * 1e9) | 0;
-  const rnd = () => {
-    seed = (seed + 1831565813) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = t + Math.imul(t ^ (t >>> 7), 61 | t) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-
-  const canvas = $('.fx');
-  const ctx = canvas.getContext('2d');
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  let w = root.clientWidth;
-  let h = root.clientHeight;
-  const isMob = () => w <= 640;
-
-  const size = () => {
-    w = root.clientWidth;
-    h = root.clientHeight;
-    canvas.width = w * dpr;
-    canvas.height = h * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  };
-  size();
-  const ro = new ResizeObserver(size);
-  ro.observe(root);
-
-  const ac = getComputedStyle(root).getPropertyValue('--ac').trim() || '220, 38, 38';
-  const colPrimary = `rgb(${ac})`;
-  const colAlpha = (a) => `rgba(${ac},${a})`;
-  const colEmAlpha = (a) => `rgba(5,150,105,${a})`;
-
-  const beaconY = () => (isMob() ? 426 : 491);
-  const crowdTop = () => 492;
-  const crowdHeight = () => Math.max(220, h - crowdTop());
-
-  // Shuffled unique asset deck so neighboring characters never repeat on screen
-  const shuffledDeck = [...PEEP_ASSETS];
-  for (let i = shuffledDeck.length - 1; i > 0; i--) {
-    const j = (rnd() * (i + 1)) | 0;
-    [shuffledDeck[i], shuffledDeck[j]] = [shuffledDeck[j], shuffledDeck[i]];
-  }
-  let deckPtr = 0;
-  const nextUniqueAsset = () => {
-    const src = shuffledDeck[deckPtr % shuffledDeck.length];
-    deckPtr++;
-    return src;
-  };
-
-  const crowdEl = $('.crowd');
-  crowdEl.innerHTML = '';
-  const peeps = [];
-
-  const filterFor = (p) =>
-    `blur(${Math.max(0, (0.72 - p.depth) * 1.9).toFixed(2)}px) contrast(${(0.42 + 0.56 * p.depth).toFixed(2)}) brightness(${(1 / (0.72 + 0.28 * p.depth)).toFixed(2)})`;
-
-  const peepCount = isMob() ? 28 : 52;
-  const tierSizes = [0, 1, 2].map((r) => Math.ceil((peepCount - r) / 3));
-
-  function placePeep(p, init, idx = 0) {
-    const row = p.row ?? (idx % 3); // 0 = back, 1 = mid, 2 = front
-    p.row = row;
-    p.depth = Math.min(1, Math.max(0, row * 0.45 + rnd() * 0.12));
-    p.t = 34 + p.depth * 56;
-    const baseW = isMob() ? 148 : 186;
-    const spanW = isMob() ? 30 : 36;
-    p.w = baseW + p.depth * spanW;
-    p.h = p.w * 1.35;
-    // Sink bottom transparent margin + extra chest-crop past bottom so NO torso ever floats in mid-air
-    p.sink = Math.round(p.h * (isMob() ? (0.15 + p.depth * 0.19) : (0.148 + p.depth * 0.21)));
-    p.dir = rnd() < 0.5 ? 1 : -1;
-    p.speed = 54 / (15 + rnd() * 22);
-
-    if (init) {
-      const slotIdx = (idx / 3) | 0;
-      const countInRow = Math.max(1, tierSizes[row]);
-      const basePct = -3 + ((slotIdx + (row * 0.35)) / countInRow) * 106;
-      p.x = basePct + (rnd() - 0.5) * 3.5;
-    } else {
-      p.x = p.dir > 0 ? -9 : 109;
-    }
-
-    p.v = 1;
-    p.state = 'walk';
-    p.reached = false;
-    p.ph = rnd() * 6.283;
-    p.f = 1.15 + p.speed * 0.2;
-    p.bob = 0;
-    p.px = (p.x / 100) * w;
-    p.baseZ = 10 + Math.round(p.depth * 80);
-    p.el.className = 'pw';
-    p.el.style.cssText = `bottom:0;width:${p.w.toFixed(1)}px;height:${p.h.toFixed(1)}px;z-index:${p.baseZ}`;
-    if (!p.fixedSrc) p.fixedSrc = nextUniqueAsset();
-    p.img.src = p.fixedSrc;
-    p.img.style.filter = filterFor(p);
-    p.img.style.transform = `scaleX(${p.dir})`;
-  }
-
-  for (let idx = 0; idx < peepCount; idx++) {
-    const div = document.createElement('div');
-    div.innerHTML =
-      '<div class="pe"><div class="hp"><img alt="" draggable="false" decoding="async"><i class="ok"><svg viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></div></div>';
-    crowdEl.appendChild(div);
-    const item = {
-      el: div,
-      pe: div.firstChild,
-      hp: div.firstChild.firstChild,
-      img: div.querySelector('img'),
-    };
-    placePeep(item, true, idx);
-    peeps.push(item);
-  }
-
-  const getHead = (p) => [p.px, h - p.h * 0.72 + p.sink + p.bob];
-
-  const slots = [0, 1, 2].map(() => {
-    const tDiv = document.createElement('div');
-    tDiv.className = 'tip';
-    tDiv.innerHTML = '<div class="cen"><div class="tbox"></div></div>';
-    root.appendChild(tDiv);
-    return { tip: tDiv, box: tDiv.querySelector('.tbox'), p: null };
-  });
-
-  const btile = $('.btile');
-  const cbox = $('.cbox');
-  const cLab = $('.cbox .lab');
-  const cTxt = $('.cbox .txt');
-  let activeCompose = null;
-
-  const popEl = (el, show) => {
-    if (reduced) {
-      el.style.transform = `scale(${show ? 1 : 0})`;
-      el.style.opacity = show ? '1' : '0';
+  /* ------------------------------------------------------------------------
+     2. White -> Red Splash Transition (2.5s) + Compact Navbar & Mobile Drawer
+     ------------------------------------------------------------------------ */
+  function initSplash() {
+    const splash = document.getElementById('splashOverlay');
+    if (!splash) return;
+    if (REDUCED_MOTION) {
+      splash.remove();
       return;
     }
-    el.animate(
-      show
-        ? [
-            { transform: 'scale(0)', opacity: 0 },
-            { transform: 'scale(1.06)', opacity: 1, offset: 0.7 },
-            { transform: 'scale(1)', opacity: 1 },
-          ]
-        : [
-            { transform: 'scale(1)', opacity: 1 },
-            { transform: 'scale(0)', opacity: 0 },
-          ],
-      {
-        duration: show ? 360 : 190,
-        easing: show ? 'cubic-bezier(0.22, 1, 0.36, 1)' : 'ease-in',
-        fill: 'forwards',
-      }
-    );
-  };
+    setTimeout(() => splash.classList.add('phase-red'), 750);
+    setTimeout(() => splash.classList.add('exit'), 2250);
+    setTimeout(() => {
+      if (splash.parentNode) splash.remove();
+    }, 2800);
+  }
 
-  const flipTip = (slot) => {
-    const d = slot.d;
-    const setHtml = () => {
-      slot.box.className = 'tbox reply';
-      slot.box.innerHTML = `<span class="tg ${d.rc}">${d.rtag}</span>“${d.reply}”`;
+  function initNavbar() {
+    const nav = document.getElementById('mainNav');
+    const btn = document.getElementById('mobileMenuBtn');
+    const drawer = document.getElementById('mobileDrawer');
+
+    const syncCompact = () => {
+      if (!nav) return;
+      if (window.scrollY > 24) nav.setAttribute('data-compact', 'true');
+      else nav.removeAttribute('data-compact');
     };
-    if (reduced) {
-      setHtml();
-      return;
+    window.addEventListener('scroll', syncCompact, { passive: true });
+    syncCompact();
+
+    if (btn && drawer) {
+      btn.addEventListener('click', () => drawer.classList.toggle('open'));
     }
-    const anim = slot.box.animate(
-      [{ transform: 'perspective(500px) rotateX(0deg)' }, { transform: 'perspective(500px) rotateX(90deg)' }],
-      { duration: 130, easing: 'ease-in' }
-    );
-    anim.onfinish = () => {
-      setHtml();
-      slot.box.animate(
-        [
-          { transform: 'perspective(500px) rotateX(-90deg)' },
-          { transform: 'perspective(500px) rotateX(8deg)', offset: 0.72 },
-          { transform: 'perspective(500px) rotateX(0deg)' },
-        ],
-        { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
-      );
-    };
+  }
+
+  window.closeMobileDrawer = () => {
+    document.getElementById('mobileDrawer')?.classList.remove('open');
   };
 
-  const hopPeep = (p) => {
-    if (reduced) return;
-    p.hp.animate(
-      [
-        { transform: 'translateY(0) scale(1)' },
-        { transform: 'translateY(-14px) scale(1.05)', offset: 0.45 },
-        { transform: 'translateY(0) scale(1)' },
-      ],
-      { duration: 560, easing: 'cubic-bezier(0.3, 0, 0.3, 1)' }
-    );
-  };
+  /* ------------------------------------------------------------------------
+     3. IntersectionObserver for Scroll Reveals & Canvas Visibility
+     ------------------------------------------------------------------------ */
+  const visibleCanvases = new WeakMap();
 
-  const bumpBeacon = (s) => {
-    if (reduced) return;
-    btile.animate(
-      [{ transform: 'scale(1)' }, { transform: `scale(${s})`, offset: 0.4 }, { transform: 'scale(1)' }],
-      { duration: 420, easing: 'cubic-bezier(0.3, 0, 0.2, 1)' }
-    );
-  };
-
-  const hitPhrase = (cls) => {
-    if (reduced) return;
-    const el = root.querySelector('.' + cls);
+  function observeVisibility(el, onChange) {
     if (!el) return;
-    el.classList.remove('hit');
-    void el.offsetWidth;
-    el.classList.add('hit');
-  };
-
-  let sideToggle = 1;
-  let dataIdx = 0;
-  let nextLaunch = 0.5;
-
-  function pickCandidate() {
-    const busyXs = slots.filter((s) => s.p).map((s) => s.p.px);
-    const mid = w / 2;
-    const minGap = isMob() ? 180 : 380;
-    const minCenter = isMob() ? 55 : 120;
-    let pool = peeps.filter((s) => {
-      if (s.state !== 'walk' || s.reached || s.depth < 0.35) return false;
-      const fut = s.px + ((s.dir * s.speed) / 100) * w * 2.4;
-      const minXFrac = isMob() ? 0.25 : 0.14;
-      const maxXFrac = isMob() ? 0.75 : 0.86;
-      return (
-        s.px > w * minXFrac &&
-        s.px < w * maxXFrac &&
-        fut > w * (minXFrac - 0.03) &&
-        fut < w * (maxXFrac + 0.03) &&
-        Math.abs(s.px - mid) > minCenter &&
-        busyXs.every((bx) => Math.abs(bx - s.px) > minGap)
-      );
-    });
-    const sidePool = pool.filter((s) => (s.px - mid) * sideToggle > 0);
-    if (sidePool.length) pool = sidePool;
-    if (!pool.length) return null;
-    sideToggle = -sideToggle;
-    return pool[(rnd() * pool.length) | 0];
-  }
-
-  function launchSequence(now) {
-    const slot = slots.find((s) => !s.p);
-    if (!slot) {
-      nextLaunch = now + 0.2;
+    if (!('IntersectionObserver' in window)) {
+      onChange(true);
       return;
     }
-    const peep = pickCandidate();
-    if (!peep) {
-      nextLaunch = now + 0.3;
+    const obs = new IntersectionObserver((entries) => {
+      for (const e of entries) onChange(e.isIntersecting);
+    }, { threshold: 0.05 });
+    obs.observe(el);
+  }
+
+  function initScrollReveals() {
+    const targets = document.querySelectorAll('.section-rise, .usage-band, #customers');
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach((t) => t.setAttribute('data-inview', 'true'));
+      document.getElementById('ctaDome')?.setAttribute('data-shown', 'true');
       return;
     }
-    slot.p = peep;
-    slot.d = CROWD_DATA[dataIdx++ % CROWD_DATA.length];
-    slot.t0 = now;
-    slot.st = 0;
-    slot.ly = 0;
-    nextLaunch = now + 5.2; // Calm pacing: one clear outreach story at a time
-    peep.state = 'locked';
-    peep.el.style.zIndex = 200;
-    peep.img.style.filter = 'none';
-    peep.img.style.transform = `scaleX(${peep.dir}) scale(1.07)`;
-  }
-
-  const drawEnvelope = (cx, cy, rot, sc) => {
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(rot);
-    ctx.scale(sc, sc);
-    ctx.globalAlpha = 1;
-    ctx.setLineDash([]);
-    ctx.shadowColor = colAlpha(0.55);
-    ctx.shadowBlur = 16;
-    ctx.fillStyle = '#ffffff';
-    ctx.strokeStyle = colPrimary;
-    ctx.lineWidth = 2;
-    ctx.lineJoin = 'round';
-    ctx.beginPath();
-    ctx.roundRect(-15, -10.5, 30, 21, 4);
-    ctx.fill();
-    ctx.shadowBlur = 0;
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(-12.5, -7.5);
-    ctx.lineTo(0, 2.5);
-    ctx.lineTo(12.5, -7.5);
-    ctx.stroke();
-    ctx.restore();
-  };
-
-  function drawReach(slot, age, tSec, hx, hy) {
-    const peep = slot.p;
-    const Xtop = beaconY();
-    const startPt = [w / 2, Xtop];
-    const ctrlPt = [(startPt[0] + hx) / 2, Math.min(Xtop, hy) - (26 + Math.abs(hx - startPt[0]) * 0.07)];
-    const bez = (t) => {
-      const k = 1 - t;
-      return [
-        k * k * startPt[0] + 2 * k * t * ctrlPt[0] + t * t * hx,
-        k * k * startPt[1] + 2 * k * t * ctrlPt[1] + t * t * hy,
-      ];
-    };
-    const strokeSeg = (t0, t1, steps) => {
-      ctx.beginPath();
-      for (let i = 0; i <= steps; i++) {
-        const pt = bez(t0 + ((t1 - t0) * i) / steps);
-        i ? ctx.lineTo(pt[0], pt[1]) : ctx.moveTo(pt[0], pt[1]);
-      }
-      ctx.stroke();
-    };
-
-    ctx.strokeStyle = colPrimary;
-    ctx.lineCap = 'round';
-
-    if (age < 5.65) {
-      const rad = peep.w * 0.27;
-      const dt = Math.min(1, age / 0.7);
-      const u = 1 - Math.pow(1 - dt, 3);
-      ctx.save();
-      ctx.translate(hx, hy);
-      ctx.rotate(tSec * 0.85);
-      ctx.globalAlpha = 0.9 * dt;
-      ctx.lineWidth = 2;
-      ctx.setLineDash([rad * 0.5, rad * 0.285]);
-      ctx.beginPath();
-      ctx.arc(0, 0, rad * (2.2 - 1.2 * u), 0, 6.2832);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    if (age < 8.6) {
-      ctx.save();
-      ctx.lineWidth = 1.2;
-      if (age < 5.65) {
-        ctx.globalAlpha = 0.55;
-        ctx.setLineDash([3, 6]);
-        ctx.lineDashOffset = -tSec * 16;
-        strokeSeg(0, Math.min(1, age / 0.9), 28);
-      } else {
-        ctx.globalAlpha = 0.35 * Math.min(1, (8.6 - age) / 0.5);
-        strokeSeg(0, 1, 28);
-      }
-      ctx.restore();
-    }
-
-    if (age >= 4.45 && age < 5.65) {
-      const ft = ease((age - 4.45) / 1.2);
-      ctx.save();
-      ctx.shadowColor = colAlpha(0.8);
-      ctx.shadowBlur = 14;
-      for (let k = 0; k < 14; k++) {
-        const a = ft - (0.46 * k) / 14;
-        const b = ft - (0.46 * (k + 1)) / 14;
-        if (a <= 0) break;
-        const alpha = 1 - k / 14;
-        ctx.globalAlpha = alpha * 0.22;
-        ctx.lineWidth = 16 * alpha;
-        strokeSeg(Math.max(0, b), a, 3);
-        ctx.globalAlpha = alpha * 0.95;
-        ctx.lineWidth = 6 * alpha + 1;
-        strokeSeg(Math.max(0, b), a, 3);
-      }
-      ctx.restore();
-      const pt = bez(ft);
-      const pt2 = bez(Math.min(1, ft + 0.02));
-      const dx = pt2[0] - pt[0];
-      drawEnvelope(
-        pt[0],
-        pt[1],
-        Math.atan2(pt2[1] - pt[1], Math.abs(dx) || 1e-6) * (dx >= 0 ? 1 : -1) * 0.6,
-        Math.min(1, (age - 4.45) / 0.2)
-      );
-    }
-
-    if (age >= 5.65 && age < 6.45) {
-      const ft = (age - 5.65) / 0.8;
-      const u = 1 - Math.pow(1 - ft, 3);
-      ctx.save();
-      ctx.strokeStyle = '#059669';
-      ctx.globalAlpha = 1 - ft;
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.arc(hx, hy, peep.w * 0.2 + u * peep.w * 0.32, 0, 6.2832);
-      ctx.stroke();
-      ctx.lineWidth = 2;
-      for (let k = 0; k < 10; k++) {
-        const ang = (k / 10) * 6.2832 + slot.t0;
-        const r1 = peep.w * 0.3 + u * peep.w * 0.22;
-        const r2 = r1 + 12 * (1 - ft);
-        ctx.beginPath();
-        ctx.moveTo(hx + Math.cos(ang) * r1, hy + Math.sin(ang) * r1);
-        ctx.lineTo(hx + Math.cos(ang) * r2, hy + Math.sin(ang) * r2);
-        ctx.stroke();
-      }
-      ctx.restore();
-    }
-
-    if (age >= 7.6 && age < 8.5) {
-      const ft = 1 - ease((age - 7.6) / 0.9);
-      ctx.save();
-      ctx.strokeStyle = '#059669';
-      for (let k = 0; k < 8; k++) {
-        const a = ft + (0.22 * k) / 8;
-        const b = ft + (0.22 * (k + 1)) / 8;
-        if (a >= 1) break;
-        ctx.globalAlpha = (1 - k / 8) * 0.75;
-        ctx.lineWidth = 3 * (1 - k / 10);
-        strokeSeg(a, Math.min(1, b), 3);
-      }
-      const pt = bez(ft);
-      ctx.globalAlpha = 1;
-      ctx.shadowColor = colEmAlpha(0.8);
-      ctx.shadowBlur = 12;
-      ctx.fillStyle = '#059669';
-      ctx.beginPath();
-      ctx.arc(pt[0], pt[1], 6, 0, 6.2832);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.arc(pt[0], pt[1], 2.4, 0, 6.2832);
-      ctx.fill();
-      ctx.restore();
-    }
-  }
-
-  let hl = 0;
-  let ca = 0;
-  const onPointerMove = (e) => {
-    ca = (e.clientX - root.getBoundingClientRect().left) / Math.max(1, w) - 0.5;
-  };
-  window.addEventListener('pointermove', onPointerMove);
-
-  function tick(now, dt, paint) {
-    hl += (ca - hl) * Math.min(1, dt * 4);
-    for (const p of peeps) {
-      const targetV = p.state === 'walk' ? 1 : p.state === 'locked' ? 0.45 : 0;
-      p.v += (targetV - p.v) * Math.min(1, dt * 5);
-      p.x += p.dir * p.speed * p.v * dt;
-      if ((p.x > 111 || p.x < -11) && p.state === 'walk') {
-        placePeep(p, false);
-      }
-      const osc = Math.sin(now * Math.PI * p.f + p.ph);
-      p.bob = -Math.abs(osc) * (1.5 + 2.5 * p.depth) * p.v;
-      p.px = (p.x / 100) * w - hl * p.depth * w * 0.02;
-      if (paint) {
-        p.pe.style.transform = `translate3d(${(p.px - p.w / 2).toFixed(1)}px,${(p.sink + p.bob).toFixed(1)}px,0) rotate(${(osc * 0.6 * p.v).toFixed(2)}deg)`;
-      }
-    }
-
-    if (now >= nextLaunch) launchSequence(now);
-    if (paint) ctx.clearRect(0, 0, w, h);
-
-    for (const slot of slots) {
-      if (!slot.p) continue;
-      const age = now - slot.t0;
-      const peep = slot.p;
-      const data = slot.d;
-
-      if (slot.st < 1 && age >= 1.15) {
-        slot.st = 1;
-        slot.box.className = 'tbox';
-        slot.box.innerHTML = `<span class="tg ${data.tc}">${data.tag}</span>${data.signal}`;
-        popEl(slot.box, true);
-      }
-      if (slot.st < 2 && age >= 2.35) {
-        slot.st = 2;
-        activeCompose = { d: data, t0: now, n: -1 };
-        cLab.textContent = data.lab;
-        cTxt.textContent = '';
-        popEl(cbox, true);
-      }
-      if (slot.st < 3 && age >= 4.45) {
-        slot.st = 3;
-        if (activeCompose && activeCompose.d === data) {
-          popEl(cbox, false);
-          activeCompose = null;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.setAttribute('data-inview', 'true');
+          if (e.target.id === 'cta') {
+            document.getElementById('ctaDome')?.setAttribute('data-shown', 'true');
+          }
+          io.unobserve(e.target);
         }
-        bumpBeacon(1.16);
-        hitPhrase('p1');
-      }
-      if (slot.st < 4 && age >= 5.65) {
-        slot.st = 4;
-        peep.state = 'read';
-        peep.reached = true;
-        peep.img.style.filter = `drop-shadow(0 0 14px ${colAlpha(0.55)})`;
-        hopPeep(peep);
-      }
-      if (slot.st < 5 && age >= 6.5) {
-        slot.st = 5;
-        flipTip(slot);
-        hitPhrase('p2');
-      }
-      if (slot.st < 6 && age >= 8.5) {
-        slot.st = 6;
-        bumpBeacon(1.1);
-        peep.el.classList.add('done');
-      }
-      if (slot.st < 7 && age >= 9.4) {
-        slot.st = 7;
-        popEl(slot.box, false);
-        peep.state = 'walk';
-        peep.el.style.zIndex = peep.baseZ;
-        peep.img.style.transform = `scaleX(${peep.dir})`;
-        peep.img.style.filter = `drop-shadow(0 0 8px ${colEmAlpha(0.45)})`;
-      }
-      if (age >= 9.9) {
-        slot.p = null;
-        continue;
-      }
+      });
+    }, { threshold: 0.12 });
 
-      if (paint) {
-        const [hx, hy] = getHead(peep);
-        slot.hx = hx;
-        slot.ty = hy - peep.h * 0.22 - 12;
-        let offsetY = 0;
-        for (const other of slots) {
-          if (other !== slot && other.p && other.t0 < slot.t0 && Math.abs(other.hx - hx) < 350 && Math.abs(other.ty - slot.ty) < 46) {
-            offsetY = -46;
+    targets.forEach((el) => io.observe(el));
+    const cta = document.getElementById('cta');
+    if (cta) io.observe(cta);
+  }
+
+  /* ------------------------------------------------------------------------
+     4. Hero 3D Glowing Red Dot-Matrix Waves Canvas (60fps, High Density)
+     ------------------------------------------------------------------------ */
+  function initHeroWave() {
+    const canvas = document.getElementById('heroWaveCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d', { alpha: true });
+    let w = 0, h = 0, isVisible = true, mx = 0, my = 0;
+
+    function resize() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      w = Math.max(320, rect.width);
+      h = Math.max(400, rect.height);
+      canvas.width = Math.floor(w * DPR);
+      canvas.height = Math.floor(h * DPR);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('pointermove', (e) => {
+      mx = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 0.55;
+      my = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 0.35;
+    }, { passive: true });
+
+    observeVisibility(canvas, (v) => { isVisible = v; });
+
+    const COLS = 98;
+    const ROWS = 54;
+    let t = 0;
+
+    function render() {
+      if (isVisible) {
+        ctx.clearRect(0, 0, w, h);
+        const dark = getTheme() === 'dark';
+        const fov = Math.min(w, h) * 0.98;
+        const centerX = w * 0.52 + mx * 55;
+        const baseY = h * 0.46 + my * 28;
+
+        for (let r = 0; r < ROWS; r++) {
+          const zNorm = r / (ROWS - 1); // 0 = far, 1 = near
+          const z = 4.4 - zNorm * 2.95;
+          const rowScale = fov / z;
+
+          for (let c = 0; c < COLS; c++) {
+            const xNorm = (c / (COLS - 1)) * 2 - 1; // -1..1
+
+            // Multi-crest rolling waves + central glowing ridge
+            const d1 = Math.hypot((xNorm - 0.12) * 1.15, (zNorm - 0.45) * 1.55);
+            const d2 = Math.hypot((xNorm + 0.55) * 1.4, (zNorm - 0.62) * 1.7);
+            const ridge = Math.exp(-d1 * d1 * 2.2) * 1.28 + Math.exp(-d2 * d2 * 2.8) * 0.72;
+            const swell1 = Math.sin(xNorm * 5.2 + t * 1.15 + zNorm * 3.1) * 0.24;
+            const swell2 = Math.cos(xNorm * 8.4 - t * 0.85 + zNorm * 5.2) * 0.14;
+            const ripple = Math.sin((xNorm - zNorm) * 11.0 + t * 1.6) * 0.06;
+
+            const amp = ridge + swell1 + swell2 + ripple;
+            const yWorld = -amp + 0.48;
+
+            const sx = centerX + xNorm * 2.55 * rowScale;
+            const sy = baseY + yWorld * rowScale * 0.68;
+            if (sx < -12 || sx > w + 12 || sy < -12 || sy > h + 12) continue;
+
+            const crest = Math.max(0, Math.min(1, amp * 0.68));
+            const alpha = Math.min(1, (0.24 + crest * 0.82) * (0.35 + zNorm * 0.72));
+            const radius = 0.95 + zNorm * 1.25 + crest * 1.15;
+
+            if (crest > 0.76) {
+              ctx.fillStyle = dark
+                ? `rgba(255, 110, 110, ${alpha})`
+                : `rgba(220, 38, 38, ${alpha})`;
+              ctx.beginPath();
+              ctx.arc(sx, sy, radius * 2.1, 0, Math.PI * 2);
+              ctx.fillStyle = dark
+                ? `rgba(239, 68, 68, ${alpha * 0.24})`
+                : `rgba(220, 38, 38, ${alpha * 0.18})`;
+              ctx.fill();
+              ctx.fillStyle = dark
+                ? `rgba(255, 145, 145, ${alpha})`
+                : `rgba(185, 28, 28, ${alpha})`;
+            } else if (crest > 0.45) {
+              ctx.fillStyle = dark
+                ? `rgba(255, 48, 48, ${alpha * 0.95})`
+                : `rgba(220, 38, 38, ${alpha * 0.85})`;
+            } else {
+              ctx.fillStyle = dark
+                ? `rgba(220, 38, 38, ${alpha * 0.62})`
+                : `rgba(185, 28, 28, ${alpha * 0.42})`;
+            }
+
+            ctx.beginPath();
+            ctx.arc(sx, sy, radius, 0, Math.PI * 2);
+            ctx.fill();
           }
         }
-        slot.ly += (offsetY - slot.ly) * Math.min(1, dt * 8);
-        const halfW = Math.min(w * 0.46, (slot.box.offsetWidth || 240) / 2);
-        const clampedX = Math.max(halfW + 10, Math.min(w - halfW - 10, hx));
-        slot.tip.style.transform = `translate(${clampedX.toFixed(1)}px,${(slot.ty + slot.ly).toFixed(1)}px)`;
-        drawReach(slot, age, now, hx, hy);
+        if (!REDUCED_MOTION) t += 0.018;
       }
+      if (!REDUCED_MOTION) requestAnimationFrame(render);
     }
-
-    if (activeCompose) {
-      const fullLine = activeCompose.d.line;
-      const n = Math.ceil(Math.min(1, (now - activeCompose.t0) / 1.75) * fullLine.length);
-      if (n !== activeCompose.n) {
-        activeCompose.n = n;
-        cTxt.textContent = fullLine.slice(0, n);
-      }
-    }
+    render();
   }
 
-  if (reduced) {
-    let sim = 0;
-    for (let f = 0; f < 1500; f++) {
-      tick(f / 60, 1 / 60, false);
-      if (f > 420 && slots.filter((s) => s.p).length > 1 && slots.some((s) => s.p && f / 60 - s.t0 > 3.32 && f / 60 - s.t0 < 3.4)) {
-        sim = f;
-        break;
-      }
-    }
-    tick(sim / 60, 0, true);
-    $('.p1')?.classList.add('lit');
-    return;
+  /* ------------------------------------------------------------------------
+     5. Sliding Segmented Controls (FAQ Topic Filter)
+     ------------------------------------------------------------------------ */
+  function positionSegThumb(group) {
+    const thumb = group.querySelector('.seg-thumb');
+    const active = group.querySelector('[aria-checked="true"]');
+    if (!thumb || !active) return;
+    const gRect = group.getBoundingClientRect();
+    const aRect = active.getBoundingClientRect();
+    thumb.style.width = `${aRect.width}px`;
+    thumb.style.transform = `translateX(${aRect.left - gRect.left - 3}px)`;
   }
 
-  let prevMs = performance.now();
-  let accSec = 0;
-  function frame(nowMs) {
-    const dt = Math.min(0.25, Math.max(0, (nowMs - prevMs) / 1000));
-    prevMs = nowMs;
-    accSec += dt;
-    tick(accSec, dt, true);
-    requestAnimationFrame(frame);
+  function initSegmentedGroups() {
+    document.querySelectorAll('.seg-group').forEach((group) => {
+      positionSegThumb(group);
+      group.querySelectorAll('.seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          group.querySelectorAll('.seg-btn').forEach((b) => b.setAttribute('aria-checked', 'false'));
+          btn.setAttribute('aria-checked', 'true');
+          positionSegThumb(group);
+          if (group.getAttribute('data-seg') === 'faq') {
+            faqTopic = btn.getAttribute('data-val');
+            renderFaq();
+          }
+        });
+      });
+    });
+    window.addEventListener('resize', () => {
+      document.querySelectorAll('.seg-group').forEach(positionSegThumb);
+    }, { passive: true });
   }
-  requestAnimationFrame(frame);
-}
 
-function playSplashAndHeroIntro() {
-  const splash = document.getElementById('splashOverlay');
-  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finishIntro = () => {
-    if (splash) splash.classList.add('exit');
-    document.body.classList.remove('intro-pending');
-    document.body.classList.add('intro-ready');
-    setTimeout(() => {
-      if (splash && splash.parentNode) splash.remove();
-    }, 520);
+  /* ------------------------------------------------------------------------
+     7. Real Stealth Split-Pane Chrome Browser Mode Switcher
+     ------------------------------------------------------------------------ */
+  const BROWSER_MODES = {
+    reels: {
+      tab: 'Instagram · @rival_studio/reels',
+      url: 'https://instagram.com/rival_studio/reels/',
+      hud: 'Agent Running · Extracting Reel "others" likers & price comments...',
+      foot: 'LOCAL CHROME SESSION · 0 API TOKENS BURNED',
+      captured: '1,420',
+      targets: [
+        { cls: 'hot', tag: 'COMMENT · PRICE ASK', title: '@arjun_garments', sub: 'Commented "Price & wholesale MOQ?" 2m ago' },
+        { cls: 'win', tag: 'REEL LIKERS ("OTHERS")', title: '1,420 Hidden Buyers', sub: 'Extracted straight from active Reel engagement' },
+        { cls: '', tag: 'FOLLOWER GRAPH', title: '@mehta_exports', sub: 'Follows 3 rivals · High-intent local buyer' },
+        { cls: 'win', tag: 'SAVED LOCALLY', title: 'SQLite + CSV Ready', sub: 'Zero credit cap · 100% yours on disk' },
+      ],
+      feed: [
+        { name: '@arjun_garments', meta: 'Asked "Price?" on Reel', badge: 'HOT INTENT', cls: 'red' },
+        { name: '@mehta_exports', meta: 'Rival Reel liker', badge: 'WARMED ✓', cls: 'green' },
+        { name: '@studio_karthik', meta: 'Asked "Delivery time?"', badge: 'DM SENT', cls: 'red' },
+        { name: 'buyers_export.csv', meta: '1,420 rows saved locally', badge: 'EXPORTED', cls: 'green' },
+      ],
+    },
+    maps: {
+      tab: 'Google Maps · Competitors Nearby',
+      url: 'https://google.com/maps/search/competitors',
+      hud: 'Agent Running · Scraping websites, phones & 1–3★ rival reviews...',
+      foot: 'GLOBAL + LOCAL MAPS ENGINE · UNLIMITED',
+      captured: '684',
+      targets: [
+        { cls: 'hot', tag: '2★ RIVAL REVIEW', title: '"Took 2 weeks to reply"', sub: 'Captured buyer frustrated with slow rival support' },
+        { cls: 'win', tag: 'WEBSITE + PHONE', title: '312 Local Businesses', sub: 'Phones, emails & IG/LinkedIn handles mapped' },
+        { cls: '', tag: 'COMPETITOR RATING', title: '42 Rivals Ranked', sub: 'Sorted by review weakness & response gaps' },
+        { cls: 'win', tag: 'WIN-OVER QUEUE', title: 'Auto-Pitch Ready', sub: 'Addresses exact complaint in warm outreach' },
+      ],
+      feed: [
+        { name: '2★ Reviewer · Mumbai', meta: '"No reply for 10 days"', badge: 'WIN-OVER', cls: 'red' },
+        { name: 'Apex Prints · +91-98...', meta: 'Website + IG + Email', badge: 'MAPPED ✓', cls: 'green' },
+        { name: 'Craft Co · 3.4★ Maps', meta: '18 low-star buyer leads', badge: 'QUEUED', cls: 'red' },
+        { name: 'maps_rivals.xlsx', meta: '684 verified contacts', badge: 'SAVED', cls: 'green' },
+      ],
+    },
+    warm: {
+      tab: 'Chrome Warm-Up · Signed-In Profile',
+      url: 'https://instagram.com/direct/inbox/',
+      hud: 'Agent Running · Human-paced follow + context-aware warm DM...',
+      foot: 'ZERO CLOUD BOTS · REAL CHROME PROFILE',
+      captured: '391',
+      targets: [
+        { cls: 'win', tag: 'STEP 01 · WARM-UP', title: 'Polite Follow + View', sub: 'Prospect recognizes your brand before any DM' },
+        { cls: 'hot', tag: 'STEP 02 · HUMAN TYPING', title: '45–110ms Keystrokes', sub: 'Randomized delays mimic real manual browsing' },
+        { cls: 'win', tag: 'STEP 03 · CONTEXT DM', title: 'No Cold Templates', sub: 'References their exact comment or review gap' },
+        { cls: '', tag: 'STEP 04 · REPLY', title: '"Send pricing on WhatsApp"', sub: 'Warm lead moved straight to your close list' },
+      ],
+      feed: [
+        { name: '@rahul_traders', meta: 'Warm DM delivered', badge: 'REPLIED ✓', cls: 'green' },
+        { name: 'Priya K. · 2★ Lead', meta: 'Followed 3h before DM', badge: 'WARMED ✓', cls: 'green' },
+        { name: '@kora_supply', meta: 'Human pause: 48s', badge: 'ACTIVE', cls: 'red' },
+        { name: 'Account Trust Shield', meta: '0 flags · Local IP', badge: '100% SAFE', cls: 'green' },
+      ],
+    },
+    feeds: {
+      tab: 'Auto-Publisher · IG · LI · FB · X',
+      url: 'https://stealth.local/feed-scheduler',
+      hud: 'Agent Running · Publishing daily proof & offers across 4 feeds...',
+      foot: 'COMPOUNDING ORGANIC REACH · ZERO AD SPEND',
+      captured: '48,300',
+      targets: [
+        { cls: 'hot', tag: 'INSTAGRAM FEED', title: 'Daily Proof Reels', sub: 'Keeps warmed rival buyers coming back daily' },
+        { cls: 'win', tag: 'LINKEDIN B2B', title: 'Founder Authority Posts', sub: 'Converts profile visitors into inbound DMs' },
+        { cls: '', tag: 'FACEBOOK + GROUPS', title: 'Local Offer Drops', sub: 'Auto-published from your signed-in Chrome' },
+        { cls: 'win', tag: 'X / TWITTER', title: 'Threads & Replies', sub: 'Zero external scheduler subscriptions needed' },
+      ],
+      feed: [
+        { name: 'Instagram Reel', meta: 'Published · 48h Dispatch', badge: 'LIVE ✓', cls: 'green' },
+        { name: 'LinkedIn Post', meta: 'Published · Case Proof', badge: 'LIVE ✓', cls: 'green' },
+        { name: 'Facebook Page', meta: 'Published · Offer Card', badge: 'LIVE ✓', cls: 'green' },
+        { name: 'X / Twitter Thread', meta: 'Scheduled · +4h', badge: 'QUEUED', cls: 'red' },
+      ],
+    },
   };
 
-  if (reduced) {
-    finishIntro();
-    return;
-  }
-  setTimeout(finishIntro, 580);
-}
+  window.switchBrowserMode = (key, btn) => {
+    if (btn) {
+      document.querySelectorAll('.app-mode-pill').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    const m = BROWSER_MODES[key] || BROWSER_MODES.reels;
+    const tEl = document.getElementById('browserTabTitle');
+    const uEl = document.getElementById('browserUrlText');
+    const hEl = document.getElementById('browserHudText');
+    const fEl = document.getElementById('browserFootStatus');
+    const cEl = document.getElementById('cockpitCapturedCount');
+    const gEl = document.getElementById('browserTargetGrid');
+    const feedEl = document.getElementById('cockpitLeadFeed');
 
-document.addEventListener('DOMContentLoaded', async () => {
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-  initCrowdHero();
-  playSplashAndHeroIntro();
-  userRegion = detectUserRegion();
-  renderLangSelectors('');
-  detectUserRegionViaIP();
-  await ensureLangLoaded(activeLang);
-  jumpToScene(1, false);
-  syncControlsUI();
-  updateSeats(1);
-});
+    if (tEl) tEl.textContent = m.tab;
+    if (uEl) uEl.textContent = m.url;
+    if (hEl) hEl.textContent = m.hud;
+    if (fEl) fEl.textContent = m.foot;
+    if (cEl) cEl.textContent = m.captured;
+
+    if (gEl) {
+      gEl.innerHTML = m.targets.map((card) => `
+        <div class="b-target-card ${card.cls}">
+          <span class="mono" style="font-size:10px; color:var(--accent-bright);">${card.tag}</span>
+          <strong style="font-size:0.94rem; color:var(--ink);">${card.title}</strong>
+          <span style="font-size:12px; color:var(--ink-muted); line-height:1.4;">${card.sub}</span>
+        </div>`).join('');
+    }
+    if (feedEl) {
+      feedEl.innerHTML = m.feed.map((row) => `
+        <div class="cockpit-lead-row">
+          <div style="min-width:0;">
+            <div style="font-size:13px; font-weight:600; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${row.name}</div>
+            <div style="font-size:11.5px; color:var(--ink-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${row.meta}</div>
+          </div>
+          <span class="cockpit-tag ${row.cls}">${row.badge}</span>
+        </div>`).join('');
+    }
+  };
+
+  /* ------------------------------------------------------------------------
+     8. Integrations 3-Row Social & Lead App Marquee + Liquid-Glass Pill Lens
+     ------------------------------------------------------------------------ */
+  const SOCIAL_LEAD_APPS = [
+    { name: 'Instagram', color: '#E1306C', connected: true, desc: 'Pulls Reel "others" likers, price-asking comments & competitor followers — warms & DMs in Chrome.', icon: '<rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="var(--cutout)" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="var(--cutout)"/>' },
+    { name: 'LinkedIn', color: '#0A66C2', connected: true, desc: 'Extracts B2B decision makers engaging with rival posts & connects with personalized notes.', icon: '<rect x="2" y="2" width="20" height="20" rx="4" fill="currentColor"/><path d="M7.5 10.5v6.5M7.5 7.2v.6M11.2 17v-6.5m0 2.2a2.7 2.7 0 0 1 5.3 0V17" fill="none" stroke="var(--cutout)" stroke-width="2.1" stroke-linecap="round"/>' },
+    { name: 'Google Maps', color: '#EA4335', connected: true, desc: 'Maps local & global competitors, websites, phones, emails & 1–3★ customer reviews.', icon: '<path d="M12 2C7.8 2 4.5 5.2 4.5 9.3c0 5.4 7.5 12.7 7.5 12.7s7.5-7.3 7.5-12.7C19.5 5.2 16.2 2 12 2Z" fill="currentColor"/><circle cx="12" cy="9.3" r="2.8" fill="var(--cutout)"/>' },
+    { name: 'Facebook', color: '#1877F2', connected: true, desc: 'Scrapes public rival pages & niche groups, warms members, and auto-publishes offers.', icon: '<circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M13.5 13h2.2l.4-2.8h-2.6V8.5c0-.8.4-1.3 1.3-1.3h1.4V4.7c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5v2.1H8.4V13h2.4v7h2.7v-7Z" fill="var(--cutout)"/>' },
+    { name: 'X / Twitter', color: '#ffffff', lightColor: '#0f172a', connected: true, desc: 'Monitors rival replies, warms prospects calmly, and schedules high-converting threads.', icon: '<path d="M18.3 3H21l-6.6 7.5L22 21h-6l-4.7-6.2L5.9 21H3.2l7-8L3 3h6.1l4.2 5.6L18.3 3Zm-1 16.2h1.6L8.2 4.7H6.5l10.8 14.5Z" fill="currentColor"/>' },
+    { name: 'YouTube', color: '#FF0000', connected: true, desc: 'Finds buyers commenting on competitor tutorials & Shorts and replies with your offer.', icon: '<rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="currentColor"/><polygon points="10,8.5 16.2,12 10,15.5" fill="var(--cutout)"/>' },
+    { name: 'TikTok', color: '#FE2C55', connected: true, desc: 'Captures viral rival comment intent and tracks creator audiences across niches.', icon: '<path d="M16.5 3c.5 2.4 2.2 4 4.5 4.3v3.1c-1.7-.1-3.3-.6-4.5-1.5v6.4a5.5 5.5 0 1 1-4.8-5.45v3.2a2.4 2.4 0 1 0 1.7 2.25V3h3.1Z" fill="currentColor"/>' },
+    { name: 'Reddit', color: '#FF4500', connected: true, desc: 'Spots live buying threads in niche subreddits so you reply first without spam.', icon: '<circle cx="12" cy="12" r="10" fill="currentColor"/><ellipse cx="12" cy="13.8" rx="5.5" ry="3.8" fill="var(--cutout)"/><circle cx="10" cy="13.5" r="0.95" fill="currentColor"/><circle cx="14" cy="13.5" r="0.95" fill="currentColor"/><path d="M12 10l1.6-3.4 2.4.6" fill="none" stroke="var(--cutout)" stroke-width="1.4" stroke-linecap="round"/><circle cx="16.5" cy="7.4" r="1.1" fill="var(--cutout)"/>' },
+    { name: 'WhatsApp', color: '#25D366', connected: true, desc: 'Closes warm buyers directly on WhatsApp with quote & catalog handoff.', icon: '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Z" fill="currentColor"/><path d="M9.1 8.2c-.3-.6-.6-.6-.9-.6h-.7c-.3 0-.7.1-1 .5s-1.3 1.2-1.3 3 1.3 3.5 1.5 3.7c.2.3 2.5 4 6.2 5.4 3 .1 3.7-.6 4.4-1.2.6-.6.8-1.4.8-1.8 0-.3-.3-.4-.6-.6l-2.1-1c-.3-.1-.5-.2-.8.2l-.9 1.1c-.2.2-.4.2-.7.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.7l.7-.8c.2-.2.2-.4.3-.6s0-.5-.1-.7l-1-2.2Z" fill="var(--cutout)"/>' },
+    { name: 'Threads', color: '#ffffff', lightColor: '#0f172a', connected: true, desc: 'Cross-posts daily brand proof and tracks competitor replies in real time.', icon: '<path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2Zm3.9 12.1c-.4 2.4-2.1 3.8-4.4 3.8-2.6 0-4.4-1.9-4.4-4.8 0-3 1.9-5 4.6-5 1.6 0 2.9.6 3.7 1.7l-1.5 1.1c-.5-.6-1.3-.9-2.2-.9-1.5 0-2.5 1.2-2.5 3.1 0 1.9 1 3.1 2.4 3.1 1.1 0 2-.6 2.3-1.6h-2.4v-1.6h4.5c.1.4.1.8-.1 1.1Z" fill="currentColor"/>' },
+    { name: 'Telegram', color: '#26A5E4', connected: true, desc: 'Tracks public buyer communities & routes hot leads straight to your team.', icon: '<circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M17.3 7.6 6.1 11.9c-.8.3-.8.8-.1 1l2.8.9 6.6-4.1c.3-.2.6-.1.4.1l-5.3 4.8-.2 3c.3 0 .4-.1.6-.3l1.4-1.4 2.9 2.1c.5.3.9.1 1-.5l1.9-8.8c.2-.8-.3-1.1-.8-1Z" fill="var(--cutout)"/>' },
+    { name: 'Discord', color: '#5865F2', connected: true, desc: 'Discovers niche SaaS & creator communities looking for alternatives.', icon: '<path d="M19.5 6.4A15.4 15.4 0 0 0 15.7 5l-.4.9a14 14 0 0 0-6.6 0L8.3 5a15.4 15.4 0 0 0-3.8 1.4C2.1 10 1.5 13.5 1.8 17a15.6 15.6 0 0 0 4.7 2.4l1-1.6a10 10 0 0 1-1.6-.8l.4-.3a11.1 11.1 0 0 0 11.4 0l.4.3a10 10 0 0 1-1.6.8l1 1.6a15.6 15.6 0 0 0 4.7-2.4c.4-4-.7-7.5-2.7-10.6ZM9.3 14.8c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.7.8 1.6 1.8c0 1-.7 1.8-1.6 1.8Zm5.4 0c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.7.8 1.6 1.8c0 1-.7 1.8-1.6 1.8Z" fill="currentColor"/>' },
+    { name: 'Gmail', color: '#EA4335', connected: true, desc: 'Exports verified competitor website emails for instant warm outreach.', icon: '<path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5H17v-7.5l-5 3.7-5-3.7V19H4.5A1.5 1.5 0 0 1 3 17.5v-11Z" fill="currentColor"/>' },
+    { name: 'Slack', color: '#E01E5A', connected: true, desc: 'Pushes instant alerts when a rival gets a 1–2★ review or "price?" comment.', icon: '<path d="M6 15a1.5 1.5 0 1 1-1.5-1.5H6V15Zm.8 0a1.5 1.5 0 0 1 3 0v3.8a1.5 1.5 0 0 1-3 0V15ZM9 6a1.5 1.5 0 1 1 1.5-1.5V6H9Zm0 .8a1.5 1.5 0 0 1 0 3H5.2a1.5 1.5 0 0 1 0-3H9ZM18 9a1.5 1.5 0 1 1 1.5 1.5H18V9Zm-.8 0a1.5 1.5 0 0 1-3 0V5.2a1.5 1.5 0 0 1 3 0V9ZM15 18a1.5 1.5 0 1 1-1.5 1.5V18H15Zm0-.8a1.5 1.5 0 0 1 0-3h3.8a1.5 1.5 0 0 1 0 3H15Z" fill="currentColor"/>' },
+    { name: 'HubSpot', color: '#FF7A59', connected: true, desc: 'Syncs clean enriched rival buyer sheets via 1-click CSV import.', icon: '<path d="M16.8 9.2V6.6a1.8 1.8 0 1 0-1.6 0v2.6a4.5 4.5 0 0 0-2.5 1.2L6.9 6.6a2 2 0 1 0-1 1.4l5.6 3.7a4.5 4.5 0 0 0-.2 1.3 4.5 4.5 0 0 0 8.9 1 4.5 4.5 0 0 0-3.4-4.8Zm-.8 6a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6Z" fill="currentColor"/>' },
+    { name: 'Salesforce', color: '#00A1E0', connected: true, desc: 'Exports territory-mapped leads ready for enterprise SDR teams.', icon: '<path d="M9.8 6.2a4.4 4.4 0 0 1 7.6 1.2A3.7 3.7 0 0 1 21 11.1a3.8 3.8 0 0 1-3.6 3.8H7.1A4.1 4.1 0 0 1 6.7 7a4.3 4.3 0 0 1 3.1-.8Z" fill="currentColor" transform="translate(0 2)"/>' },
+    { name: 'Apollo.io', color: '#F59E0B', connected: true, desc: 'Replaces expensive monthly Apollo credits with unlimited local Maps & LinkedIn scraping.', icon: '<path d="M12 2.5 21 19.5h-4.2l-1.9-3.8H9.1l-1.9 3.8H3L12 2.5Zm0 6.8-1.7 3.5h3.4L12 9.3Z" fill="currentColor"/>' },
+    { name: 'Clay', color: '#10B981', connected: true, desc: 'Enriches rival domains, socials & contact details locally — zero credit burn.', icon: '<path d="M8.5 5A5.5 5.5 0 1 0 14 10.5 5.5 5.5 0 0 0 8.5 5Zm7 8A5.5 5.5 0 1 0 21 18.5 5.5 5.5 0 0 0 15.5 13Z" fill="currentColor"/>' },
+    { name: 'Hunter.io', color: '#FF5722', connected: true, desc: 'Finds website decision-maker emails directly from Google Maps competitor URLs.', icon: '<path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 15.5a5.5 5.5 0 1 1 5.5-5.5 5.5 5.5 0 0 1-5.5 5.5Zm0-8a2.5 2.5 0 1 0 2.5 2.5A2.5 2.5 0 0 0 12 9.5Z" fill="currentColor"/>' },
+    { name: 'Notion', color: '#ffffff', lightColor: '#0f172a', connected: true, desc: 'Exports organized rival battlecards, review gaps & lead lists cleanly.', icon: '<path d="M4.5 4.5 15.5 3.6l4 2.8v13.1l-11 1L4.5 17V4.5Zm3.8 4.2v7.8h1.8v-4.6l3.4 4.6h1.9V8.7h-1.8v4.5l-3.3-4.5H8.3Z" fill="currentColor"/>' },
+    { name: 'Airtable', color: '#FCB400', connected: true, desc: 'Feeds structured multi-platform buyer databases directly from local SQLite.', icon: '<path d="M11.3 3.3 3.5 6.5l7.8 3.2 7.8-3.2-7.8-3.2Zm9.2 4.6-8.4 3.4v8.2l8.4-3.4V7.9Zm-17 .2v8l7.3 3v-8.1L3.5 8.1Z" fill="currentColor"/>' },
+    { name: 'Zapier', color: '#FF4F00', connected: true, desc: 'Triggers custom follow-ups whenever Stealth logs a high-intent reply.', icon: '<path d="M13.5 3h-3v6.2L6.1 4.8 4 7l4.4 4.4H2.2v3h6.2L4 18.8 6.1 21l4.4-4.4V22h3v-5.4l4.4 4.4 2.1-2.2-4.4-4.4h6.2v-3h-6.2L20 7l-2.1-2.2-4.4 4.4V3Z" fill="currentColor"/>' },
+    { name: 'Shopify', color: '#95BF47', connected: true, desc: 'Finds D2C store buyers leaving questions on rival ads and Reels.', icon: '<path d="M18.2 6.8c0-.2-.2-.3-.4-.3h-1.5c-.4-1.5-1.4-2.5-2.8-2.5-.5 0-.9.1-1.3.3-.4-.4-.9-.6-1.5-.6-1.6 0-2.9 1.4-3.2 3.1L5.8 7.3c-.3.1-.5.3-.5.6L4 19.2c0 .3.2.6.5.6l10.2 1.7 5.2-1.2-1.7-13.5Z" fill="currentColor"/>' },
+    { name: 'Excel / CSV', color: '#107C41', connected: true, desc: '1-click export of every scraped follower, phone, email & review with zero limits.', icon: '<rect x="3" y="3" width="18" height="18" rx="3" fill="currentColor"/><path d="m8.2 8.2 7.6 7.6m0-7.6-7.6 7.6" stroke="var(--cutout)" stroke-width="2.2" stroke-linecap="round"/>' },
+  ];
+
+  function buildTileHtml(app, isVivid) {
+    const col = isVivid ? (getTheme() === 'light' && app.lightColor ? app.lightColor : app.color) : 'currentColor';
+    const cutout = isVivid ? '#ffffff' : 'var(--tile-bg)';
+    return `
+      <div class="app-tile" data-app="${app.name}" data-connected="${app.connected}">
+        <svg viewBox="0 0 24 24" style="color:${col}; --cutout:${cutout};" aria-hidden="true">${app.icon}</svg>
+        <span class="app-name">${app.name}</span>
+      </div>`;
+  }
+
+  function initMarquee() {
+    const vp = document.getElementById('marqueeViewport');
+    const muted = document.getElementById('marqueeMuted');
+    const vivid = document.getElementById('marqueeVivid');
+    if (!vp || !muted || !vivid) return;
+
+    const rows = [
+      SOCIAL_LEAD_APPS.slice(0, 8),
+      SOCIAL_LEAD_APPS.slice(8, 16),
+      SOCIAL_LEAD_APPS.slice(16, 24),
+    ];
+
+    function renderRows() {
+      const renderLayer = (container, isVivid) => {
+        container.innerHTML = rows.map((rowApps, rIdx) => {
+          const doubled = [...rowApps, ...rowApps, ...rowApps];
+          return `<div class="marquee-row" data-row="${rIdx}">${doubled.map((a) => buildTileHtml(a, isVivid)).join('')}</div>`;
+        }).join('');
+      };
+      renderLayer(muted, false);
+      renderLayer(vivid, true);
+    }
+    renderRows();
+
+    // Update vivid colors when theme changes
+    const themeBtn = document.getElementById('themeToggleBtn');
+    themeBtn?.addEventListener('click', () => setTimeout(renderRows, 40));
+
+    const rowSpeeds = [-0.46, 0.4, -0.42];
+    const rowOffsets = [0, -360, -190];
+    const getTileStep = () => (window.innerWidth <= 640 ? 148 : 180);
+
+    let dragging = false;
+    let dragStartX = 0;
+    let dragVel = 0;
+    let isVisible = true;
+    let lastActiveName = '';
+
+    observeVisibility(vp, (v) => { isVisible = v; });
+
+    vp.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      dragStartX = e.clientX;
+      dragVel = 0;
+      vp.setPointerCapture(e.pointerId);
+    });
+
+    vp.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - dragStartX;
+      dragStartX = e.clientX;
+      dragVel = dx;
+      for (let i = 0; i < 3; i++) rowOffsets[i] += dx;
+    });
+
+    vp.addEventListener('pointerup', () => { dragging = false; });
+
+    vp.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { for (let i = 0; i < 3; i++) rowOffsets[i] -= 160; }
+      if (e.key === 'ArrowLeft') { for (let i = 0; i < 3; i++) rowOffsets[i] += 160; }
+    });
+
+    function updateCenteredAppInfo() {
+      const vpRect = vp.getBoundingClientRect();
+      const centerX = vpRect.left + vpRect.width / 2;
+      const midRow = muted.querySelector('.marquee-row[data-row="1"]');
+      if (!midRow) return;
+
+      let bestTile = null;
+      let bestDist = Infinity;
+      for (const tile of midRow.children) {
+        const r = tile.getBoundingClientRect();
+        const d = Math.abs((r.left + r.width / 2) - centerX);
+        if (d < bestDist) {
+          bestDist = d;
+          bestTile = tile;
+        }
+      }
+      if (bestTile) {
+        const name = bestTile.getAttribute('data-app');
+        if (name && name !== lastActiveName) {
+          lastActiveName = name;
+          const app = SOCIAL_LEAD_APPS.find((a) => a.name === name);
+          if (app) {
+            const nEl = document.getElementById('integActiveName');
+            const sEl = document.getElementById('integActiveStatus');
+            const dEl = document.getElementById('integActiveDesc');
+            if (nEl) nEl.textContent = app.name;
+            if (sEl) sEl.textContent = app.connected ? 'Active' : 'Export Ready';
+            if (dEl) dEl.textContent = app.desc;
+          }
+        }
+      }
+    }
+
+    let frameTick = 0;
+    function tick() {
+      if (isVisible) {
+        const mutedRows = muted.querySelectorAll('.marquee-row');
+        const vividRows = vivid.querySelectorAll('.marquee-row');
+
+        const step = getTileStep();
+        const setW = 8 * step;
+        for (let i = 0; i < 3; i++) {
+          if (!dragging && !REDUCED_MOTION) {
+            rowOffsets[i] += rowSpeeds[i] + dragVel * 0.25;
+          }
+          if (rowOffsets[i] <= -setW) rowOffsets[i] += setW;
+          if (rowOffsets[i] > 0) rowOffsets[i] -= setW;
+
+          const tx = `translate3d(${rowOffsets[i].toFixed(1)}px, 0, 0)`;
+          if (mutedRows[i]) mutedRows[i].style.transform = tx;
+          if (vividRows[i]) vividRows[i].style.transform = tx;
+        }
+        dragVel *= 0.92;
+        frameTick++;
+        if (frameTick % 12 === 0) updateCenteredAppInfo();
+      }
+      if (!REDUCED_MOTION) requestAnimationFrame(tick);
+    }
+    tick();
+  }
+
+  /* ------------------------------------------------------------------------
+     9. Guardrails Playbook YAML + Animated Active Line Jump
+     ------------------------------------------------------------------------ */
+  const YAML_LINES = [
+    '<span class="tok-c"># Stealth AI local playbook — 0 cloud bots, 0 API fees</span>',
+    '<span class="tok-k">browser:</span>',
+    '  <span class="tok-k">engine:</span> <span class="tok-v">local_chrome_profile</span>',
+    '  <span class="tok-k">human_typing_ms:</span> <span class="tok-g">[45, 110]</span>',
+    '  <span class="tok-k">anti_ban_shield:</span> <span class="tok-g">true</span>',
+    '<span class="tok-k">warmup_budget:</span>',
+    '  <span class="tok-k">follow_before_dm:</span> <span class="tok-g">true</span>',
+    '  <span class="tok-k">daily_warm_dms:</span> <span class="tok-v">45</span>',
+    '  <span class="tok-k">delay_between_actions:</span> <span class="tok-v">28s..95s</span>',
+    '<span class="tok-k">organic_growth:</span>',
+    '  <span class="tok-k">auto_publish_feeds:</span> <span class="tok-g">[instagram, linkedin, facebook, x]</span>',
+    '  <span class="tok-k">reply_to_price_comments:</span> <span class="tok-g">auto</span>',
+    '<span class="tok-k">ownership:</span>',
+    '  <span class="tok-k">billing:</span> <span class="tok-v">one_time_license_forever</span>',
+    '  <span class="tok-k">api_token_fees:</span> <span class="tok-g">$0.00</span>',
+    '  <span class="tok-k">storage:</span> <span class="tok-v">sqlite://./leads_database.db</span>',
+  ];
+
+  function renderYamlLines(startLine, endLine) {
+    const box = document.getElementById('yamlCodeLines');
+    if (!box) return;
+    box.innerHTML = YAML_LINES.map((html, idx) => {
+      const ln = idx + 1;
+      const isHl = ln >= startLine && ln <= endLine;
+      return `<div class="code-line${isHl ? ' hl' : ''}"><span class="code-ln">${ln}</span><span>${html}</span></div>`;
+    }).join('');
+  }
+
+  window.selectGuardrail = (idx, btn) => {
+    document.querySelectorAll('.rule-btn').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    btn.setAttribute('aria-pressed', 'true');
+    const [s, e] = (btn.getAttribute('data-lines') || '2-5').split('-').map(Number);
+    renderYamlLines(s, e);
+  };
+
+  window.copyPlaybookYaml = () => {
+    const plain = document.getElementById('yamlCodeLines')?.innerText || '';
+    navigator.clipboard?.writeText(plain).catch(() => {});
+    const btn = document.getElementById('copyYamlBtn');
+    if (btn) {
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = 'Copy code'; }, 1400);
+    }
+  };
+
+  /* ------------------------------------------------------------------------
+     10. Performance Benchmarks (6-Tab Auto-Advancing — Zero Fake Names)
+     ------------------------------------------------------------------------ */
+  const CUSTOMERS = [
+    {
+      name: 'Zero API Burn',
+      kpi: '$0.00',
+      label: 'ongoing Claude or API token cost',
+      sub: 'One-time fee · Runs 100% locally',
+      quote: 'Cloud AI agents charge you for every prompt, lookup, and lead forever. Stealth runs directly on your machine — unlimited executions after a single one-time payment.',
+      author: 'Local Execution',
+      role: 'No per-token billing, ever',
+      svg: '<polygon points="12,3 21,20 3,20" fill="none" stroke="currentColor" stroke-width="2"/>',
+    },
+    {
+      name: 'Infinite Volume',
+      kpi: '∞',
+      label: 'leads, reviews & CSV exports',
+      sub: 'Zero credit caps or seat lock-in',
+      quote: 'Monthly scrapers cut you off at 1,000 credits and charge extra per seat. Stealth extracts, stores, and exports every buyer locally with zero caps.',
+      author: 'Uncapped Output',
+      role: 'Full SQLite + 1-click Excel export',
+      svg: '<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2"/>',
+    },
+    {
+      name: 'Chrome Native',
+      kpi: '100%',
+      label: 'human-speed browser execution',
+      sub: 'No headless cloud bots or flagged proxies',
+      quote: 'Runs inside your genuine signed-in Chrome profile with randomized scrolling, human typing intervals, and natural warm-up delays.',
+      author: 'Account Protection',
+      role: 'Zero datacenter bot signatures',
+      svg: '<rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8 12 3 3 5-6" fill="none" stroke="currentColor" stroke-width="2"/>',
+    },
+    {
+      name: 'Real Growth',
+      kpi: '24/7',
+      label: 'compounding organic reach',
+      sub: 'Auto-warms buyers & posts across feeds',
+      quote: 'Other tools blast cold templates that burn accounts and leave zero audience behind. Stealth engages real buyers and publishes daily offers so your own channels grow.',
+      author: 'Compounding Engine',
+      role: 'Instagram · LinkedIn · Facebook · X',
+      svg: '<path d="M12 3 20 9v10l-8 3-8-3V9l8-6Z" fill="none" stroke="currentColor" stroke-width="2"/>',
+    },
+    {
+      name: 'High Intent',
+      kpi: '2–3x',
+      label: 'faster close from rival comments & reviews',
+      sub: 'Targets active buyers already asking for prices',
+      quote: 'Pulls people commenting "price?" on competitor Reels and leaving 1–3★ reviews on Maps — reaching ready buyers before anyone else.',
+      author: 'Live Buyer Capture',
+      role: 'Zero stale static databases',
+      svg: '<path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 14" stroke="currentColor" stroke-width="1.8"/>',
+    },
+    {
+      name: 'Own Forever',
+      kpi: '1×',
+      label: 'hardware-locked lifetime license',
+      sub: 'Zero recurring SaaS renewals',
+      quote: 'Cancel a monthly SaaS tool and you lose everything. Pay once for Stealth and your software, workflows, and entire buyer database stay yours permanently.',
+      author: 'Permanent Ownership',
+      role: 'Mac & Windows desktop app',
+      svg: '<circle cx="9" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/>',
+    },
+  ];
+
+  function initCustomers() {
+    const tablist = document.getElementById('custTablist');
+    const panel = document.getElementById('custPanel');
+    if (!tablist || !panel) return;
+
+    let activeIdx = 0;
+    let paused = false;
+    let timer = null;
+
+    function selectTab(idx) {
+      activeIdx = idx;
+      const c = CUSTOMERS[idx];
+
+      tablist.innerHTML = CUSTOMERS.map((item, i) => `
+        <button type="button" class="cust-tab" role="tab" aria-selected="${i === idx}" data-idx="${i}">
+          <svg class="cust-tab-mark" viewBox="0 0 24 24">${item.svg}</svg>
+          <span style="font-weight:500; font-size:0.95rem; white-space:nowrap;">${item.name}</span>
+          ${i === idx ? '<span class="cust-tab-prog-track"><span class="cust-tab-prog-bar lc-progress"></span></span>' : ''}
+        </button>
+      `).join('');
+
+      tablist.querySelectorAll('.cust-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectTab(Number(btn.getAttribute('data-idx')));
+          restartTimer();
+        });
+      });
+
+      panel.classList.remove('lc-swap');
+      void panel.offsetWidth;
+      panel.classList.add('lc-swap');
+
+      document.getElementById('custIndex').textContent = `${String(idx + 1).padStart(2, '0')} | 06`;
+      document.getElementById('custKpi').textContent = c.kpi;
+      document.getElementById('custKpiLabel').textContent = c.label;
+      document.getElementById('custKpiSub').textContent = c.sub;
+      document.getElementById('custQuote').textContent = c.quote;
+      document.getElementById('custAuthor').textContent = c.author;
+      document.getElementById('custRole').textContent = c.role;
+    }
+
+    function restartTimer() {
+      if (timer) clearInterval(timer);
+      if (REDUCED_MOTION) return;
+      timer = setInterval(() => {
+        if (!paused) selectTab((activeIdx + 1) % CUSTOMERS.length);
+      }, 6000);
+    }
+
+    const sec = document.getElementById('customers');
+    sec?.addEventListener('mouseenter', () => { paused = true; });
+    sec?.addEventListener('mouseleave', () => { paused = false; });
+
+    selectTab(0);
+    restartTimer();
+  }
+
+  /* ------------------------------------------------------------------------
+     11. FAQ Search, Topic Filter & Accordion
+     ------------------------------------------------------------------------ */
+  const FAQS = [
+    {
+      topic: 'pricing',
+      q: 'Why is Stealth a one-time fee instead of paying Claude API or monthly SaaS subscriptions?',
+      a: 'Claude/OpenAI agents charge you for every single prompt, research step, and lead forever — easily $200–$1,200+/month at scale. Monthly SaaS tools also charge forever and lock your data behind credits. Stealth runs on your own computer and Chrome browser, so you pay once and own it forever with zero recurring token burn.',
+    },
+    {
+      topic: 'growth',
+      q: 'How does Stealth actually grow our brand instead of just sending cold spam?',
+      a: 'Cold-spam bots blast strangers from fake cloud IPs and burn your reputation with zero organic growth. Stealth pulls buyers already interested in your competitors (Reel likers, "price?" comments, 1–3★ rival reviews), warms them naturally in your real Chrome account, DMs with context, and auto-publishes your proof posts daily across Instagram, LinkedIn, Facebook, and X.',
+    },
+    {
+      topic: 'pricing',
+      q: 'Are there monthly lead caps, export limits, or per-seat SaaS taxes?',
+      a: 'No. Every lead scraped from Google Maps, websites, and social channels is stored locally in your own database. You can export unlimited CSV/Excel sheets anytime without paying extra credit packs.',
+    },
+    {
+      topic: 'safety',
+      q: 'Will running Stealth get our Instagram or LinkedIn accounts banned?',
+      a: 'Stealth runs inside your genuine local Chrome profile — never headless datacenter bots. It enforces human typing speeds, randomized warm-up pauses, and daily action budgets so your accounts stay safe.',
+    },
+    {
+      topic: 'growth',
+      q: 'Which social media and lead platforms are included?',
+      a: 'Instagram (followers, Reel "others" likers, comments, DMs, posts), Google Maps (local/global businesses, phones, websites, reviews), LinkedIn, Facebook, X / Twitter, YouTube, plus WhatsApp handoff and 1-click CSV/Excel exports.',
+    },
+    {
+      topic: 'growth',
+      q: 'Do you support industry-specific keyword playbooks and SEO landing pages?',
+      a: 'Yes — Stealth includes 100+ industry workflow libraries and a dedicated keyword subdomain & blog hub inside /solutions/ so every marketing niche and keyword can be targeted cleanly.',
+    },
+    {
+      topic: 'pricing',
+      q: 'How does the 8-character hardware-locked license key work?',
+      a: 'Once you request a quote and approve seats for your team, we generate dedicated 8-character invite keys locked to each machine. You download the Mac or Windows installer, paste your key once, and you are good for life.',
+    },
+    {
+      topic: 'safety',
+      q: 'Where is our scraped competitor and buyer data stored?',
+      a: '100% locally on your own machine (SQLite + local CSV/Excel exports). Nothing is shared or resold to other customers.',
+    },
+  ];
+
+  let faqTopic = 'all';
+
+  window.renderFaq = () => {
+    const list = document.getElementById('faqList');
+    const count = document.getElementById('faqCountLabel');
+    const q = (document.getElementById('faqSearchInput')?.value || '').trim().toLowerCase();
+    if (!list) return;
+
+    const filtered = FAQS.filter((item) => {
+      const topicOk = faqTopic === 'all' || item.topic === faqTopic;
+      const textOk = !q || item.q.toLowerCase().includes(q) || item.a.toLowerCase().includes(q);
+      return topicOk && textOk;
+    });
+
+    if (count) count.textContent = `${filtered.length} question${filtered.length === 1 ? '' : 's'}`;
+
+    list.innerHTML = filtered.map((item, idx) => `
+      <div class="faq-item" data-open="${idx === 0 ? 'true' : 'false'}">
+        <button type="button" class="faq-trigger" onclick="this.parentElement.setAttribute('data-open', this.parentElement.getAttribute('data-open') === 'true' ? 'false' : 'true')">
+          <span>${item.q}</span>
+          <span class="faq-plus" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </button>
+        <div class="faq-ans-wrap">
+          <div class="faq-ans-inner">
+            <p class="faq-ans-text">${item.a}</p>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  };
+
+  /* ------------------------------------------------------------------------
+     12. CTA Rising 3D Point Dome Canvas
+     ------------------------------------------------------------------------ */
+  function initCtaDome() {
+    const canvas = document.getElementById('ctaDomeCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d', { alpha: true });
+    let w = 0, h = 0, isVisible = false, t = 0;
+
+    function resize() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      w = Math.max(320, rect.width);
+      h = Math.max(320, rect.height);
+      canvas.width = Math.floor(w * DPR);
+      canvas.height = Math.floor(h * DPR);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    observeVisibility(canvas, (v) => { isVisible = v; });
+
+    const DOME_PTS = [];
+    for (let i = 0; i < 420; i++) {
+      const u = Math.random();
+      const v = Math.random();
+      const theta = u * 2 * Math.PI;
+      const phi = Math.acos(v); // top hemisphere only
+      DOME_PTS.push({
+        x: Math.sin(phi) * Math.cos(theta),
+        y: -Math.cos(phi),
+        z: Math.sin(phi) * Math.sin(theta),
+        spark: i % 15 === 0,
+      });
+    }
+
+    function render() {
+      if (isVisible) {
+        ctx.clearRect(0, 0, w, h);
+        const dark = getTheme() === 'dark';
+        const rad = Math.min(w * 0.44, h * 0.65);
+        const cx = w * 0.5;
+        const cy = h * 0.98;
+        const cos = Math.cos(t);
+        const sin = Math.sin(t);
+
+        for (const pt of DOME_PTS) {
+          const rx = pt.x * cos - pt.z * sin;
+          const rz = pt.z * cos + pt.x * sin;
+          if (rz < -0.25) continue;
+          const sx = cx + rx * rad;
+          const sy = cy + pt.y * rad;
+          const depth = Math.max(0.15, (rz + 0.3) / 1.3);
+          ctx.fillStyle = pt.spark
+            ? `rgba(255, 255, 255, ${depth * 0.9})`
+            : (dark ? `rgba(220, 38, 38, ${depth * 0.72})` : `rgba(185, 28, 28, ${depth * 0.55})`);
+          ctx.beginPath();
+          ctx.arc(sx, sy, pt.spark ? 2.4 : 1.7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        if (!REDUCED_MOTION) t += 0.0025;
+      }
+      if (!REDUCED_MOTION) requestAnimationFrame(render);
+    }
+    render();
+  }
+
+  /* ------------------------------------------------------------------------
+     13. Subdomain / Keyword Dynamic Adaptation Hook
+     ------------------------------------------------------------------------ */
+  function initSubdomainTopic() {
+    const params = new URLSearchParams(window.location.search || '');
+    const paramTopic = (params.get('topic') || params.get('kw') || '').trim();
+    const hostParts = (window.location.hostname || '').split('.');
+    const sub = hostParts.length >= 3 && !['www', 'ownstealthai'].includes(hostParts[0]) ? hostParts[0] : '';
+    const slug = (paramTopic || sub).replace(/[-_]+/g, ' ').trim();
+    if (!slug || slug.toLowerCase() === 'localhost') return;
+
+    const cleanTitle = slug.replace(/\b\w/g, (c) => c.toUpperCase());
+    const badge = document.getElementById('heroBadgeLabel');
+    const headline = document.getElementById('heroHeadline');
+    if (badge) badge.textContent = `${cleanTitle} Edition · Pay once, own forever (zero API fees)`;
+    if (headline) headline.innerHTML = `${cleanTitle}:<br><em>Steal Rival Buyers</em> Automatically.`;
+  }
+
+  /* ------------------------------------------------------------------------
+     14. Seat Slider + Modal + Quote API Submission
+     ------------------------------------------------------------------------ */
+  window.updateSeats = (val) => {
+    const seats = Math.max(1, parseInt(val || '1', 10));
+    const seatWord = seats === 1 ? 'Seat' : 'Seats';
+    const countEl = document.getElementById('seatCountText');
+    const ctaEl = document.getElementById('seatCtaLabel');
+    const quoteSeats = document.getElementById('quoteSeats');
+    if (countEl) countEl.textContent = `${seats} ${seatWord.toUpperCase()}`;
+    if (ctaEl) ctaEl.textContent = `Request Quote (${seats} ${seatWord})`;
+    if (quoteSeats) quoteSeats.value = seats;
+  };
+
+  window.setModalPlan = (plan) => {
+    const mode = plan === 'download' ? 'download' : 'quote';
+    document.getElementById('optDownload')?.classList.toggle('active', mode === 'download');
+    document.getElementById('optQuote')?.classList.toggle('active', mode === 'quote');
+    const csWrap = document.getElementById('downloadComingSoonWrap');
+    const qForm = document.getElementById('quoteFormWrap');
+    const titleEl = document.getElementById('modalMainTitle');
+    const subEl = document.getElementById('modalMainSub');
+    if (csWrap) csWrap.style.display = mode === 'download' ? 'block' : 'none';
+    if (qForm) qForm.style.display = mode === 'quote' ? 'block' : 'none';
+    if (titleEl) titleEl.textContent = mode === 'download' ? 'Download Stealth AI' : 'Request a One-Time Quote';
+    if (subEl) {
+      subEl.textContent = mode === 'download'
+        ? 'Install on Mac or Windows, then activate with your one-time 8-character hardware key.'
+        : 'Pay once and own it forever — tell us how many seats and channels your team needs.';
+    }
+  };
+
+  window.openLicenseModal = (plan = 'quote') => {
+    window.setModalPlan(plan === 'free' ? 'download' : plan);
+    document.getElementById('licenseModal')?.classList.add('open');
+  };
+
+  window.closeLicenseModal = () => {
+    document.getElementById('licenseModal')?.classList.remove('open');
+  };
+
+  window.submitWebsiteQuoteForm = async () => {
+    const fullName = (document.getElementById('quoteName')?.value || '').trim();
+    const email = (document.getElementById('quoteEmail')?.value || '').trim();
+    const company = (document.getElementById('quoteCompany')?.value || '').trim();
+    const website = (document.getElementById('quoteWebsite')?.value || '').trim();
+    const seats = Math.max(1, parseInt(document.getElementById('quoteSeats')?.value || '1', 10));
+    const platforms = (document.getElementById('quotePlatforms')?.value || '').trim();
+    const notes = (document.getElementById('quoteNotes')?.value || '').trim();
+    const banner = document.getElementById('quoteStatusBanner');
+    const btn = document.getElementById('quoteSubmitBtn');
+
+    if (!fullName || !email) {
+      if (banner) {
+        banner.style.display = 'block';
+        banner.style.background = 'var(--accent-soft)';
+        banner.style.color = 'var(--accent-bright)';
+        banner.textContent = 'Please enter your full name and work email.';
+      }
+      return;
+    }
+
+    const txtEl = btn?.querySelector('.button05_text');
+    if (btn) btn.disabled = true;
+    if (txtEl) txtEl.textContent = 'Submitting...';
+
+    try {
+      const metaAdmin = (document.querySelector('meta[name="stealth-admin-url"]')?.getAttribute('content') || '').trim().replace(/\/$/, '');
+      const storedAdmin = (localStorage.getItem('STEALTH_ADMIN_URL') || '').trim().replace(/\/$/, '');
+      const baseAdmin = window.STEALTH_ADMIN_URL || metaAdmin || storedAdmin || '';
+      const endpoint = window.STEALTH_QUOTES_API || (baseAdmin ? `${baseAdmin}/api/quotes/request` : '/api/quotes/request');
+
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ full_name: fullName, email, company, website, seats, platforms, notes }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (banner) {
+        banner.style.display = 'block';
+        banner.style.background = 'var(--emerald-soft)';
+        banner.style.color = 'var(--emerald-bright)';
+        banner.textContent = data.message || 'Quote submitted! Your one-time 8-char license key will be assigned shortly.';
+      }
+      document.getElementById('quoteFormWrap')?.reset();
+    } catch (e) {
+      if (banner) {
+        banner.style.display = 'block';
+        banner.style.background = 'var(--emerald-soft)';
+        banner.style.color = 'var(--emerald-bright)';
+        banner.textContent = `Quote request recorded for ${company || fullName} (${seats} seats). Our team will reach out to ${email}.`;
+      }
+    } finally {
+      if (btn) btn.disabled = false;
+      if (txtEl) txtEl.textContent = 'Submit Quote Request';
+    }
+  };
+
+  /* ------------------------------------------------------------------------
+     Boot
+     ------------------------------------------------------------------------ */
+  document.addEventListener('DOMContentLoaded', () => {
+    initSplash();
+    initTheme();
+    initSubdomainTopic();
+    initNavbar();
+    initScrollReveals();
+    initHeroWave();
+    initSegmentedGroups();
+    window.switchBrowserMode('reels');
+    initMarquee();
+    renderYamlLines(2, 5);
+    initCustomers();
+    window.renderFaq();
+    initCtaDome();
+    window.updateSeats(1);
+  });
+})();

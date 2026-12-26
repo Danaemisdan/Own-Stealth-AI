@@ -1,0 +1,39 @@
+{
+  "domain": "ownstealthai.com",
+  "note": "Drop your 100-150 keywords and blog articles here. Every entry automatically powers /solutions/ and ?topic=<slug> dynamic subdomain landing pages.",
+  "categories": [
+    {
+      "name": "Social Media & Lead Scraping",
+      "keywords": [
+        { "slug": "instagram-lead-automation", "subdomain": "instagram-leads.ownstealthai.com", "title": "Instagram Lead Automation", "summary": "Pull rival Reel likers, price-asking comments & followers without API caps." },
+        { "slug": "linkedin-outreach-agent", "subdomain": "linkedin-outreach.ownstealthai.com", "title": "LinkedIn Outreach Agent", "summary": "Connect and DM B2B buyers engaging with competitors inside local Chrome." },
+        { "slug": "google-maps-scraper", "subdomain": "google-maps-leads.ownstealthai.com", "title": "Google Maps Lead Extractor", "summary": "Find local & global rivals with phone numbers, websites, emails & 1-3 star reviews." },
+        { "slug": "competitor-follower-stealer", "subdomain": "rival-followers.ownstealthai.com", "title": "Competitor Follower Outreach", "summary": "Turn your competitors' ad spend into your warm DMs automatically." }
+      ]
+    },
+    {
+      "name": "One-Time AI vs Subscriptions",
+      "keywords": [
+        { "slug": "no-api-fee-ai-agent", "subdomain": "zero-api-agent.ownstealthai.com", "title": "Zero-API-Fee AI Growth Agent", "summary": "Pay once and own your outreach engine forever — stop burning $400/mo on Claude API tokens." },
+        { "slug": "claude-agent-alternative", "subdomain": "claude-alternative.ownstealthai.com", "title": "One-Time Claude Agent Alternative", "summary": "Local browser execution with zero per-token billing, zero credit limits, and real organic growth." },
+        { "slug": "apollo-phantom-alternative", "subdomain": "no-monthly-saas.ownstealthai.com", "title": "Lifetime Scraper vs Monthly SaaS", "summary": "Unlimited CSV exports and multi-channel DMs without monthly subscription lock-in." }
+      ]
+    }
+  ],
+  "blogs": [
+    {
+      "slug": "why-one-time-local-agents-beat-claude-api-subscriptions",
+      "title": "Why One-Time Local Agents Beat $500/mo Claude API & SaaS Subscriptions",
+      "tag": "Pricing & ROI",
+      "readTime": "4 min read",
+      "excerpt": "How paying once for Chrome-native automation eliminates token burn, credit caps, and account bans while compounding your own brand."
+    },
+    {
+      "slug": "how-to-convert-competitor-reel-likers-and-bad-reviews",
+      "title": "How to Convert Competitor Reel Likers & 2-Star Maps Reviews Into Warm Sales",
+      "tag": "Playbook",
+      "readTime": "5 min read",
+      "excerpt": "Why buyers complaining about slow replies on rival Google Maps listings are the highest-intent leads in any market."
+    }
+  ]
+}

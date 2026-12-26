@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stealth AI — Keyword Subdomains &amp; Growth Playbooks Hub</title>
+  <link rel="icon" type="image/png" href="../stealth-logo.png">
+  <link rel="stylesheet" href="../styles.css?v=40">
+</head>
+<body>
+  <nav class="ok-h26-nav" data-compact="true">
+    <a class="ok-h26-logo" href="../index.html">
+      <img src="../stealth-logo.png" alt="Stealth AI" class="ok-h26-logomark">
+      <span class="ok-h26-wordmark">stealth</span>
+    </a>
+    <div class="ok-h26-nav-menu">
+      <a class="ok-h26-nav-pill" href="../index.html">Home</a>
+      <a class="ok-h26-nav-pill" href="#subdomains">Subdomains</a>
+      <a class="ok-h26-nav-pill" href="#blogs">Blogs</a>
+    </div>
+    <div class="ok-h26-nav-links">
+      <button type="button" class="theme-toggle-btn" id="hubThemeBtn" aria-label="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2"/></svg>
+      </button>
+      <a href="../index.html#pricing" class="button05 button05--primary">
+        <span class="button05_bg"></span>
+        <span data-text="Get Lifetime Access" class="button05_inner"><span class="button05_text">Get Lifetime Access</span></span>
+      </a>
+    </div>
+  </nav>
+
+  <main style="padding-top: var(--nav-h);">
+    <section class="rail-section">
+      <div class="rail-wrap">
+        <div class="rail-inner">
+          <div class="sec-center-head">
+            <span class="eyebrow-pill center">100–150 Keyword Subdomains &amp; Blogs</span>
+            <h1 class="sec-h2" style="font-size:clamp(2.2rem,4vw,3.4rem);">Programmatic Growth Hub</h1>
+            <p class="sec-lead">
+              Browse every keyword landing page and marketing playbook. Drop your 100–150 keywords &amp; blog posts into <code>solutions/subdomains.json</code> to expand this directory automatically.
+            </p>
+            <label class="faq-search" style="width:100%; max-width:460px; margin-top:8px;">
+              <input type="text" id="hubSearch" placeholder="Filter keywords, subdomains, or blogs..." oninput="renderHub()">
+            </label>
+          </div>
+
+          <div id="subdomains" class="bento-grid"></div>
+
+          <div id="blogs" style="border-top:1px solid var(--line); padding:48px var(--pad);">
+            <span class="eyebrow-pill emerald" style="margin-bottom:14px;">Growth Blogs</span>
+            <h2 class="sec-h2" style="margin-bottom:24px;">Playbooks &amp; Comparisons</h2>
+            <div id="blogsGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const t = localStorage.getItem('stealth_theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    document.getElementById('hubThemeBtn')?.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('stealth_theme', next);
+    });
+
+    let hubData = { categories: [], blogs: [] };
+    fetch('./subdomains.json').then(r => r.json()).then(d => { hubData = d; renderHub(); }).catch(() => {});
+
+    function renderHub() {
+      const q = (document.getElementById('hubSearch')?.value || '').trim().toLowerCase();
+      const subBox = document.getElementById('subdomains');
+      const cards = [];
+      (hubData.categories || []).forEach(cat => {
+        (cat.keywords || []).forEach(kw => {
+          if (q && !(`${cat.name} ${kw.title} ${kw.subdomain} ${kw.summary}`.toLowerCase().includes(q))) return;
+          cards.push(`
+            <article class="bento-feat">
+              <span class="feat-code">${cat.name}</span>
+              <h3>${kw.title}</h3>
+              <p>${kw.summary}</p>
+              <a href="../index.html?topic=${encodeURIComponent(kw.slug)}" class="mono" style="font-size:11.5px; color:var(--accent-bright); margin-top:6px;">${kw.subdomain} &rarr;</a>
+            </article>`);
+        });
+      });
+      subBox.innerHTML = cards.join('') || '<div class="bento-cell">No matching subdomains found.</div>';
+
+      const bBox = document.getElementById('blogsGrid');
+      bBox.innerHTML = (hubData.blogs || []).filter(b => !q || `${b.title} ${b.excerpt} ${b.tag}`.toLowerCase().includes(q)).map(b => `
+        <article class="chart-card" style="justify-content:space-between;">
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:11px; margin-bottom:10px;" class="mono">
+              <span style="color:var(--accent-bright);">${b.tag}</span>
+              <span style="color:var(--ink-muted);">${b.readTime}</span>
+            </div>
+            <h3 style="font-size:1.15rem; font-weight:500; margin-bottom:8px; color:var(--ink);">${b.title}</h3>
+            <p style="font-size:0.9rem; color:var(--ink-muted); line-height:1.55;">${b.excerpt}</p>
+          </div>
+          <a href="../index.html?topic=${encodeURIComponent(b.slug)}" class="mono" style="font-size:11.5px; color:var(--emerald-bright);">Open Playbook &rarr;</a>
+        </article>`).join('');
+    }
+  </script>
+</body>
+</html>

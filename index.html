@@ -1,476 +1,796 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stealth AI — Turn Competitors' Followers Into Clients</title>
+  <title>Stealth AI — Autonomous Organic Growth &amp; Competitor Lead Engine</title>
+  <meta name="description" content="Pull rival followers, comments &amp; reviews worldwide and close them warm automatically. One-time license, zero API bills, zero monthly SaaS caps.">
+  <meta name="stealth-admin-url" content="">
+  <meta name="stealth-releases-url" content="https://github.com/Danaemisdan/Own-Stealth-AI/releases/latest">
   <link rel="icon" type="image/png" href="./stealth-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=30">
+  <link rel="stylesheet" href="./styles.css?v=40">
 </head>
-<body class="intro-pending">
-  <!-- MINIMAL SPLASH OVERLAY -->
+<body>
+  <div class="cyber-scan-beam" id="cyberScanBeam" aria-hidden="true"></div>
+
+  <!-- WHITE -> CRIMSON RED SPLASH TRANSITION (2.5s) -->
   <div class="splash-overlay" id="splashOverlay" aria-hidden="true">
-    <img src="./stealth-logo.png" alt="Stealth AI" class="splash-logo">
+    <div class="splash-logo-wrap">
+      <img src="./stealth-logo.png" alt="Stealth AI" class="splash-logo">
+      <span class="splash-word">stealth</span>
+    </div>
   </div>
 
-  <div class="light-dot-bg"></div>
-  <div class="light-aura"></div>
+  <!-- FIXED COMPACT-ON-SCROLL NAVBAR -->
+  <nav class="ok-h26-nav" id="mainNav" aria-label="Primary navigation">
+    <a class="ok-h26-logo" href="#top" aria-label="Stealth AI home">
+      <span class="ok-h26-logo-badge">
+        <img src="./stealth-logo.png" alt="Stealth AI" class="ok-h26-logomark">
+      </span>
+      <span class="ok-h26-wordmark">stealth</span>
+    </a>
 
-  <!-- CLEAN TOPBAR (ZERO PRICE SPAM) -->
-  <div class="topbar-wrap">
-    <nav class="topbar" aria-label="Main navigation">
-      <a href="#top" class="brand">
-        <img src="./stealth-logo.png" alt="Stealth AI">
-        <span class="brand-name">Stealth AI</span>
-      </a>
+    <div class="ok-h26-nav-menu">
+      <a class="ok-h26-nav-pill" href="#lead-surface">Chrome Engine</a>
+      <a class="ok-h26-nav-pill" href="#integrations">Channels</a>
+      <a class="ok-h26-nav-pill" href="#customers">Performance</a>
+      <a class="ok-h26-nav-pill" href="#pricing">Pricing</a>
+      <a class="ok-h26-nav-pill" href="#faq">FAQ</a>
+    </div>
 
-      <div class="nav-mid">
-        <a href="#tour">Demo</a>
-        <a href="#matrix">Platforms</a>
-        <a href="#pricing">Pricing</a>
-      </div>
+    <div class="ok-h26-nav-links">
+      <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle light and dark theme" title="Switch Light / Dark theme">
+        <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
 
-      <div class="nav-right">
-        <button type="button" class="btn-stealth btn-stealth-sm" onclick="openLicenseModal('download')">
-          <span>Download Free</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </button>
-      </div>
-    </nav>
+      <button type="button" class="button05 button05--secondary" onclick="openLicenseModal('download')">
+        <span class="button05_bg"></span>
+        <span data-text="Download Free" class="button05_inner">
+          <span class="button05_text">Download Free</span>
+          <span class="button05_icon-wrap" aria-hidden="true">
+            <span class="button05_icon" style="--index-parent:3"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+            <span class="button05_icon" style="--index-parent:2"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+            <span class="button05_icon" style="--index-parent:1"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+            <span class="button05_icon" style="--index-parent:0"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+          </span>
+        </span>
+      </button>
+
+      <button type="button" class="button05 button05--primary" onclick="openLicenseModal('quote')">
+        <span class="button05_bg"></span>
+        <span data-text="Get License" class="button05_inner">
+          <span class="button05_text">Get License</span>
+          <span class="button05_icon-wrap" aria-hidden="true">
+            <span class="button05_icon" style="--index-parent:3"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+            <span class="button05_icon" style="--index-parent:2"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+            <span class="button05_icon" style="--index-parent:1"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+            <span class="button05_icon" style="--index-parent:0"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+          </span>
+        </span>
+      </button>
+    </div>
+
+    <button type="button" class="ok-h26-nav-toggle" id="mobileMenuBtn" aria-label="Open menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </nav>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="#lead-surface" onclick="closeMobileDrawer()">Chrome Engine</a>
+    <a href="#integrations" onclick="closeMobileDrawer()">Channels</a>
+    <a href="#customers" onclick="closeMobileDrawer()">Performance</a>
+    <a href="#pricing" onclick="closeMobileDrawer()">Pricing</a>
+    <a href="#faq" onclick="closeMobileDrawer()">FAQ</a>
+    <div style="display:flex; gap:10px; margin-top:8px;">
+      <button type="button" class="btn-flat" style="flex:1;" onclick="closeMobileDrawer(); openLicenseModal('download')">Download Free</button>
+      <button type="button" class="btn-flat" style="flex:1; border-color:var(--accent);" onclick="closeMobileDrawer(); openLicenseModal('quote')">Get License</button>
+    </div>
   </div>
 
-  <!-- EXACT 21ST.DEV @FLOODESIGN COLD EMAIL CROWD HERO — STEALTH AI EDITION -->
-  <section class="rch" id="top" aria-label="Stealth AI Hero">
-    <div class="bg" aria-hidden="true">
-      <i class="b1"></i>
-      <i class="b2"></i>
-      <i class="b3"></i>
-      <i class="b4"></i>
-      <div class="dome"></div>
-      <svg class="grain">
-        <filter id="rch-n">
-          <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"></feTurbulence>
-          <feColorMatrix type="saturate" values="0"></feColorMatrix>
-        </filter>
-        <rect width="100%" height="100%" filter="url(#rch-n)"></rect>
-      </svg>
-    </div>
-
-    <div class="hero">
-      <h1>
-        <span class="ph p1"><span class="w">They</span> <span class="w">pay</span> <span class="w">for</span> <span class="w">leads.</span></span>
-        <span class="w">You</span>
-        <span class="ph p2"><em><span class="w">steal</span> <span class="w">the</span> <span class="w">sales.</span></em></span>
-      </h1>
-      <p class="lead">
-        Pull rival followers, comments &amp; reviews worldwide—close them warm automatically.
-      </p>
-      <div class="ctas">
-        <button type="button" class="btn pri" onclick="openLicenseModal('download')">Download for Free &rarr;</button>
-        <button type="button" class="btn" onclick="openLicenseModal('quote')">Request a Quote</button>
+  <main>
+    <!-- 1. HERO SECTION (3D DOT-MATRIX WAVE + GRADIENT + REVEAL) -->
+    <section class="ok-h26-hero" id="top" aria-label="Stealth AI Hero">
+      <div class="ok-h26-hero-media" aria-hidden="true">
+        <canvas id="heroWaveCanvas"></canvas>
+        <div class="ok-h26-hero-media__gradient"></div>
       </div>
-    </div>
+      <div class="ok-h26-hero-rails" aria-hidden="true"></div>
 
-    <div class="crowd" aria-hidden="true"></div>
-    <canvas class="fx" aria-hidden="true"></canvas>
+      <div class="ok-h26-hero-inner">
+        <div class="ok-h26-hero-content">
+          <a href="#pricing" class="ok-h26-badge hero-reveal hero-reveal-d1">
+            <span class="ok-h26-badge__tag">PAY ONCE</span>
+            <span class="ok-h26-badge__label" id="heroBadgeLabel">Own it forever — $0 in Claude API bills or monthly SaaS fees</span>
+            <span class="ok-h26-badge__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </a>
 
-    <div class="beacon">
-      <div class="btile">
-        <img src="./stealth-logo.png" alt="Stealth AI">
-      </div>
-    </div>
-
-    <div class="compose">
-      <div class="cen">
-        <div class="cbox">
-          <span class="lab"></span>
-          <span class="txt"></span>
-          <span class="caret"></span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <main class="container">
-
-    <!-- ADVANTAGES OVER OTHER AGENTS & OUTBOUND TOOLS -->
-    <section id="advantages" class="section adv-section reveal">
-      <div class="sec-head-row">
-        <div>
-          <span class="section-eyebrow">Why Stealth Over Other Tools</span>
-          <h2 class="section-heading">Organic competitor growth, without cold-spam bots.</h2>
-        </div>
-      </div>
-
-      <div class="adv-grid">
-        <article class="adv-card">
-          <div class="adv-head">
-            <span class="adv-num red">01</span>
-            <span class="adv-vs">Vs. stale databases</span>
+          <div class="ok-h26-hero-text">
+            <h1 class="hero-reveal hero-reveal-d2" id="heroHeadline">
+              Pay Once.<br><em>Outgrow Everyone.</em>
+            </h1>
+            <p class="hero-reveal hero-reveal-d3" id="heroSubline">
+              An autonomous local Chrome engine that captures live buyers, warms accounts at human speed, and compounds your reach 24/7 — with zero token burn and zero monthly caps.
+            </p>
           </div>
-          <h3>Maps to Every Social</h3>
-          <p>Finds rivals local or global—pulls sites, phones &amp; socials.</p>
-        </article>
 
-        <article class="adv-card">
-          <div class="adv-head">
-            <span class="adv-num green">02</span>
-            <span class="adv-vs">Vs. basic scrapers</span>
-          </div>
-          <h3>Pulls Hidden Buyers</h3>
-          <p>Grabs Reel "others" likers &amp; price-asking comments.</p>
-        </article>
-
-        <article class="adv-card">
-          <div class="adv-head">
-            <span class="adv-num red">03</span>
-            <span class="adv-vs">Vs. blind cold spam</span>
-          </div>
-          <h3>Flips Rival Reviews</h3>
-          <p>Finds why buyers left rivals—pitches your fix first.</p>
-        </article>
-
-        <article class="adv-card">
-          <div class="adv-head">
-            <span class="adv-num green">04</span>
-            <span class="adv-vs">Vs. risky cloud bots</span>
-          </div>
-          <h3>Runs Calmly In Chrome</h3>
-          <p>Follows &amp; DMs at human pacing—zero account bans.</p>
-        </article>
-
-        <article class="adv-card">
-          <div class="adv-head">
-            <span class="adv-num red">05</span>
-            <span class="adv-vs">Vs. 5 SaaS tools</span>
-          </div>
-          <h3>Finds, Warms, DMs &amp; Posts</h3>
-          <p>Full pipeline + posting across IG, LinkedIn, FB &amp; X.</p>
-        </article>
-
-        <article class="adv-card highlight">
-          <div class="adv-head">
-            <span class="adv-num green">06</span>
-            <span class="adv-vs">Vs. bloated retainers</span>
-          </div>
-          <h3>Custom Team Licensing.</h3>
-          <p>Hardware-locked 8-char keys per seat. 1-click CSV export.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- ANIMATED VIDEO DEMO WITH PROMINENT CENTER PLAY CALLOUT + RED KARAOKE SUBTITLES -->
-    <section id="tour" class="section reveal">
-      <div class="sec-head-row">
-        <div>
-          <span class="section-eyebrow">Live Walkthrough</span>
-          <h2 class="section-heading">See how Stealth turns rivals into revenue.</h2>
-        </div>
-      </div>
-
-      <div class="stage-card" id="tourStageCard">
-        <div class="stage-top-bar">
-          <div class="stage-step-title" id="stageHeaderTitle">01 / Find Rivals Across Maps, Websites &amp; Socials</div>
-          <div class="stage-controls">
-            <div class="lang-picker-wrap">
-              <button type="button" class="lang-picker-btn" id="langPickerBtn" onclick="event.stopPropagation(); toggleLangMenu()">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
-                <span id="activeLangLabel">English</span>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
-              </button>
-
-              <!-- Searchable Multi-Language Popover -->
-              <div class="lang-popover" id="langPopover" onclick="event.stopPropagation()">
-                <div class="lang-search-box">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                  <input type="text" id="langSearchInput" placeholder="Search language (English, Chinese, Malay, Tamil, Hindi...)" oninput="filterLanguages(this.value)">
-                </div>
-                <div class="lang-geo-section" id="langGeoSection">
-                  <div class="lang-sec-title" id="langGeoTitle">Suggested near you</div>
-                  <div class="lang-geo-chips" id="langGeoChips"></div>
-                </div>
-                <div class="lang-sec-title">All 25 Languages</div>
-                <div class="lang-all-list" id="langAllList"></div>
-              </div>
-            </div>
-
-            <button type="button" class="ctrl-mini hidden" id="topPlayToggle" onclick="toggleDemoPlay()">
-              <div class="eq-bars" id="eqBars"><span></span><span></span><span></span></div>
-              <span id="topPlayText">Pause Demo</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="motion-viewport paused" id="motionViewportWrap" onclick="toggleDemoPlay()">
-          <!-- Big Centered Callout Play Button + Location Language Selector Before Play -->
-          <div class="center-play-wrap" id="centerPlayWrap">
-            <button type="button" class="play-demo-btn" onclick="event.stopPropagation(); playDemoWithVoice();">
-              <span class="play-icon-circle">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <div class="ok-h26-cta-row hero-reveal hero-reveal-d4">
+            <button type="button" class="button05 button05--primary" onclick="openLicenseModal('download')">
+              <span class="button05_bg"></span>
+              <span data-text="Download Free" class="button05_inner">
+                <span class="button05_text">Download Free</span>
+                <span class="button05_icon-wrap" aria-hidden="true">
+                  <span class="button05_icon" style="--index-parent:3"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+                  <span class="button05_icon" style="--index-parent:2"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+                  <span class="button05_icon" style="--index-parent:1"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+                  <span class="button05_icon" style="--index-parent:0"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+                </span>
               </span>
-              <span>Play Demo</span>
             </button>
-            <div class="center-play-hint" id="centerPlayHint">Click to watch how Stealth works &middot; Voice: English</div>
 
-            <!-- Auto-detected Local Languages + Search Trigger -->
-            <div class="center-lang-dock" onclick="event.stopPropagation()">
-              <span class="center-geo-label" id="centerGeoLabel">Near you:</span>
-              <div class="center-lang-chips" id="centerLangChips"></div>
-              <button type="button" class="center-lang-search-btn" onclick="event.stopPropagation(); toggleLangMenu(true)">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                <span>Search 25 languages</span>
+            <button type="button" class="button05 button05--secondary" onclick="openLicenseModal('quote')">
+              <span class="button05_bg"></span>
+              <span data-text="Request a Quote" class="button05_inner">
+                <span class="button05_text">Request a Quote</span>
+                <span class="button05_icon-wrap" aria-hidden="true">
+                  <span class="button05_icon" style="--index-parent:3"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+                  <span class="button05_icon" style="--index-parent:2"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+                  <span class="button05_icon" style="--index-parent:1"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+                  <span class="button05_icon" style="--index-parent:0"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <div class="hero-sub-note hero-reveal hero-reveal-d4">
+            <span class="dot"></span>
+            <span>Runs locally on Mac &amp; Windows &middot; Unlimited leads &middot; No monthly API burn</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="dot-spacer"><div class="dot-spacer-inner"><div class="dot-spacer-fill"></div></div></div>
+
+    <!-- 2. REAL STEALTH SPLIT-PANE CHROME BROWSER SHOWCASE -->
+    <section id="lead-surface" class="rail-section section-rise">
+      <div class="rail-wrap">
+        <div class="rail-inner">
+          <div class="sec-center-head">
+            <span class="eyebrow-pill center">Inside The App</span>
+            <h2 class="sec-h2">Your Own Chrome. Autonomous Output.</h2>
+            <p class="sec-lead">
+              No headless cloud proxies. No Claude API tokens draining your card. Stealth runs inside your real Chrome profile — pulling buyers, warming accounts, and exporting sheets straight on your machine.
+            </p>
+          </div>
+
+          <div class="app-stage-wrap">
+            <div class="app-mode-bar" role="tablist" aria-label="App execution modes">
+              <button type="button" class="app-mode-pill active" onclick="switchBrowserMode('reels', this)">01 · Reel Likers &amp; Comments</button>
+              <button type="button" class="app-mode-pill" onclick="switchBrowserMode('maps', this)">02 · Maps &amp; Bad Reviews</button>
+              <button type="button" class="app-mode-pill" onclick="switchBrowserMode('warm', this)">03 · Chrome Warm-Up &amp; DM</button>
+              <button type="button" class="app-mode-pill" onclick="switchBrowserMode('feeds', this)">04 · Daily Auto-Growth Feeds</button>
+            </div>
+
+            <div class="stealth-split-shell">
+              <!-- LEFT: EMBEDDED REAL CHROME BROWSER -->
+              <div class="browser-pane-mock">
+                <div class="b-tabbar">
+                  <div class="b-brand-mini">
+                    <img src="./stealth-logo.png" alt="Stealth" width="18" height="18">
+                    <span>Stealth Browser</span>
+                  </div>
+                  <div class="b-tab-chip" id="browserTabTitle">Instagram · @rival_agency/reels</div>
+                  <div class="b-profile-pill">
+                    <span style="width:7px;height:7px;border-radius:50%;background:var(--emerald-bright);"></span>
+                    <span>Default Profile</span>
+                  </div>
+                </div>
+
+                <div class="b-navbar">
+                  <span class="mono" style="font-size:12px; color:var(--ink-muted);">&larr; &rarr; &#x21bb;</span>
+                  <div class="b-url-bar">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <span id="browserUrlText">https://instagram.com/rival_agency/reels/</span>
+                  </div>
+                  <span class="mono" style="font-size:11px; padding:4px 9px; border-radius:6px; border:1px solid var(--line); color:var(--ink-muted);">Split</span>
+                </div>
+
+                <div class="b-viewport">
+                  <div class="b-scan-line"></div>
+                  <div class="b-hud-pill">
+                    <i></i>
+                    <span id="browserHudText">Agent Running · Extracting Reel "others" likers &amp; comments...</span>
+                  </div>
+
+                  <div class="b-target-grid" id="browserTargetGrid"></div>
+
+                  <div style="position:relative; z-index:2; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-family:var(--font-mono); font-size:11px; color:var(--ink-muted);">
+                    <span id="browserFootStatus">LOCAL CHROME SESSION · 0 API TOKENS BURNED</span>
+                    <span style="color:var(--emerald-bright);">HUMAN PACING ACTIVE</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- RIGHT: DOCKED STEALTH AI COCKPIT -->
+              <div class="cockpit-pane-mock">
+                <div class="cockpit-top-strip">
+                  <div style="display:flex; align-items:center; gap:9px;">
+                    <span class="ok-h26-logo-badge" style="width:28px; height:28px; border-radius:7px;">
+                      <img src="./stealth-logo.png" alt="Stealth" style="width:18px; height:18px;">
+                    </span>
+                    <div>
+                      <div style="font-size:13.5px; font-weight:600; color:var(--ink);">Stealth AI</div>
+                      <div class="mono" style="font-size:10.5px; color:var(--ink-muted);">LOCAL DESKTOP ENGINE</div>
+                    </div>
+                  </div>
+                  <span class="cockpit-tag green">Safe Pacing</span>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                  <div style="padding:12px; border-radius:10px; background:var(--surface-elev); border:1px solid var(--line);">
+                    <div class="mono" style="font-size:10.5px; color:var(--ink-muted);">CAPTURED LOCALLY</div>
+                    <div class="tnum" id="cockpitCapturedCount" style="font-size:1.55rem; font-weight:600; color:var(--ink);">1,420</div>
+                  </div>
+                  <div style="padding:12px; border-radius:10px; background:var(--surface-elev); border:1px solid var(--line);">
+                    <div class="mono" style="font-size:10.5px; color:var(--ink-muted);">API COST</div>
+                    <div class="tnum" style="font-size:1.55rem; font-weight:600; color:var(--emerald-bright);">$0.00</div>
+                  </div>
+                </div>
+
+                <div class="cockpit-feed" id="cockpitLeadFeed"></div>
+
+                <div style="display:flex; gap:8px; padding-top:8px; border-top:1px solid var(--line);">
+                  <button type="button" class="btn-flat" style="flex:1; font-size:12px;" onclick="openLicenseModal('download')">Download Browser</button>
+                  <button type="button" class="btn-flat" style="flex:1; font-size:12px; border-color:var(--accent);" onclick="openLicenseModal('quote')">Get Lifetime Key</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cmd-footer-bar">
+            <span style="font-size:0.95rem; color:var(--ink-body);">Every phone, email, handle &amp; review stays in your own local database — export to Excel in 1 click.</span>
+            <button type="button" class="button05 button05--primary" onclick="openLicenseModal('quote')">
+              <span class="button05_bg"></span>
+              <span data-text="Get Lifetime Key" class="button05_inner">
+                <span class="button05_text">Get Lifetime Key</span>
+                <span class="button05_icon-wrap" aria-hidden="true">
+                  <span class="button05_icon" style="--index-parent:3"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+                  <span class="button05_icon" style="--index-parent:2"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+                  <span class="button05_icon" style="--index-parent:1"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+                  <span class="button05_icon" style="--index-parent:0"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+                </span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="dot-spacer"><div class="dot-spacer-inner"><div class="dot-spacer-fill"></div></div></div>
+
+    <!-- 5. INTEGRATIONS / CHANNELS (LIQUID-GLASS PILL BLOB OVER 3-ROW SOCIAL & LEAD APP MARQUEE) -->
+    <section id="integrations" class="rail-section section-rise">
+      <div class="rail-wrap">
+        <div class="rail-inner">
+          <div class="sec-center-head">
+            <span class="eyebrow-pill center">Channels &amp; Lead Apps</span>
+            <h2 class="sec-h2">Works across every social, map &amp; lead app you already use.</h2>
+            <p class="sec-lead">
+              Stealth pulls buyer intent from social feeds, maps, and review sites, then exports or syncs to your pipeline. Drag or use arrow keys to inspect any app under the glass.
+            </p>
+          </div>
+
+          <div class="integ-stage">
+            <div class="marquee-viewport" id="marqueeViewport" tabindex="0" role="group" aria-label="Social media and lead apps marquee. Drag or use left/right arrow keys to slide apps through the glass lens.">
+              <!-- Muted Monochrome Layer -->
+              <div class="marquee-layer muted" id="marqueeMuted"></div>
+              <!-- Glass Backdrop Backing (behind vivid logos) -->
+              <div class="glass-lens" aria-hidden="true"></div>
+              <!-- Full-Color Crisp Layer Clipped to Centered Pill (ABOVE backdrop, NO blur on icons) -->
+              <div class="marquee-layer vivid" id="marqueeVivid" aria-hidden="true"></div>
+              <!-- Outer Specular Glass Rim -->
+              <div class="glass-lens-rim" aria-hidden="true"></div>
+            </div>
+
+            <div class="integ-caption-bar" id="integCaptionBar">
+              <strong id="integActiveName">Instagram</strong> &middot;
+              <span class="status-txt" id="integActiveStatus">Active</span> &middot;
+              <span id="integActiveDesc">Pulls Reel "others" likers, price-asking comments &amp; competitor followers — warms &amp; DMs inside Chrome.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="dot-spacer"><div class="dot-spacer-inner"><div class="dot-spacer-fill"></div></div></div>
+
+    <!-- PERFORMANCE BENCHMARKS + HUMAN-SAFE CHROME PACING MERGED IN ONE SECTION -->
+    <section id="customers" class="rail-section section-rise">
+      <div class="rail-wrap">
+        <div class="rail-inner">
+          <div class="sec-center-head">
+            <span class="eyebrow-pill center">Performance Architecture</span>
+            <h2 class="sec-h2">Six hard numbers that separate owning from renting</h2>
+            <p class="sec-lead">Built for raw output, zero recurring token burn, and real organic growth with human-safe pacing built in.</p>
+          </div>
+
+          <div class="cust-tablist" role="tablist" aria-label="Performance benchmarks" id="custTablist"></div>
+
+          <div class="cust-panel" id="custPanel" style="border-bottom: 1px solid var(--line);">
+            <div class="cust-metric-col">
+              <span class="mono" id="custIndex" style="font-size:11.5px; color:var(--ink-muted);">01 | 06</span>
+              <div class="cust-kpi tnum" id="custKpi">$0.00</div>
+              <div style="font-size:1.05rem; color:var(--ink); font-weight:500;" id="custKpiLabel">ongoing Claude or API token cost</div>
+              <div style="font-size:0.88rem; color:var(--ink-muted); margin-top:4px;" id="custKpiSub">One-time payment · Runs 100% locally</div>
+            </div>
+            <div class="cust-quote-col">
+              <blockquote class="cust-quote" id="custQuote">
+                Cloud AI agents bill you for every token, every lookup, and every prompt forever. Stealth executes directly on your hardware — infinite runs after a single license key.
+              </blockquote>
+              <div style="font-weight:600; color:var(--ink);" id="custAuthor">Zero Token Tax</div>
+              <div style="font-size:0.86rem; color:var(--ink-muted);" id="custRole">Pay once · Own the engine permanently</div>
+            </div>
+          </div>
+
+          <!-- Merged Human-Safe Pacing & Playbook Rules -->
+          <div style="padding: 40px var(--pad) 16px; border-bottom: 1px solid var(--line);">
+            <span class="eyebrow-pill" style="margin-bottom:10px;">Human-Safe Pacing</span>
+            <h3 style="font-size:clamp(1.45rem, 2.4vw, 2rem); font-weight:500; letter-spacing:-0.02em; color:var(--ink);">Real organic growth, with human-safe pacing built in</h3>
+          </div>
+
+          <div class="guardrails-grid">
+            <ol class="guardrails-rules">
+              <li>
+                <button type="button" class="rule-btn" aria-pressed="true" data-lines="2-5" onclick="selectGuardrail(0, this)">
+                  <span class="rule-num">01</span>
+                  <span>
+                    <span class="rule-title">Runs inside your own Chrome — never risky cloud bots</span>
+                    <span class="rule-desc">No headless datacenter IPs or flagged API wrappers. Stealth uses your real signed-in Chrome profile with natural scroll &amp; typing rhythm.</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="rule-btn" aria-pressed="false" data-lines="6-9" onclick="selectGuardrail(1, this)">
+                  <span class="rule-num">02</span>
+                  <span>
+                    <span class="rule-title">Warms prospects quietly within a daily budget</span>
+                    <span class="rule-desc">Views stories, follows cleanly, and spaces out DMs with human delays so buyers notice you naturally before any pitch lands.</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="rule-btn" aria-pressed="false" data-lines="10-12" onclick="selectGuardrail(2, this)">
+                  <span class="rule-num">03</span>
+                  <span>
+                    <span class="rule-title">Compounds your own feeds every single day</span>
+                    <span class="rule-desc">Unlike tools with zero growth where you just spam strangers, Stealth publishes proof posts &amp; offers across IG, LinkedIn, FB &amp; X.</span>
+                  </span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="rule-btn" aria-pressed="false" data-lines="13-16" onclick="selectGuardrail(3, this)">
+                  <span class="rule-num">04</span>
+                  <span>
+                    <span class="rule-title">One-time hardware key &amp; 100% local CSV ownership</span>
+                    <span class="rule-desc">Every lead, phone number, email, and review stays in your local SQLite &amp; Excel exports — never resold or locked behind monthly renewals.</span>
+                  </span>
+                </button>
+              </li>
+            </ol>
+
+            <div class="guardrails-code-col">
+              <div class="code-frame">
+                <div class="code-head">
+                  <span>stealth.playbook.yaml</span>
+                  <button type="button" class="copy-code-btn" id="copyYamlBtn" onclick="copyPlaybookYaml()">Copy code</button>
+                </div>
+                <div class="code-pre-wrap" id="yamlCodeLines"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="dot-spacer"><div class="dot-spacer-inner"><div class="dot-spacer-fill"></div></div></div>
+
+    <!-- 8. PRICING (ONE-TIME FEE VS CLAUDE API & MONTHLY SUBSCRIPTIONS + USAGE CURVE) -->
+    <section id="pricing" class="rail-section section-rise">
+      <div class="rail-wrap">
+        <div class="rail-inner">
+          <div class="pricing-head">
+            <div style="display:flex; flex-direction:column; gap:18px;">
+              <span class="eyebrow-pill">Pricing</span>
+              <h2 class="sec-h2">Pay once. Own it forever.<br>Zero API fees.</h2>
+            </div>
+            <div class="pricing-specs">
+              <p class="sec-lead" style="font-size:0.95rem;">
+                Claude agents charge every token forever. Monthly SaaS tools charge forever and cap your leads. Stealth AI is a one-time license that grows with you locally.
+              </p>
+              <dl>
+                <div class="spec-row"><dt>MODEL</dt><dd>One-time license &middot; yours forever</dd></div>
+                <div class="spec-row"><dt>API FEES</dt><dd>$0/mo &middot; no Claude or OpenAI key tax</dd></div>
+                <div class="spec-row"><dt>LIMITS</dt><dd>Unlimited leads, exports &amp; organic growth</dd></div>
+              </dl>
+            </div>
+          </div>
+
+          <!-- Stepped Dot-Matrix Cumulative Cost vs Growth SVG Curve -->
+          <div class="usage-band">
+            <div class="usage-labels">
+              <span>Month 1 &middot; Pay Once</span>
+              <span style="color:var(--accent-bright);">Month 6 &middot; Stealth = $0 Extra (Others = $1,800+ Burned)</span>
+              <span style="text-align:right;">Month 12 &middot; Compounding Organic Growth</span>
+            </div>
+            <div class="usage-svg-wrap">
+              <svg viewBox="0 0 1344 200" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <pattern id="pDotsGray" width="7" height="7" patternUnits="userSpaceOnUse">
+                    <circle cx="2.5" cy="2.5" r="2.2" fill="var(--chart-cell-cleared)" />
+                  </pattern>
+                  <pattern id="pDotsRed" width="7" height="7" patternUnits="userSpaceOnUse">
+                    <circle cx="2.5" cy="2.5" r="2.2" fill="#dc2626" />
+                  </pattern>
+                  <pattern id="pDotsGreen" width="7" height="7" patternUnits="userSpaceOnUse">
+                    <circle cx="2.5" cy="2.5" r="2.2" fill="#059669" />
+                  </pattern>
+                </defs>
+                <g class="usage-reveal">
+                  <path d="M0 190 L336 168 L336 200 L0 200 Z" fill="url(#pDotsGray)" />
+                  <path d="M336 168 L896 95 L896 200 L336 200 Z" fill="url(#pDotsRed)" />
+                  <path d="M896 95 L1344 18 L1344 200 L896 200 Z" fill="url(#pDotsGreen)" />
+                  <path d="M0 190 L336 168 L896 95 L1344 18" fill="none" stroke="var(--accent-bright)" stroke-width="2" />
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Direct Comparison Strip -->
+          <div class="compare-strip">
+            <div class="compare-box">
+              <span class="cb-k">Claude / API Agents</span>
+              <span class="cb-v">$200–$1,200+/mo in API tokens forever</span>
+              <span style="font-size:0.84rem; color:var(--ink-muted);">Every lead researched costs tokens, breaks on rate limits, and still needs you to wire browsers.</span>
+            </div>
+            <div class="compare-box">
+              <span class="cb-k">Monthly SaaS Tools</span>
+              <span class="cb-v">$99–$499/mo + hard lead &amp; seat caps</span>
+              <span style="font-size:0.84rem; color:var(--ink-muted);">Cancel once and lose everything. Cold-spam cloud bots burn accounts with zero brand growth.</span>
+            </div>
+            <div class="compare-box win">
+              <span class="cb-k">Stealth AI (Yours Forever)</span>
+              <span class="cb-v">One-time fee &middot; Unlimited local growth</span>
+              <span style="font-size:0.84rem; color:var(--ink-body);">Runs on your hardware forever. Pulls rival buyers, warms in Chrome, DMs &amp; grows your feeds.</span>
+            </div>
+          </div>
+
+          <!-- 3-Tier Pricing Grid -->
+          <div class="pricing-tiers">
+            <div class="tier-card">
+              <div>
+                <div class="tier-top-row">
+                  <span class="tier-name">Starter Desktop</span>
+                  <span class="mono" style="font-size:11px; color:var(--ink-muted);">01</span>
+                </div>
+                <p style="font-size:0.9rem; color:var(--ink-muted); margin-top:4px;">Download the desktop browser &amp; test locally.</p>
+                <div class="tier-price">$0</div>
+                <div class="mono" style="font-size:11.5px; color:var(--emerald-bright);">FREE INSTALLER &middot; MAC &amp; WINDOWS</div>
+              </div>
+              <button type="button" class="button05 button05--secondary" style="width:100%;" onclick="openLicenseModal('download')">
+                <span class="button05_bg"></span>
+                <span data-text="Download Free" class="button05_inner" style="justify-content:center;">
+                  <span class="button05_text">Download Free</span>
+                  <span class="button05_icon-wrap" aria-hidden="true">
+                    <span class="button05_icon" style="--index-parent:3"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+                    <span class="button05_icon" style="--index-parent:2"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+                    <span class="button05_icon" style="--index-parent:1"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+                    <span class="button05_icon" style="--index-parent:0"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+                  </span>
+                </span>
               </button>
+              <ul class="tier-perks">
+                <li>Embedded Chrome profile browser engine</li>
+                <li>Google Maps + website competitor scanner</li>
+                <li>Local SQLite lead database</li>
+              </ul>
             </div>
-          </div>
 
-          <div class="scene-layer" id="motionViewport"></div>
-        </div>
+            <div class="tier-card featured">
+              <div>
+                <div class="tier-top-row">
+                  <span class="tier-name">Lifetime License</span>
+                  <span class="mono" style="font-size:11px; color:var(--accent-bright);">02 &middot; PAY ONCE</span>
+                </div>
+                <p style="font-size:0.9rem; color:var(--ink-body); margin-top:4px;">Hardware-locked 8-char key. Yours forever, zero monthly renewals.</p>
+                <div class="tier-price">One-Time Quote</div>
+                <div class="mono" style="font-size:11.5px; color:var(--emerald-bright);">ZERO API BILLS &middot; UNLIMITED LEADS &amp; GROWTH</div>
 
-        <!-- WORD-BY-WORD RED KARAOKE SUBTITLE BAR -->
-        <div class="subtitle-stage">
-          <div class="subtitle-words" id="subtitleKaraoke"></div>
-        </div>
-
-        <div class="chapter-strip" role="tablist">
-          <button type="button" class="ch-tab active" data-step="1" onclick="jumpToScene(1, true)">
-            <span class="n">01</span><strong>Spot Rivals</strong>
-            <span class="st-progress" id="prog1"></span>
-          </button>
-          <button type="button" class="ch-tab" data-step="2" onclick="jumpToScene(2, true)">
-            <span class="n">02</span><strong>Tap Buyers</strong>
-            <span class="st-progress" id="prog2"></span>
-          </button>
-          <button type="button" class="ch-tab" data-step="3" onclick="jumpToScene(3, true)">
-            <span class="n">03</span><strong>Warm Follow</strong>
-            <span class="st-progress" id="prog3"></span>
-          </button>
-          <button type="button" class="ch-tab" data-step="4" onclick="jumpToScene(4, true)">
-            <span class="n">04</span><strong>Close in DM</strong>
-            <span class="st-progress" id="prog4"></span>
-          </button>
-          <button type="button" class="ch-tab" data-step="5" onclick="jumpToScene(5, true)">
-            <span class="n">05</span><strong>Own Feeds</strong>
-            <span class="st-progress" id="prog5"></span>
-          </button>
-          <button type="button" class="ch-tab" data-step="6" onclick="jumpToScene(6, true)">
-            <span class="n">06</span><strong>Export &amp; Own</strong>
-            <span class="st-progress" id="prog6"></span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- PLATFORM MATRIX -->
-    <section id="matrix" class="section reveal">
-      <div class="sec-head-row">
-        <div>
-          <span class="section-eyebrow">Every App Covered</span>
-          <h2 class="section-heading">Works where your buyers already spend time.</h2>
-        </div>
-      </div>
-
-      <div class="matrix-vault">
-        <table class="matrix-grid">
-          <thead>
-            <tr>
-              <th>Platform</th>
-              <th>Find Rival Leads</th>
-              <th>Auto Follow / Connect</th>
-              <th>Send Smart DMs</th>
-              <th>Reply to Comments</th>
-              <th>Publish Offers</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Instagram</td>
-              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-              <td><span class="dot-note">PHOTO / VIDEO</span></td>
-            </tr>
-            <tr>
-              <td>LinkedIn</td>
-              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-            </tr>
-            <tr>
-              <td>Facebook</td>
-              <td><span class="dot-note">PUBLIC LISTS</span></td>
-              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-              <td><span class="dot-note">--</span></td>
-              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-            </tr>
-            <tr>
-              <td>YouTube</td>
-              <td><span class="dot-note">SHORTS &amp; VIDS</span></td>
-              <td><span class="dot-note">SUBSCRIBE</span></td>
-              <td><span class="dot-note">--</span></td>
-              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-              <td><span class="dot-note">--</span></td>
-            </tr>
-            <tr>
-              <td>X / Twitter</td>
-              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-              <td><span class="dot-note">--</span></td>
-              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-            </tr>
-            <tr>
-              <td>Google Maps</td>
-              <td><span class="dot-yes"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></td>
-              <td><span class="dot-note">PHONES &amp; MAIL</span></td>
-              <td><span class="dot-note">WEBSITES</span></td>
-              <td><span class="dot-note">REVIEWS</span></td>
-              <td><span class="dot-note">EXCEL EXPORT</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- PRICING & QUOTE REQUEST -->
-    <section id="pricing" class="section reveal">
-      <div class="sec-head-row">
-        <div>
-          <span class="section-eyebrow">Access &amp; Licensing</span>
-          <h2 class="section-heading">Built for private teams. Request your custom quote.</h2>
-        </div>
-      </div>
-
-      <div class="pricing-split">
-        <div class="price-card">
-          <div>
-            <span class="tier-label">Desktop App</span>
-            <div class="price-big">Free</div>
-            <div class="price-sub">DESKTOP DOWNLOAD · COMING SOON FOR MAC, WINDOWS &amp; LINUX</div>
-            <ul class="perk-list">
-              <li><span class="dot-yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Find competitors worldwide &amp; locally</li>
-              <li><span class="dot-yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Industry-wise buyer &amp; OSINT analysis</li>
-              <li><span class="dot-yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Embedded Chrome profile browser engine</li>
-              <li><span class="dot-yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Public release coming soon</li>
-            </ul>
-          </div>
-          <button type="button" class="btn-ghost" style="width:100%;" onclick="openLicenseModal('download')">Download for Free &rarr;</button>
-        </div>
-
-        <div class="price-card featured">
-          <div>
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span class="tier-label red">Custom Deployment</span>
-              <span class="mono" style="font-size:0.72rem; color:#64748b;">HARDWARE-LOCKED KEYS</span>
-            </div>
-            <div class="price-big">Request a Quote</div>
-            <div class="price-sub">DEDICATED 8-CHAR LICENSES &middot; SCALED TO YOUR TEAM &amp; PLATFORMS</div>
-
-            <div class="seat-box">
-              <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.74rem;">
-                <span style="color:#64748b;">TEAM SEATS NEEDED</span>
-                <strong id="seatCountText" style="color:#0f172a;">1 SEAT</strong>
+                <div class="seat-slider-box">
+                  <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:11.5px;">
+                    <span style="color:var(--ink-muted);">TEAM SEATS</span>
+                    <strong id="seatCountText" style="color:var(--ink);">1 SEAT</strong>
+                  </div>
+                  <input type="range" min="1" max="25" value="1" id="seatSlider" oninput="updateSeats(this.value)">
+                  <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:11.5px; border-top:1px solid var(--line); padding-top:8px;">
+                    <span style="color:var(--ink-muted);">BILLING</span>
+                    <strong style="color:var(--emerald-bright);">ONE-TIME FEE FOREVER</strong>
+                  </div>
+                </div>
               </div>
-              <input type="range" min="1" max="25" value="1" id="seatSlider" oninput="updateSeats(this.value)">
-              <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.76rem; padding-top:8px; border-top:1px solid #e2e8f0;">
-                <span style="color:#64748b;">PRICING</span>
-                <strong id="seatTotalText" style="color:#059669;">CUSTOM QUOTE</strong>
-              </div>
+
+              <button type="button" class="button05 button05--primary" style="width:100%;" onclick="openLicenseModal('quote')">
+                <span class="button05_bg"></span>
+                <span data-text="Request Lifetime Quote" class="button05_inner" style="justify-content:center;">
+                  <span class="button05_text" id="seatCtaLabel">Request Quote (1 Seat)</span>
+                  <span class="button05_icon-wrap" aria-hidden="true">
+                    <span class="button05_icon" style="--index-parent:3"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+                    <span class="button05_icon" style="--index-parent:2"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+                    <span class="button05_icon" style="--index-parent:1"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+                    <span class="button05_icon" style="--index-parent:0"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+                  </span>
+                </span>
+              </button>
+
+              <ul class="tier-perks">
+                <li>Unlimited rival followers, comments &amp; reviews</li>
+                <li>Auto warm-up, follow &amp; personalized DMs</li>
+                <li>Daily feed publishing across IG, LI, FB &amp; X</li>
+                <li>1-click CSV / Excel export &amp; Admin Hub</li>
+              </ul>
             </div>
 
-            <ul class="perk-list" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-              <li><span class="dot-yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Unlimited competitor leads</li>
-              <li><span class="dot-yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Auto follow, connect &amp; DMs</li>
-              <li><span class="dot-yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Multi-platform playbooks &amp; admin hub</li>
-              <li><span class="dot-yes"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Pause, resume &amp; CSV export</li>
-            </ul>
+            <div class="tier-card">
+              <div>
+                <div class="tier-top-row">
+                  <span class="tier-name">Agency Fleet</span>
+                  <span class="mono" style="font-size:11px; color:var(--ink-muted);">03</span>
+                </div>
+                <p style="font-size:0.9rem; color:var(--ink-muted); margin-top:4px;">For agencies running 10+ client brands &amp; custom playbooks.</p>
+                <div class="tier-price">Custom</div>
+                <div class="mono" style="font-size:11.5px; color:var(--ink-muted);">FLEET SYNC &middot; DEDICATED PLAYBOOKS</div>
+              </div>
+              <button type="button" class="button05 button05--secondary" style="width:100%;" onclick="openLicenseModal('quote')">
+                <span class="button05_bg"></span>
+                <span data-text="Talk to Team" class="button05_inner" style="justify-content:center;">
+                  <span class="button05_text">Talk to Team</span>
+                  <span class="button05_icon-wrap" aria-hidden="true">
+                    <span class="button05_icon" style="--index-parent:3"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+                    <span class="button05_icon" style="--index-parent:2"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+                    <span class="button05_icon" style="--index-parent:1"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+                    <span class="button05_icon" style="--index-parent:0"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+                  </span>
+                </span>
+              </button>
+              <ul class="tier-perks">
+                <li>Multi-brand fleet sync &amp; rotating invite keys</li>
+                <li>Custom industry workflows &amp; onboarding</li>
+                <li>Priority updates &amp; white-glove setup</li>
+              </ul>
+            </div>
           </div>
-
-          <button type="button" class="btn-stealth" style="width:100%;" onclick="openLicenseModal('quote')">
-            <span id="seatCtaLabel">Request a Quote (1 Seat)</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </button>
         </div>
       </div>
     </section>
 
-    <footer class="footer">
-      <div class="brand">
-        <img src="./stealth-logo.png" alt="Stealth AI" style="width:22px; height:22px;">
-        <span class="brand-name" style="font-size:0.84rem;">Stealth AI</span>
+    <div class="dot-spacer"><div class="dot-spacer-inner"><div class="dot-spacer-fill"></div></div></div>
+
+    <!-- 9. FAQ (STICKY SEARCH + SLIDING TOPIC PILL + ACCORDION) -->
+    <section id="faq" class="rail-section section-rise">
+      <div class="rail-wrap">
+        <div class="rail-inner">
+          <div class="faq-layout">
+            <div class="faq-sticky">
+              <span class="eyebrow-pill">FAQ</span>
+              <h2 class="sec-h2" style="margin-top:16px;">Questions,<br>answered.</h2>
+              <p class="sec-lead" style="margin-top:12px;">Search, or filter by topic. Compare our one-time license against Claude API agents &amp; monthly SaaS bots.</p>
+
+              <label class="faq-search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color:var(--ink-muted); flex-shrink:0;"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input type="text" id="faqSearchInput" placeholder="Search questions (e.g. Claude, API, limits)" oninput="renderFaq()">
+              </label>
+              <div class="mono" id="faqCountLabel" style="font-size:11.5px; color:var(--ink-muted); margin-top:10px;">8 questions</div>
+            </div>
+
+            <div>
+              <div class="seg-group" role="radiogroup" aria-label="FAQ topic" data-seg="faq" style="max-width:100%; overflow-x:auto;">
+                <div class="seg-thumb"></div>
+                <button type="button" class="seg-btn" role="radio" aria-checked="true" data-val="all">All</button>
+                <button type="button" class="seg-btn" role="radio" aria-checked="false" data-val="pricing">Pay Once vs API</button>
+                <button type="button" class="seg-btn" role="radio" aria-checked="false" data-val="growth">Growth</button>
+                <button type="button" class="seg-btn" role="radio" aria-checked="false" data-val="safety">Safety</button>
+              </div>
+
+              <div class="faq-list" id="faqList"></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <span>Public download coming soon &middot; Request a quote for early licensing</span>
-    </footer>
+    </section>
+
+    <div class="dot-spacer"><div class="dot-spacer-inner"><div class="dot-spacer-fill"></div></div></div>
+
+    <!-- 10. CTA SECTION (RISING 3D POINT DOME + GRADIENT WASH) -->
+    <section id="cta" class="rail-section cta-section">
+      <div class="cta-grad" aria-hidden="true"></div>
+      <div class="cta-dome" id="ctaDome" data-shown="false" aria-hidden="true">
+        <canvas id="ctaDomeCanvas"></canvas>
+      </div>
+      <div class="ok-h26-hero-rails" aria-hidden="true"></div>
+
+      <header class="cta-header">
+        <span class="eyebrow-pill center" style="background:var(--accent);">Get Started</span>
+        <h2 class="sec-h2" style="max-width:600px;">Put Stealth AI on your competitor's audience.</h2>
+        <div class="ok-h26-cta-row">
+          <button type="button" class="button05 button05--primary" onclick="openLicenseModal('download')">
+            <span class="button05_bg"></span>
+            <span data-text="Download Free" class="button05_inner">
+              <span class="button05_text">Download Free</span>
+              <span class="button05_icon-wrap" aria-hidden="true">
+                <span class="button05_icon" style="--index-parent:3"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+                <span class="button05_icon" style="--index-parent:2"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+                <span class="button05_icon" style="--index-parent:1"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+                <span class="button05_icon" style="--index-parent:0"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+              </span>
+            </span>
+          </button>
+
+          <button type="button" class="button05 button05--secondary" onclick="openLicenseModal('quote')">
+            <span class="button05_bg"></span>
+            <span data-text="Request a Quote" class="button05_inner">
+              <span class="button05_text">Request a Quote</span>
+              <span class="button05_icon-wrap" aria-hidden="true">
+                <span class="button05_icon" style="--index-parent:3"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+                <span class="button05_icon" style="--index-parent:2"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+                <span class="button05_icon" style="--index-parent:1"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+                <span class="button05_icon" style="--index-parent:0"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+              </span>
+            </span>
+          </button>
+        </div>
+      </header>
+    </section>
+
+    <div class="dot-spacer"><div class="dot-spacer-inner"><div class="dot-spacer-fill"></div></div></div>
   </main>
 
-  <!-- MODAL: DOWNLOAD COMING SOON + REQUEST A QUOTE FORM -->
+  <!-- 11. FOOTER + MASSIVE CLIPPED WORDMARK + SUBDOMAIN HUB LINK -->
+  <footer class="rail-section">
+    <div class="rail-wrap">
+      <div class="rail-inner">
+        <div class="footer-cols">
+          <div>
+            <a href="#top" aria-label="Stealth AI home" style="display:inline-flex; align-items:center; gap:10px;">
+              <img src="./stealth-logo.png" alt="Stealth AI" width="28" height="28">
+              <span style="font-size:1.15rem; font-weight:500;">stealth</span>
+            </a>
+          </div>
+          <div class="footer-col">
+            <h3>Engine</h3>
+            <ul>
+              <li><a href="#lead-surface">Execution Engine</a></li>
+              <li><a href="#integrations">24 Social &amp; Lead Apps</a></li>
+              <li><a href="#guardrails">Chrome Guardrails</a></li>
+              <li><a href="#customers">Benchmarks</a></li>
+              <li><a href="#pricing">Pay Once Pricing</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Channels</h3>
+            <ul>
+              <li><a href="#integrations">Instagram &amp; Reels</a></li>
+              <li><a href="#integrations">Google Maps &amp; Reviews</a></li>
+              <li><a href="#integrations">LinkedIn &amp; X</a></li>
+              <li><a href="#integrations">Facebook &amp; YouTube</a></li>
+              <li><a href="#integrations">WhatsApp &amp; CSV</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Solutions</h3>
+            <ul>
+              <li><a href="./solutions/index.html">150+ Keyword Subdomains</a></li>
+              <li><a href="./solutions/index.html#blogs">Marketing Growth Blogs</a></li>
+              <li><a href="#pricing">Stealth vs Claude API</a></li>
+              <li><a href="#pricing">Stealth vs SaaS Bots</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Resources</h3>
+            <ul>
+              <li><a href="#customers">Customer Results</a></li>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="https://github.com/Danaemisdan/Own-Stealth-AI/releases/latest" target="_blank" rel="noopener">Desktop Releases</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Access</h3>
+            <ul>
+              <li><a href="#pricing" onclick="openLicenseModal('download'); return false;">Download Free</a></li>
+              <li><a href="#pricing" onclick="openLicenseModal('quote'); return false;">Request a Quote</a></li>
+              <li><a href="#cta">Early Licensing</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+            <span>&copy; 2026 Stealth AI. All rights reserved.</span>
+            <span class="status-pill"><i></i>All systems normal</span>
+          </div>
+          <a href="#top" class="mono" style="font-size:11.5px; letter-spacing:0.06em; text-transform:uppercase; display:inline-flex; align-items:center; gap:6px;">
+            Back to top
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+          </a>
+        </div>
+
+        <div class="wordmark-clip" aria-hidden="true">
+          <p class="wordmark-giant">stealth</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: DOWNLOAD FREE + REQUEST A QUOTE -->
   <div class="modal-backdrop" id="licenseModal" onclick="if(event.target===this)closeLicenseModal()">
     <div class="modal-vault">
-      <h3 id="modalMainTitle" style="font-size:1.18rem; font-weight:800; color:#0f172a; margin-bottom:6px;">Get Stealth AI</h3>
-      <p id="modalMainSub" style="font-size:0.84rem; color:#64748b; margin-bottom:14px;">Desktop download is coming soon—or request a custom quote for immediate team licensing.</p>
+      <h3 id="modalMainTitle" style="font-size:1.25rem; font-weight:600; color:var(--ink); margin-bottom:6px;">Get Stealth AI</h3>
+      <p id="modalMainSub" style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:14px;">Download the desktop browser or request a one-time license quote.</p>
 
       <div class="plan-switch">
         <button type="button" class="plan-opt" id="optDownload" onclick="setModalPlan('download')">DOWNLOAD FREE</button>
         <button type="button" class="plan-opt active" id="optQuote" onclick="setModalPlan('quote')">REQUEST A QUOTE</button>
       </div>
 
-      <!-- Coming Soon Panel -->
-      <div id="downloadComingSoonWrap" style="display:none; padding:16px 14px; border-radius:14px; background:#f8fafc; border:1px solid #e2e8f0; margin-bottom:12px; text-align:center;">
-        <span style="display:inline-block; font-family:var(--font-mono); font-size:0.68rem; font-weight:700; color:#dc2626; background:#fef2f2; border:1px solid #fecaca; padding:3px 10px; border-radius:999px; margin-bottom:8px;">COMING SOON</span>
-        <h4 style="font-size:1.05rem; font-weight:800; color:#0f172a; margin:0 0 6px;">Public Desktop Download Is Coming Soon</h4>
-        <p style="font-size:0.81rem; color:#475569; line-height:1.5; margin:0 0 12px;">
-          We are finalizing public Mac, Windows &amp; Linux installers. Want priority access and an 8-character hardware-locked license key right now?
+      <div id="downloadComingSoonWrap" style="display:none; padding:16px 14px; border-radius:12px; background:var(--surface-elev); border:1px solid var(--line); margin-bottom:12px; text-align:center;">
+        <span class="mono" style="display:inline-block; font-size:11px; font-weight:700; color:var(--accent-bright); background:var(--accent-soft); padding:4px 10px; border-radius:999px; margin-bottom:8px;">DESKTOP INSTALLERS &middot; INVITE KEY REQUIRED</span>
+        <h4 style="font-size:1.05rem; font-weight:600; color:var(--ink); margin:0 0 6px;">Download Stealth AI Browser</h4>
+        <p style="font-size:0.82rem; color:var(--ink-body); line-height:1.5; margin:0 0 12px;">
+          Choose your OS installer from our release hub (auto-updates included). Enter your one-time 8-character hardware key on launch.
         </p>
-        <button type="button" class="btn-stealth" style="width:100%;" onclick="setModalPlan('quote')">
-          <span>Request a Quote &amp; Early Access</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </button>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+          <a id="dlMacBtn" href="https://github.com/Danaemisdan/Own-Stealth-AI/releases/latest" target="_blank" rel="noopener" class="btn-flat">macOS (.dmg)</a>
+          <a id="dlWinBtn" href="https://github.com/Danaemisdan/Own-Stealth-AI/releases/latest" target="_blank" rel="noopener" class="btn-flat">Windows (.exe)</a>
+        </div>
+        <button type="button" class="btn-flat" style="width:100%; border-color:var(--accent);" onclick="setModalPlan('quote')">Need an Invite Key? Request a One-Time Quote &rarr;</button>
       </div>
 
-      <!-- Request a Quote Form -->
       <form id="quoteFormWrap" onsubmit="event.preventDefault(); submitWebsiteQuoteForm();">
-        <div class="input-wrap">
-          <input type="text" id="quoteName" required placeholder="Full Name *">
+        <div class="input-wrap"><input type="text" id="quoteName" required placeholder="Full Name *"></div>
+        <div class="input-wrap"><input type="email" id="quoteEmail" required placeholder="Work Email *"></div>
+        <div class="input-wrap"><input type="text" id="quoteCompany" placeholder="Business / Company Name"></div>
+        <div class="input-wrap"><input type="url" id="quoteWebsite" placeholder="Website URL (https://...)"></div>
+        <div style="display:grid; grid-template-columns: 100px 1fr; gap:8px;">
+          <div class="input-wrap"><input type="number" id="quoteSeats" min="1" max="500" value="1" placeholder="Seats"></div>
+          <div class="input-wrap"><input type="text" id="quotePlatforms" placeholder="Platforms (IG, LinkedIn, Maps...)"></div>
         </div>
         <div class="input-wrap">
-          <input type="email" id="quoteEmail" required placeholder="Work Email *">
-        </div>
-        <div class="input-wrap">
-          <input type="text" id="quoteCompany" placeholder="Business / Company Name">
-        </div>
-        <div class="input-wrap">
-          <input type="url" id="quoteWebsite" placeholder="Website URL (https://...)">
-        </div>
-        <div style="display:grid; grid-template-columns: 110px 1fr; gap:8px;">
-          <div class="input-wrap">
-            <input type="number" id="quoteSeats" min="1" max="500" value="1" placeholder="Seats">
-          </div>
-          <div class="input-wrap">
-            <input type="text" id="quotePlatforms" placeholder="Platforms (IG, LinkedIn, Reddit, WhatsApp...)">
-          </div>
-        </div>
-        <div class="input-wrap">
-          <textarea id="quoteNotes" rows="2" placeholder="What do you want Stealth AI to automate for your team?" style="width:100%; border:none; outline:none; background:transparent; font:inherit; resize:vertical;"></textarea>
+          <textarea id="quoteNotes" rows="2" placeholder="What do you want Stealth AI to grow &amp; automate?" style="resize:vertical;"></textarea>
         </div>
 
-        <div id="quoteStatusBanner" style="display:none; font-size:0.8rem; font-weight:600; padding:10px 12px; border-radius:10px; margin-bottom:10px;"></div>
+        <div id="quoteStatusBanner" style="display:none; font-size:0.82rem; font-weight:600; padding:10px 12px; border-radius:8px; margin-bottom:10px;"></div>
 
-        <button type="submit" class="btn-stealth" style="width:100%; margin-bottom:10px;" id="quoteSubmitBtn">
-          <span>Submit Quote Request</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        <button type="submit" class="button05 button05--primary" style="width:100%; margin-bottom:10px;" id="quoteSubmitBtn">
+          <span class="button05_bg"></span>
+          <span data-text="Submit Quote Request" class="button05_inner" style="justify-content:center;">
+            <span class="button05_text">Submit Quote Request</span>
+            <span class="button05_icon-wrap" aria-hidden="true">
+              <span class="button05_icon" style="--index-parent:3"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+              <span class="button05_icon" style="--index-parent:2"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+              <span class="button05_icon" style="--index-parent:1"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+              <span class="button05_icon" style="--index-parent:0"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
+            </span>
+          </span>
         </button>
       </form>
 
-      <button type="button" class="btn-ghost" style="width:100%;" onclick="closeLicenseModal()">Close</button>
+      <button type="button" class="btn-flat" style="width:100%;" onclick="closeLicenseModal()">Close</button>
     </div>
   </div>
 
-  <script src="./script.js?v=30"></script>
+  <script src="./script.js?v=40"></script>
 </body>
 </html>
