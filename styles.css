@@ -3270,6 +3270,26 @@ button {
   color: var(--ink-body);
 }
 
+.compare-proof-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  flex-wrap: wrap;
+  padding: 13px 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.compare-proof-bar .cpb-hot {
+  color: var(--accent-bright);
+}
+
+[data-theme="light"] .compare-proof-bar .cpb-hot {
+  color: var(--accent);
+}
+
 /* ==========================================================================
    Section 9: #faq — Sticky Search + Sliding Topic Pill + Accordion
    ========================================================================== */
