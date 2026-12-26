@@ -136,11 +136,10 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Hero 3D Grounded Oscillating Red Waves + Emerald Lead Signal Dots
+     4. Hero 3D Grounded Oscillating Red Waves Canvas + Liquid-Glass Notifs
      ------------------------------------------------------------------------ */
   function initHeroWave() {
     const canvas = document.getElementById('heroWaveCanvas');
-    const sigLayer = document.getElementById('heroSignalsLayer');
     if (!canvas) return;
     const ctx = canvas.getContext('2d', { alpha: true });
     let w = 0, h = 0, isVisible = true, mx = 0, my = 0;
@@ -162,42 +161,9 @@
 
     observeVisibility(canvas, (v) => { isVisible = v; });
 
-    const SIGNAL_TEXTS = [
-      'YouTube · Rival commenter warmed',
-      'IG Reel · "Price?" buyer captured',
-      '2★ Maps Review · Ready client found',
-      'LinkedIn · Startup founder connected',
-      'Freelance · Warm project inquiry',
-      'TikTok · Viral audience captured',
-    ];
-
-    // Two live green beacon dots riding the wave
-    const beacons = [0, 1].map((slotIdx) => {
-      const tag = document.createElement('div');
-      tag.className = 'hero-signal-tag';
-      tag.innerHTML = '<i></i><span></span>';
-      sigLayer?.appendChild(tag);
-      return {
-        tag,
-        span: tag.querySelector('span'),
-        r: slotIdx === 0 ? 18 : 29,
-        c: slotIdx === 0 ? 34 : 66,
-        born: slotIdx === 0 ? 0.4 : 2.3,
-        life: 3.8,
-        msgIdx: slotIdx,
-      };
-    });
-
     const COLS = 96;
     const ROWS = 52;
     let t = 0;
-
-    function pickGridSpot(slotIdx) {
-      // Keep beacons on visible upper-mid wave away from bottom-left headline text
-      const r = slotIdx === 0 ? 12 + Math.floor(Math.random() * 14) : 18 + Math.floor(Math.random() * 16);
-      const c = slotIdx === 0 ? 38 + Math.floor(Math.random() * 24) : 58 + Math.floor(Math.random() * 26);
-      return { r, c };
-    }
 
     function render() {
       if (isVisible) {
@@ -205,16 +171,12 @@
         const dark = getTheme() === 'dark';
         const fov = Math.min(w, h) * 1.05;
         const centerX = w * 0.52 + mx * 45;
-        // Grounded base so front/bottom rows stay anchored in the lower viewport
         const baseY = h * 0.62 + my * 20;
 
-        const beaconCoords = [null, null];
-
         for (let r = 0; r < ROWS; r++) {
-          const zNorm = r / (ROWS - 1); // 0 = far horizon, 1 = near bottom
+          const zNorm = r / (ROWS - 1);
           const z = 4.5 - zNorm * 3.15;
           const rowScale = fov / z;
-          // Envelope: tall peaks in far/mid rows, grounded gentle oscillation at bottom edge
           const peakEnvelope = Math.pow(1 - zNorm * 0.78, 1.25);
 
           for (let c = 0; c < COLS; c++) {
@@ -224,7 +186,6 @@
             const d2 = Math.hypot((xNorm + 0.42) * 1.35, (zNorm - 0.45) * 1.85);
             const ridge = (Math.exp(-d1 * d1 * 2.4) * 1.55 + Math.exp(-d2 * d2 * 2.9) * 0.95) * peakEnvelope;
 
-            // Continuous grounded ocean oscillation across ALL rows (top & bottom oscillate smoothly)
             const osc1 = Math.sin(xNorm * 5.0 + t * 1.15 + zNorm * 3.2) * (0.14 + 0.14 * peakEnvelope);
             const osc2 = Math.cos(xNorm * 8.2 - t * 0.85 + zNorm * 4.8) * 0.09;
             const yWorld = -(ridge + osc1 + osc2) + 0.46;
@@ -232,17 +193,6 @@
             const sx = centerX + xNorm * 2.65 * rowScale;
             const sy = baseY + yWorld * rowScale * 0.64;
             if (sx < -12 || sx > w + 12 || sy < -12 || sy > h + 12) continue;
-
-            // Check if this dot is currently an active emerald beacon
-            let isBeacon = false;
-            beacons.forEach((b, bIdx) => {
-              if (b.r === r && b.c === c && t >= b.born && t < b.born + b.life) {
-                isBeacon = true;
-                beaconCoords[bIdx] = { sx, sy, age: t - b.born, life: b.life };
-              }
-            });
-
-            if (isBeacon) continue; // drawn on top after main pass
 
             const crest = Math.max(0, Math.min(1, (ridge + osc1) * 0.65));
             const alpha = Math.min(0.95, (0.22 + crest * 0.78) * (0.38 + zNorm * 0.62));
@@ -267,57 +217,57 @@
             ctx.fill();
           }
         }
-
-        // Render active glowing emerald buyer-captured dots + sync HUD pills
-        beacons.forEach((b, idx) => {
-          if (t >= b.born + b.life) {
-            const spot = pickGridSpot(idx);
-            b.r = spot.r;
-            b.c = spot.c;
-            b.born = t + 0.35;
-            b.msgIdx = (b.msgIdx + 2) % SIGNAL_TEXTS.length;
-            b.tag.classList.remove('visible');
-          }
-          const info = beaconCoords[idx];
-          if (info && !REDUCED_MOTION) {
-            const p = info.age / info.life;
-            const fade = p < 0.15 ? p / 0.15 : p > 0.82 ? (1 - p) / 0.18 : 1;
-            const pulseR = 6 + ((info.age * 18) % 18);
-
-            // Expanding emerald sonar ring
-            ctx.strokeStyle = `rgba(16, 185, 129, ${(1 - (pulseR - 6) / 18) * 0.75 * fade})`;
-            ctx.lineWidth = 1.6;
-            ctx.beginPath();
-            ctx.arc(info.sx, info.sy, pulseR, 0, Math.PI * 2);
-            ctx.stroke();
-
-            // Glowing green core dot
-            ctx.fillStyle = `rgba(16, 185, 129, ${0.32 * fade})`;
-            ctx.beginPath();
-            ctx.arc(info.sx, info.sy, 8.5, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = `rgba(52, 211, 153, ${fade})`;
-            ctx.beginPath();
-            ctx.arc(info.sx, info.sy, 3.8, 0, Math.PI * 2);
-            ctx.fill();
-
-            if (b.span) b.span.textContent = SIGNAL_TEXTS[b.msgIdx];
-            const clampedX = Math.max(120, Math.min(w - 120, info.sx));
-            const clampedY = Math.max(105, Math.min(h - 90, info.sy));
-            b.tag.style.left = `${clampedX.toFixed(1)}px`;
-            b.tag.style.top = `${clampedY.toFixed(1)}px`;
-            b.tag.classList.toggle('visible', p > 0.08 && p < 0.86);
-          } else {
-            b.tag.classList.remove('visible');
-          }
-        });
-
         if (!REDUCED_MOTION) t += 0.016;
       }
       if (!REDUCED_MOTION) requestAnimationFrame(render);
     }
     render();
+  }
+
+  function initHeroNotifStack() {
+    const stack = document.getElementById('heroNotifStack');
+    if (!stack) return;
+
+    const NOTIFS = [
+      { app: 'Instagram', icon: 'instagram', time: 'now', msg: 'arjun.design commented "Price & link?" on a rival Reel — warmed & DM sent' },
+      { app: 'WhatsApp', icon: 'whatsapp', time: '1m ago', msg: 'Riya K. replied: "Done waiting on them — send me your pricing here"' },
+      { app: 'YouTube', icon: 'youtube', time: '2m ago', msg: 'dev_sam asked for alternatives under rival Shorts — offered yours first' },
+      { app: 'Google Maps', icon: 'googlemaps', time: '3m ago', msg: 'Captured 2★ rival reviewer ("Slow replies") — warm outreach queued' },
+      { app: 'LinkedIn', icon: 'linkedin', time: '4m ago', msg: 'Marcus Chen (Founder) accepted your warm intro & asked for a demo' },
+      { app: 'TikTok', icon: 'tiktok', time: '5m ago', msg: 'Pulled 48 active buyers from viral competitor comment thread' },
+    ];
+
+    let cursor = 0;
+
+    function renderStack() {
+      const visible = [
+        NOTIFS[cursor % NOTIFS.length],
+        NOTIFS[(cursor + 1) % NOTIFS.length],
+        NOTIFS[(cursor + 2) % NOTIFS.length],
+      ];
+      stack.innerHTML = visible.map((n, idx) => `
+        <div class="lg-notif${idx === 1 ? ' depth-1' : idx === 2 ? ' depth-2' : ''}">
+          <div class="lg-notif-icon">
+            <img src="./icons/${n.icon}.svg" alt="">
+          </div>
+          <div class="lg-notif-body">
+            <div class="lg-notif-top">
+              <span class="lg-notif-app">${n.app}</span>
+              <span class="lg-notif-time">${n.time}</span>
+            </div>
+            <div class="lg-notif-msg">${n.msg}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    renderStack();
+    if (!REDUCED_MOTION) {
+      setInterval(() => {
+        cursor = (cursor + 1) % NOTIFS.length;
+        renderStack();
+      }, 3200);
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -351,41 +301,6 @@
     window.addEventListener('resize', () => {
       document.querySelectorAll('.seg-group').forEach(positionSegThumb);
     }, { passive: true });
-  }
-
-  /* ------------------------------------------------------------------------
-     7. Minimal Interactive Mindmap Controller
-     ------------------------------------------------------------------------ */
-  const MINDMAP_CAPTIONS = [
-    'Pulls competitor Reel likers & "price?" commenters → warms them in your Chrome profile → closes sales & builds followers without ads.',
-    'Finds buyers & subscribers commenting on rival YouTube Shorts → engages authentically → routes traffic back to your channel.',
-    'Extracts 1–3★ Google Maps reviews & direct business contacts → flips frustrated rival customers into your warm clients.',
-    'Connects with startup founders & creators on LinkedIn & X → publishes daily offers → exports every lead to CSV forever.',
-  ];
-
-  let mindmapTimer = null;
-
-  window.selectMindmap = (idx, fromUser = true) => {
-    document.querySelectorAll('#mindmapBox [data-mm]').forEach((el) => {
-      el.classList.toggle('active', Number(el.getAttribute('data-mm')) === idx);
-    });
-    const cap = document.getElementById('mindmapCaption');
-    if (cap) cap.textContent = MINDMAP_CAPTIONS[idx] || MINDMAP_CAPTIONS[0];
-    if (fromUser && mindmapTimer) {
-      clearInterval(mindmapTimer);
-      mindmapTimer = null;
-    }
-  };
-
-  function initMindmap() {
-    let cur = 0;
-    window.selectMindmap(0, false);
-    if (!REDUCED_MOTION) {
-      mindmapTimer = setInterval(() => {
-        cur = (cur + 1) % 4;
-        window.selectMindmap(cur, false);
-      }, 4200);
-    }
   }
 
   /* ------------------------------------------------------------------------
@@ -550,65 +465,16 @@
   }
 
   /* ------------------------------------------------------------------------
-     9. Guardrails Playbook YAML + Animated Active Line Jump
-     ------------------------------------------------------------------------ */
-  const YAML_LINES = [
-    '<span class="tok-c"># Stealth AI local playbook — 0 cloud bots, 0 API fees</span>',
-    '<span class="tok-k">browser:</span>',
-    '  <span class="tok-k">engine:</span> <span class="tok-v">local_chrome_profile</span>',
-    '  <span class="tok-k">human_typing_ms:</span> <span class="tok-g">[45, 110]</span>',
-    '  <span class="tok-k">anti_ban_shield:</span> <span class="tok-g">true</span>',
-    '<span class="tok-k">warmup_budget:</span>',
-    '  <span class="tok-k">follow_before_dm:</span> <span class="tok-g">true</span>',
-    '  <span class="tok-k">daily_warm_dms:</span> <span class="tok-v">45</span>',
-    '  <span class="tok-k">delay_between_actions:</span> <span class="tok-v">28s..95s</span>',
-    '<span class="tok-k">organic_growth:</span>',
-    '  <span class="tok-k">auto_publish_feeds:</span> <span class="tok-g">[instagram, linkedin, facebook, x]</span>',
-    '  <span class="tok-k">reply_to_price_comments:</span> <span class="tok-g">auto</span>',
-    '<span class="tok-k">ownership:</span>',
-    '  <span class="tok-k">billing:</span> <span class="tok-v">one_time_license_forever</span>',
-    '  <span class="tok-k">api_token_fees:</span> <span class="tok-g">$0.00</span>',
-    '  <span class="tok-k">storage:</span> <span class="tok-v">sqlite://./leads_database.db</span>',
-  ];
-
-  function renderYamlLines(startLine, endLine) {
-    const box = document.getElementById('yamlCodeLines');
-    if (!box) return;
-    box.innerHTML = YAML_LINES.map((html, idx) => {
-      const ln = idx + 1;
-      const isHl = ln >= startLine && ln <= endLine;
-      return `<div class="code-line${isHl ? ' hl' : ''}"><span class="code-ln">${ln}</span><span>${html}</span></div>`;
-    }).join('');
-  }
-
-  window.selectGuardrail = (idx, btn) => {
-    document.querySelectorAll('.rule-btn').forEach((b) => b.setAttribute('aria-pressed', 'false'));
-    btn.setAttribute('aria-pressed', 'true');
-    const [s, e] = (btn.getAttribute('data-lines') || '2-5').split('-').map(Number);
-    renderYamlLines(s, e);
-  };
-
-  window.copyPlaybookYaml = () => {
-    const plain = document.getElementById('yamlCodeLines')?.innerText || '';
-    navigator.clipboard?.writeText(plain).catch(() => {});
-    const btn = document.getElementById('copyYamlBtn');
-    if (btn) {
-      btn.textContent = 'Copied ✓';
-      setTimeout(() => { btn.textContent = 'Copy code'; }, 1400);
-    }
-  };
-
-  /* ------------------------------------------------------------------------
-     10. Performance Benchmarks (6-Tab Auto-Advancing — Zero Fake Names)
+     10. Why Stealth (6-Tab Performance & Human-Safe Organic Growth)
      ------------------------------------------------------------------------ */
   const CUSTOMERS = [
     {
       name: 'Zero API Burn',
       kpi: '$0.00',
       label: 'ongoing Claude or API token cost',
-      sub: 'One-time fee · Runs 100% locally',
-      quote: 'Cloud AI agents charge you for every prompt, lookup, and lead forever. Stealth runs directly on your machine — unlimited executions after a single one-time payment.',
-      author: 'Local Execution',
+      sub: 'One-time fee · Runs 100% on your machine',
+      quote: 'Cloud AI agents charge you for every prompt, lookup, and lead forever. Stealth executes locally — unlimited sales & growth runs after a single license.',
+      author: 'Zero Token Tax',
       role: 'No per-token billing, ever',
       svg: '<polygon points="12,3 21,20 3,20" fill="none" stroke="currentColor" stroke-width="2"/>',
     },
@@ -617,37 +483,37 @@
       kpi: '∞',
       label: 'leads, reviews & CSV exports',
       sub: 'Zero credit caps or seat lock-in',
-      quote: 'Monthly scrapers cut you off at 1,000 credits and charge extra per seat. Stealth extracts, stores, and exports every buyer locally with zero caps.',
+      quote: 'Monthly scrapers cut you off at 1,000 credits and lock your data. Stealth extracts, stores, and exports every contact locally with zero limits.',
       author: 'Uncapped Output',
-      role: 'Full SQLite + 1-click Excel export',
+      role: 'Full local database + 1-click Excel export',
       svg: '<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2"/>',
     },
     {
-      name: 'Chrome Native',
+      name: 'Human Pacing',
       kpi: '100%',
-      label: 'human-speed browser execution',
-      sub: 'No headless cloud bots or flagged proxies',
-      quote: 'Runs inside your genuine signed-in Chrome profile with randomized scrolling, human typing intervals, and natural warm-up delays.',
-      author: 'Account Protection',
-      role: 'Zero datacenter bot signatures',
+      label: 'human-safe pacing built in',
+      sub: 'Zero risky cloud bots or datacenter IPs',
+      quote: 'Views stories, follows cleanly, and types with natural human delays inside your signed-in browser — keeping every personal, creator, or company account safe.',
+      author: 'Real Browser Pacing',
+      role: 'Built-in daily safety budgets',
       svg: '<rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8 12 3 3 5-6" fill="none" stroke="currentColor" stroke-width="2"/>',
     },
     {
       name: 'Real Growth',
       kpi: '24/7',
-      label: 'compounding organic reach',
-      sub: 'Auto-warms buyers & posts across feeds',
-      quote: 'Other tools blast cold templates that burn accounts and leave zero audience behind. Stealth engages real buyers and publishes daily offers so your own channels grow.',
+      label: 'real organic growth across feeds',
+      sub: 'Compounds reach, subscribers & inbound sales',
+      quote: 'Cold-spam bots burn accounts and leave zero audience behind. Stealth warms active buyers and publishes daily offers across IG, LinkedIn, FB & X so your brand actually grows.',
       author: 'Compounding Engine',
-      role: 'Instagram · LinkedIn · Facebook · X',
+      role: 'Works for freelancers, channels & companies',
       svg: '<path d="M12 3 20 9v10l-8 3-8-3V9l8-6Z" fill="none" stroke="currentColor" stroke-width="2"/>',
     },
     {
-      name: 'High Intent',
+      name: 'Buyer Intent',
       kpi: '2–3x',
-      label: 'faster close from rival comments & reviews',
-      sub: 'Targets active buyers already asking for prices',
-      quote: 'Pulls people commenting "price?" on competitor Reels and leaving 1–3★ reviews on Maps — reaching ready buyers before anyone else.',
+      label: 'faster close from comments & reviews',
+      sub: 'Reaches people already asking rivals to buy',
+      quote: 'Captures Reel "price?" commenters, YouTube viewers asking for tools, and 1–3★ Google Maps reviewers — converting ready demand before anyone else.',
       author: 'Live Buyer Capture',
       role: 'Zero stale static databases',
       svg: '<path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 14" stroke="currentColor" stroke-width="1.8"/>',
@@ -657,7 +523,7 @@
       kpi: '1×',
       label: 'hardware-locked lifetime license',
       sub: 'Zero recurring SaaS renewals',
-      quote: 'Cancel a monthly SaaS tool and you lose everything. Pay once for Stealth and your software, workflows, and entire buyer database stay yours permanently.',
+      quote: 'Cancel a monthly subscription and you lose everything. Pay once for Stealth and your software, workflows, and entire buyer list stay yours permanently.',
       author: 'Permanent Ownership',
       role: 'Mac & Windows desktop app',
       svg: '<circle cx="9" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/>',
@@ -997,10 +863,9 @@
     initNavbar();
     initScrollReveals();
     initHeroWave();
+    initHeroNotifStack();
     initSegmentedGroups();
-    initMindmap();
     initMarquee();
-    renderYamlLines(2, 5);
     initCustomers();
     window.renderFaq();
     initCtaDome();

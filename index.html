@@ -26,16 +26,13 @@
   <!-- FIXED COMPACT-ON-SCROLL NAVBAR -->
   <nav class="ok-h26-nav" id="mainNav" aria-label="Primary navigation">
     <a class="ok-h26-logo" href="#top" aria-label="Stealth AI home">
-      <span class="ok-h26-logo-badge">
-        <img src="./stealth-logo.png" alt="Stealth AI" class="ok-h26-logomark">
-      </span>
+      <img src="./stealth-logo.png" alt="Stealth AI" class="ok-h26-logomark">
       <span class="ok-h26-wordmark">stealth</span>
     </a>
 
     <div class="ok-h26-nav-menu">
-      <a class="ok-h26-nav-pill" href="#lead-surface">Chrome Engine</a>
       <a class="ok-h26-nav-pill" href="#integrations">Channels</a>
-      <a class="ok-h26-nav-pill" href="#customers">Performance</a>
+      <a class="ok-h26-nav-pill" href="#customers">Why Stealth</a>
       <a class="ok-h26-nav-pill" href="#pricing">Pricing</a>
       <a class="ok-h26-nav-pill" href="#faq">FAQ</a>
     </div>
@@ -79,9 +76,8 @@
   </nav>
 
   <div class="mobile-drawer" id="mobileDrawer">
-    <a href="#lead-surface" onclick="closeMobileDrawer()">Chrome Engine</a>
     <a href="#integrations" onclick="closeMobileDrawer()">Channels</a>
-    <a href="#customers" onclick="closeMobileDrawer()">Performance</a>
+    <a href="#customers" onclick="closeMobileDrawer()">Why Stealth</a>
     <a href="#pricing" onclick="closeMobileDrawer()">Pricing</a>
     <a href="#faq" onclick="closeMobileDrawer()">FAQ</a>
     <div style="display:flex; gap:10px; margin-top:8px;">
@@ -95,9 +91,9 @@
     <section class="ok-h26-hero" id="top" aria-label="Stealth AI Hero">
       <div class="ok-h26-hero-media" aria-hidden="true">
         <canvas id="heroWaveCanvas"></canvas>
-        <div class="hero-signals-layer" id="heroSignalsLayer"></div>
         <div class="ok-h26-hero-media__gradient"></div>
       </div>
+      <div class="hero-lg-stack" id="heroNotifStack" aria-hidden="true"></div>
       <div class="ok-h26-hero-rails" aria-hidden="true"></div>
 
       <div class="ok-h26-hero-inner">
@@ -115,7 +111,7 @@
               Pay Once.<br><em>Outgrow Everyone.</em>
             </h1>
             <p class="hero-reveal hero-reveal-d3" id="heroSubline">
-              Whether you're a freelancer, YouTube channel, creator, startup, or company — pull active buyers and viewers from competitors, warm them in Chrome, and compound sales &amp; viral growth 24/7 with zero API fees.
+              Freelancer, YouTube channel, startup, or company — pull active buyers and viewers straight from your competitors, turn them into sales, and grow organically 24/7 with zero API fees.
             </p>
           </div>
 
@@ -149,7 +145,7 @@
 
           <div class="hero-sub-note hero-reveal hero-reveal-d4">
             <span class="dot"></span>
-            <span>Runs locally on Mac &amp; Windows &middot; Unlimited leads &middot; No monthly API burn</span>
+            <span>Mac &amp; Windows &middot; Unlimited leads &middot; Zero monthly API fees</span>
           </div>
         </div>
       </div>
@@ -157,119 +153,7 @@
 
     <div class="dot-spacer"><div class="dot-spacer-inner"><div class="dot-spacer-fill"></div></div></div>
 
-    <!-- 2. MINIMAL INTERACTIVE MINDMAP (#lead-surface) -->
-    <section id="lead-surface" class="rail-section section-rise">
-      <div class="rail-wrap">
-        <div class="rail-inner">
-          <div class="sec-center-head">
-            <h2 class="sec-h2">Turn any competitor's audience into your sales &amp; growth.</h2>
-            <p class="sec-lead">
-              For freelancers, YouTube creators, startups, and companies. One local flow that captures active buyers and grows your channels daily — zero API burn.
-            </p>
-          </div>
-
-          <div class="mindmap-stage">
-            <div class="mindmap-canvas-box" id="mindmapBox">
-              <svg class="mindmap-svg" viewBox="0 0 1000 360" preserveAspectRatio="none" aria-hidden="true">
-                <!-- Left -> Center -->
-                <path class="mindmap-path active" data-mm="0" d="M 330 45 C 405 45, 415 180, 458 180" />
-                <path class="mindmap-path" data-mm="1" d="M 330 135 C 405 135, 415 180, 458 180" />
-                <path class="mindmap-path" data-mm="2" d="M 330 225 C 405 225, 415 180, 458 180" />
-                <path class="mindmap-path" data-mm="3" d="M 330 315 C 405 315, 415 180, 458 180" />
-                <!-- Pulses Left -> Center -->
-                <path class="swarm-path-pulse" stroke="var(--accent-bright)" style="--hop:0" pathLength="1" d="M 330 45 C 405 45, 415 180, 458 180" />
-                <path class="swarm-path-pulse" stroke="var(--accent-bright)" style="--hop:1" pathLength="1" d="M 330 135 C 405 135, 415 180, 458 180" />
-                <path class="swarm-path-pulse" stroke="var(--accent-bright)" style="--hop:2" pathLength="1" d="M 330 225 C 405 225, 415 180, 458 180" />
-                <path class="swarm-path-pulse" stroke="var(--accent-bright)" style="--hop:3" pathLength="1" d="M 330 315 C 405 315, 415 180, 458 180" />
-
-                <!-- Center -> Right -->
-                <path class="mindmap-path active" data-mm="0" d="M 542 180 C 585 180, 595 45, 670 45" />
-                <path class="mindmap-path" data-mm="1" d="M 542 180 C 585 180, 595 135, 670 135" />
-                <path class="mindmap-path" data-mm="2" d="M 542 180 C 585 180, 595 225, 670 225" />
-                <path class="mindmap-path" data-mm="3" d="M 542 180 C 585 180, 595 315, 670 315" />
-                <!-- Pulses Center -> Right -->
-                <path class="swarm-path-pulse" stroke="var(--emerald-bright)" style="--hop:0.5" pathLength="1" d="M 542 180 C 585 180, 595 45, 670 45" />
-                <path class="swarm-path-pulse" stroke="var(--emerald-bright)" style="--hop:1.5" pathLength="1" d="M 542 180 C 585 180, 595 135, 670 135" />
-                <path class="swarm-path-pulse" stroke="var(--emerald-bright)" style="--hop:2.5" pathLength="1" d="M 542 180 C 585 180, 595 225, 670 225" />
-                <path class="swarm-path-pulse" stroke="var(--emerald-bright)" style="--hop:3.5" pathLength="1" d="M 542 180 C 585 180, 595 315, 670 315" />
-              </svg>
-
-              <!-- Left: Sources -->
-              <div class="mindmap-col">
-                <button type="button" class="mm-node active" data-mm="0" onclick="selectMindmap(0)">
-                  <span class="mm-node-title">Instagram &amp; Reels</span>
-                  <span class="mm-node-meta">LIKERS + COMMENTS</span>
-                </button>
-                <button type="button" class="mm-node" data-mm="1" onclick="selectMindmap(1)">
-                  <span class="mm-node-title">YouTube &amp; Shorts</span>
-                  <span class="mm-node-meta">VIEWER INTENT</span>
-                </button>
-                <button type="button" class="mm-node" data-mm="2" onclick="selectMindmap(2)">
-                  <span class="mm-node-title">Google Maps &amp; Reviews</span>
-                  <span class="mm-node-meta">1–3★ GAPS</span>
-                </button>
-                <button type="button" class="mm-node" data-mm="3" onclick="selectMindmap(3)">
-                  <span class="mm-node-title">LinkedIn &amp; X</span>
-                  <span class="mm-node-meta">B2B + CREATORS</span>
-                </button>
-              </div>
-
-              <!-- Center: Stealth Core -->
-              <div class="mm-hub">
-                <div class="mm-hub-core">
-                  <img src="./stealth-logo.png" alt="Stealth AI">
-                </div>
-                <span class="mm-hub-label">Local Chrome · $0 API</span>
-              </div>
-
-              <!-- Right: Outcomes -->
-              <div class="mindmap-col">
-                <button type="button" class="mm-node outcome active" data-mm="0" onclick="selectMindmap(0)">
-                  <span class="mm-node-title">Warm Buyers In Chrome</span>
-                  <span class="mm-node-meta">HUMAN PACED</span>
-                </button>
-                <button type="button" class="mm-node outcome" data-mm="1" onclick="selectMindmap(1)">
-                  <span class="mm-node-title">Grow Subscribers &amp; Reach</span>
-                  <span class="mm-node-meta">VIRAL LOOP</span>
-                </button>
-                <button type="button" class="mm-node outcome" data-mm="2" onclick="selectMindmap(2)">
-                  <span class="mm-node-title">Flip Unhappy Rival Clients</span>
-                  <span class="mm-node-meta">CONTEXT DM</span>
-                </button>
-                <button type="button" class="mm-node outcome" data-mm="3" onclick="selectMindmap(3)">
-                  <span class="mm-node-title">Daily Feeds &amp; CSV Export</span>
-                  <span class="mm-node-meta">OWNED FOREVER</span>
-                </button>
-              </div>
-            </div>
-
-            <p class="mindmap-caption" id="mindmapCaption">
-              Pulls competitor Reel likers &amp; "price?" commenters &rarr; warms them in your Chrome profile &rarr; closes sales &amp; builds followers without ads.
-            </p>
-          </div>
-
-          <div class="cmd-footer-bar">
-            <span style="font-size:0.95rem; color:var(--ink-body);">Click any channel to trace the flow — zero cloud proxies, zero monthly token bills.</span>
-            <button type="button" class="button05 button05--primary" onclick="openLicenseModal('quote')">
-              <span class="button05_bg"></span>
-              <span data-text="Get Lifetime Key" class="button05_inner">
-                <span class="button05_text">Get Lifetime Key</span>
-                <span class="button05_icon-wrap" aria-hidden="true">
-                  <span class="button05_icon" style="--index-parent:3"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
-                  <span class="button05_icon" style="--index-parent:2"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
-                  <span class="button05_icon" style="--index-parent:1"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
-                  <span class="button05_icon" style="--index-parent:0"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
-                </span>
-              </span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="dot-spacer"><div class="dot-spacer-inner"><div class="dot-spacer-fill"></div></div></div>
-
-    <!-- 5. INTEGRATIONS / CHANNELS (LIQUID-GLASS PILL BLOB OVER 3-ROW SOCIAL & LEAD APP MARQUEE) -->
+    <!-- 2. CHANNELS & LEAD APPS (LIQUID-GLASS PILL BLOB OVER 3-ROW REAL LOGOS MARQUEE) -->
     <section id="integrations" class="rail-section section-rise">
       <div class="rail-wrap">
         <div class="rail-inner">
@@ -315,7 +199,7 @@
 
           <div class="cust-tablist" role="tablist" aria-label="Performance benchmarks" id="custTablist"></div>
 
-          <div class="cust-panel" id="custPanel" style="border-bottom: 1px solid var(--line);">
+          <div class="cust-panel" id="custPanel">
             <div class="cust-metric-col">
               <span class="mono" id="custIndex" style="font-size:11.5px; color:var(--ink-muted);">01 | 06</span>
               <div class="cust-kpi tnum" id="custKpi">$0.00</div>
@@ -324,66 +208,10 @@
             </div>
             <div class="cust-quote-col">
               <blockquote class="cust-quote" id="custQuote">
-                Cloud AI agents bill you for every token, every lookup, and every prompt forever. Stealth executes directly on your hardware — infinite runs after a single license key.
+                Cloud AI agents bill you for every token, every lookup, and every prompt forever. Stealth runs directly on your machine — infinite runs after a single license.
               </blockquote>
               <div style="font-weight:600; color:var(--ink);" id="custAuthor">Zero Token Tax</div>
               <div style="font-size:0.86rem; color:var(--ink-muted);" id="custRole">Pay once · Own the engine permanently</div>
-            </div>
-          </div>
-
-          <!-- Merged Human-Safe Pacing & Playbook Rules -->
-          <div style="padding: 40px var(--pad) 16px; border-bottom: 1px solid var(--line);">
-            <h3 style="font-size:clamp(1.45rem, 2.4vw, 2rem); font-weight:500; letter-spacing:-0.02em; color:var(--ink);">Real organic growth, with human-safe pacing built in</h3>
-          </div>
-
-          <div class="guardrails-grid">
-            <ol class="guardrails-rules">
-              <li>
-                <button type="button" class="rule-btn" aria-pressed="true" data-lines="2-5" onclick="selectGuardrail(0, this)">
-                  <span class="rule-num">01</span>
-                  <span>
-                    <span class="rule-title">Runs inside your own Chrome — never risky cloud bots</span>
-                    <span class="rule-desc">No headless datacenter IPs or flagged API wrappers. Stealth uses your real signed-in Chrome profile with natural scroll &amp; typing rhythm.</span>
-                  </span>
-                </button>
-              </li>
-              <li>
-                <button type="button" class="rule-btn" aria-pressed="false" data-lines="6-9" onclick="selectGuardrail(1, this)">
-                  <span class="rule-num">02</span>
-                  <span>
-                    <span class="rule-title">Warms prospects quietly within a daily budget</span>
-                    <span class="rule-desc">Views stories, follows cleanly, and spaces out DMs with human delays so buyers notice you naturally before any pitch lands.</span>
-                  </span>
-                </button>
-              </li>
-              <li>
-                <button type="button" class="rule-btn" aria-pressed="false" data-lines="10-12" onclick="selectGuardrail(2, this)">
-                  <span class="rule-num">03</span>
-                  <span>
-                    <span class="rule-title">Compounds your own feeds every single day</span>
-                    <span class="rule-desc">Unlike tools with zero growth where you just spam strangers, Stealth publishes proof posts &amp; offers across IG, LinkedIn, FB &amp; X.</span>
-                  </span>
-                </button>
-              </li>
-              <li>
-                <button type="button" class="rule-btn" aria-pressed="false" data-lines="13-16" onclick="selectGuardrail(3, this)">
-                  <span class="rule-num">04</span>
-                  <span>
-                    <span class="rule-title">One-time hardware key &amp; 100% local CSV ownership</span>
-                    <span class="rule-desc">Every lead, phone number, email, and review stays in your local SQLite &amp; Excel exports — never resold or locked behind monthly renewals.</span>
-                  </span>
-                </button>
-              </li>
-            </ol>
-
-            <div class="guardrails-code-col">
-              <div class="code-frame">
-                <div class="code-head">
-                  <span>stealth.playbook.yaml</span>
-                  <button type="button" class="copy-code-btn" id="copyYamlBtn" onclick="copyPlaybookYaml()">Copy code</button>
-                </div>
-                <div class="code-pre-wrap" id="yamlCodeLines"></div>
-              </div>
             </div>
           </div>
         </div>
@@ -660,13 +488,12 @@
             </a>
           </div>
           <div class="footer-col">
-            <h3>Engine</h3>
+            <h3>Stealth</h3>
             <ul>
-              <li><a href="#lead-surface">Execution Engine</a></li>
               <li><a href="#integrations">24 Social &amp; Lead Apps</a></li>
-              <li><a href="#guardrails">Chrome Guardrails</a></li>
-              <li><a href="#customers">Benchmarks</a></li>
+              <li><a href="#customers">Why Stealth</a></li>
               <li><a href="#pricing">Pay Once Pricing</a></li>
+              <li><a href="#faq">FAQ</a></li>
             </ul>
           </div>
           <div class="footer-col">
