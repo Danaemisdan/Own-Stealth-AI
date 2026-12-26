@@ -271,6 +271,307 @@
   }
 
   /* ------------------------------------------------------------------------
+     4B. 5-Step Process Stepper + Liquid Pill Ruler + Self-Drawing Line Art
+     ------------------------------------------------------------------------ */
+  const PROCESS_STEPS = [
+    {
+      num: '01',
+      label: 'Target',
+      kicker: 'AUDIENCE CAPTURE',
+      badge: 'STEP 01 // COMPETITOR TARGETING',
+      title: 'Drop any competitor handle, reel, or niche.',
+      desc: 'Point Stealth at competing YouTube channels, Instagram pages, Google Maps listings, or LinkedIn threads — zero cloud API keys or manual spreadsheets.',
+      highlights: ['IG & TikTok rivals', 'YouTube & Shorts', 'Google Maps 1–3★ gaps'],
+      svg: `
+        <svg class="ps-lineart-svg" viewBox="0 0 380 220" aria-hidden="true">
+          <circle class="ps-draw ps-draw--dim" pathLength="100" style="--d:0" cx="190" cy="110" r="82" />
+          <circle class="ps-draw ps-draw--dim" pathLength="100" style="--d:1" cx="190" cy="110" r="54" />
+          <circle class="ps-draw ps-draw--accent" pathLength="100" style="--d:2" cx="190" cy="110" r="24" />
+          <line class="ps-draw ps-draw--dim" pathLength="100" style="--d:1" x1="88" y1="110" x2="292" y2="110" />
+          <line class="ps-draw ps-draw--dim" pathLength="100" style="--d:1" x1="190" y1="14" x2="190" y2="206" />
+          <rect class="ps-draw" pathLength="100" style="--d:3" x="24" y="34" width="92" height="38" rx="8" />
+          <line class="ps-draw ps-draw--accent" pathLength="100" style="--d:4" x1="116" y1="53" x2="168" y2="92" />
+          <rect class="ps-draw" pathLength="100" style="--d:3" x="264" y="34" width="92" height="38" rx="8" />
+          <line class="ps-draw ps-draw--accent" pathLength="100" style="--d:4" x1="264" y1="53" x2="212" y2="92" />
+          <rect class="ps-draw ps-draw--emerald" pathLength="100" style="--d:4" x="24" y="148" width="92" height="38" rx="8" />
+          <line class="ps-draw ps-draw--emerald" pathLength="100" style="--d:5" x1="116" y1="167" x2="168" y2="128" />
+          <circle class="ps-draw ps-draw--emerald" pathLength="100" style="--d:5" cx="190" cy="110" r="6" />
+          <text class="ps-art-text ps-draw-fill" style="--d:3" x="36" y="57">@RIVAL_IG</text>
+          <text class="ps-art-text ps-draw-fill" style="--d:3" x="276" y="57">YT_CHANNEL</text>
+          <text class="ps-art-text ps-draw-fill" style="--d:4" x="36" y="171">MAPS_REVIEWS</text>
+        </svg>
+      `,
+    },
+    {
+      num: '02',
+      label: 'Extract',
+      kicker: 'INTENT HARVEST',
+      badge: 'STEP 02 // LIVE INTENT FILTER',
+      title: 'Pull active buyers before anyone else replies.',
+      desc: 'Capture prospects commenting "price?", liking competitor Reels, posting 1–3★ rival reviews, or subscribing right now into your structured local table.',
+      highlights: ['"Price?" commenters', 'Liker & follower feeds', '1-click local CSV'],
+      svg: `
+        <svg class="ps-lineart-svg" viewBox="0 0 380 220" aria-hidden="true">
+          <rect class="ps-draw" pathLength="100" style="--d:0" x="44" y="22" width="84" height="30" rx="6" />
+          <rect class="ps-draw ps-draw--accent" pathLength="100" style="--d:1" x="148" y="22" width="84" height="30" rx="6" />
+          <rect class="ps-draw ps-draw--emerald" pathLength="100" style="--d:1" x="252" y="22" width="84" height="30" rx="6" />
+          <path class="ps-draw" pathLength="100" style="--d:2" d="M 76 66 L 304 66 L 216 124 L 216 146 L 164 146 L 164 124 Z" />
+          <line class="ps-draw ps-draw--accent" pathLength="100" style="--d:3" x1="190" y1="146" x2="190" y2="164" />
+          <rect class="ps-draw ps-draw--emerald" pathLength="100" style="--d:4" x="88" y="164" width="204" height="40" rx="8" />
+          <line class="ps-draw ps-draw--dim" pathLength="100" style="--d:5" x1="104" y1="184" x2="196" y2="184" />
+          <line class="ps-draw ps-draw--emerald" pathLength="100" style="--d:5" x1="214" y1="184" x2="274" y2="184" />
+          <text class="ps-art-text ps-draw-fill" style="--d:1" x="62" y="40">"PRICE?"</text>
+          <text class="ps-art-text ps-draw-fill" style="--d:1" x="166" y="40">1-3★ GAP</text>
+          <text class="ps-art-text ps-draw-fill" style="--d:2" x="266" y="40">REEL LIKES</text>
+        </svg>
+      `,
+    },
+    {
+      num: '03',
+      label: 'Warm',
+      kicker: 'CHROME WARMING',
+      badge: 'STEP 03 // HUMAN-PACED SESSION',
+      title: 'Engage at human speed inside your real Chrome.',
+      desc: 'No datacenter bots or flagged proxy farms. Stealth visits profiles, watches stories, likes, and replies straight inside your logged-in Chrome browser.',
+      highlights: ['Real Chrome profile', 'Randomized delays', 'Zero cloud proxies'],
+      svg: `
+        <svg class="ps-lineart-svg" viewBox="0 0 380 220" aria-hidden="true">
+          <rect class="ps-draw" pathLength="100" style="--d:0" x="42" y="24" width="296" height="172" rx="12" />
+          <line class="ps-draw ps-draw--dim" pathLength="100" style="--d:1" x1="42" y1="54" x2="338" y2="54" />
+          <circle class="ps-draw ps-draw--accent" pathLength="100" style="--d:1" cx="62" cy="39" r="4" />
+          <circle class="ps-draw ps-draw--dim" pathLength="100" style="--d:1" cx="76" cy="39" r="4" />
+          <circle class="ps-draw ps-draw--emerald" pathLength="100" style="--d:1" cx="90" cy="39" r="4" />
+          <path class="ps-draw ps-draw--accent" pathLength="100" style="--d:2" d="M 68 126 C 98 76, 130 168, 162 118 C 194 68, 224 166, 256 112 C 282 72, 304 128, 314 116" />
+          <circle class="ps-draw ps-draw--emerald" pathLength="100" style="--d:4" cx="162" cy="118" r="7" />
+          <circle class="ps-draw ps-draw--emerald" pathLength="100" style="--d:5" cx="256" cy="112" r="7" />
+          <line class="ps-draw ps-draw--dim" pathLength="100" style="--d:4" x1="72" y1="170" x2="308" y2="170" />
+          <text class="ps-art-text ps-draw-fill" style="--d:3" x="114" y="42">CHROME // LOGGED-IN PROFILE</text>
+          <text class="ps-art-text ps-draw-fill" style="--d:4" x="72" y="186">HUMAN CADENCE: RANDOM 18–47s</text>
+        </svg>
+      `,
+    },
+    {
+      num: '04',
+      label: 'Close',
+      kicker: 'REVENUE ENGINE',
+      badge: 'STEP 04 // CONTEXT DM & HANDOFF',
+      title: 'Turn warm attention into booked sales & growth.',
+      desc: 'Send context-rich DMs, WhatsApp handoffs, and creator collaborations triggered by what the prospect actually did — built for freelancers, startups, and teams.',
+      highlights: ['Context DMs & replies', 'WhatsApp & CRM push', 'Zero cold blast feel'],
+      svg: `
+        <svg class="ps-lineart-svg" viewBox="0 0 380 220" aria-hidden="true">
+          <rect class="ps-draw" pathLength="100" style="--d:0" x="46" y="34" width="166" height="58" rx="12" />
+          <path class="ps-draw" pathLength="100" style="--d:1" d="M 68 92 L 60 110 L 88 92" />
+          <line class="ps-draw ps-draw--dim" pathLength="100" style="--d:2" x1="66" y1="56" x2="188" y2="56" />
+          <line class="ps-draw ps-draw--accent" pathLength="100" style="--d:2" x1="66" y1="72" x2="150" y2="72" />
+          <rect class="ps-draw ps-draw--emerald" pathLength="100" style="--d:3" x="168" y="108" width="166" height="64" rx="12" />
+          <path class="ps-draw ps-draw--emerald" pathLength="100" style="--d:4" d="M 304 172 L 314 190 L 284 172" />
+          <circle class="ps-draw ps-draw--emerald" pathLength="100" style="--d:5" cx="298" cy="140" r="14" />
+          <polyline class="ps-draw ps-draw--emerald" pathLength="100" style="--d:5" points="291,140 296,145 306,135" />
+          <line class="ps-draw ps-draw--dim" pathLength="100" style="--d:4" x1="186" y1="132" x2="270" y2="132" />
+          <line class="ps-draw ps-draw--dim" pathLength="100" style="--d:4" x1="186" y1="148" x2="254" y2="148" />
+          <text class="ps-art-text ps-draw-fill" style="--d:4" x="186" y="198">CONVERTED // WARM BUYER</text>
+        </svg>
+      `,
+    },
+    {
+      num: '05',
+      label: 'Compound',
+      kicker: 'ZERO-FEE SCALE',
+      badge: 'STEP 05 // OWN FOREVER ($0 API)',
+      title: 'Auto-publish daily. Pay once. Own forever.',
+      desc: 'No Claude token bill creeping up every month. No artificial lead limits. Publish daily, export unlimited leads, and compound your channel or revenue permanently.',
+      highlights: ['$0 monthly API tax', 'Daily content loop', 'Unlimited lifetime exports'],
+      svg: `
+        <svg class="ps-lineart-svg" viewBox="0 0 380 220" aria-hidden="true">
+          <line class="ps-draw ps-draw--dim" pathLength="100" style="--d:0" x1="48" y1="182" x2="336" y2="182" />
+          <line class="ps-draw ps-draw--dim" pathLength="100" style="--d:0" x1="48" y1="30" x2="48" y2="182" />
+          <rect class="ps-draw ps-draw--dim" pathLength="100" style="--d:1" x="72" y="148" width="36" height="34" rx="4" />
+          <rect class="ps-draw ps-draw--dim" pathLength="100" style="--d:2" x="126" y="122" width="36" height="60" rx="4" />
+          <rect class="ps-draw ps-draw--accent" pathLength="100" style="--d:3" x="180" y="92" width="36" height="90" rx="4" />
+          <rect class="ps-draw ps-draw--emerald" pathLength="100" style="--d:4" x="234" y="60" width="36" height="122" rx="4" />
+          <rect class="ps-draw ps-draw--emerald" pathLength="100" style="--d:5" x="288" y="34" width="36" height="148" rx="4" />
+          <path class="ps-draw ps-draw--accent" pathLength="100" style="--d:4" d="M 76 138 Q 178 112 308 32" />
+          <polyline class="ps-draw ps-draw--accent" pathLength="100" style="--d:5" points="294,30 308,32 306,46" />
+          <text class="ps-art-text ps-draw-fill" style="--d:5" x="62" y="202">STEALTH: ONE-TIME // OUTPUT COMPOUNDS FOREVER</text>
+        </svg>
+      `,
+    },
+  ];
+
+  function initProcessStepper() {
+    const outer = document.getElementById('process');
+    const rulerSurface = document.getElementById('psRulerSurface');
+    const ticksHost = document.getElementById('psRulerTicks');
+    const stepsRow = document.getElementById('psStepsRow');
+    const liquidPill = document.getElementById('psLiquidPill');
+    const liquidNeck = document.getElementById('psLiquidNeck');
+    const copyCol = document.getElementById('psCopyCol');
+    const counterEl = document.getElementById('psCounter');
+    const kickerEl = document.getElementById('psKicker');
+    const titleEl = document.getElementById('psStepTitle');
+    const descEl = document.getElementById('psStepDesc');
+    const listEl = document.getElementById('psHighlights');
+    const badgeEl = document.getElementById('psArtBadge');
+    const artCanvas = document.getElementById('psArtCanvas');
+    const prevBtn = document.getElementById('psPrevBtn');
+    const nextBtn = document.getElementById('psNextBtn');
+    if (!outer || !stepsRow || !ticksHost || !artCanvas) return;
+
+    const TICK_COUNT = 49; // indices 0, 12, 24, 36, 48 align with the 5 steps
+    ticksHost.innerHTML = Array.from({ length: TICK_COUNT }, (_, i) => {
+      const major = i % 12 === 0 ? ' major' : '';
+      return `<span class="ps-tick${major}" data-ti="${i}"></span>`;
+    }).join('');
+    const tickEls = Array.from(ticksHost.querySelectorAll('.ps-tick'));
+
+    stepsRow.innerHTML = PROCESS_STEPS.map((s, idx) => `
+      <button type="button" class="ps-step-btn" role="tab" aria-selected="${idx === 0}" data-step="${idx}">
+        <span class="ps-step-orb">${s.num}</span>
+        <span class="ps-step-label">${s.label}</span>
+      </button>
+    `).join('');
+    const stepBtns = Array.from(stepsRow.querySelectorAll('.ps-step-btn'));
+
+    let activeIdx = 0;
+    let lastPillX = null;
+    let neckTimer = null;
+    let manualLockUntil = 0;
+
+    function updateTicks(idx) {
+      const anchor = idx * 12;
+      tickEls.forEach((el, ti) => {
+        const dist = Math.abs(ti - anchor);
+        const swell = Math.max(0, 1 - dist / 7);
+        el.style.transform = `scaleY(${(1 + swell * 1.18).toFixed(2)})`;
+        el.classList.toggle('hot', dist <= 3);
+      });
+    }
+
+    function positionLiquidPill(idx, animateNeck) {
+      const btn = stepBtns[idx];
+      const orb = btn?.querySelector('.ps-step-orb');
+      if (!orb || !rulerSurface || !liquidPill) return;
+      const surfRect = rulerSurface.getBoundingClientRect();
+      const orbRect = orb.getBoundingClientRect();
+      if (!surfRect.width) return;
+
+      const targetX = orbRect.left - surfRect.left + orbRect.width / 2;
+      liquidPill.style.left = `${targetX.toFixed(1)}px`;
+
+      if (liquidNeck) {
+        if (animateNeck && lastPillX !== null && Math.abs(targetX - lastPillX) > 4 && !REDUCED_MOTION) {
+          const midX = (targetX + lastPillX) / 2;
+          const span = Math.min(180, Math.abs(targetX - lastPillX) * 0.52 + 46);
+          liquidNeck.style.left = `${midX.toFixed(1)}px`;
+          liquidNeck.style.width = `${span.toFixed(1)}px`;
+          if (neckTimer) clearTimeout(neckTimer);
+          neckTimer = setTimeout(() => {
+            liquidNeck.style.left = `${targetX.toFixed(1)}px`;
+            liquidNeck.style.width = '50px';
+          }, 150);
+        } else {
+          liquidNeck.style.left = `${targetX.toFixed(1)}px`;
+          liquidNeck.style.width = '50px';
+        }
+      }
+      lastPillX = targetX;
+    }
+
+    function applyStep(idx, options = {}) {
+      const clamped = Math.max(0, Math.min(PROCESS_STEPS.length - 1, idx));
+      if (clamped === activeIdx && !options.force) return;
+      activeIdx = clamped;
+      const s = PROCESS_STEPS[clamped];
+
+      stepBtns.forEach((b, i) => {
+        b.setAttribute('aria-selected', i === clamped ? 'true' : 'false');
+        b.classList.toggle('passed', i < clamped);
+      });
+
+      if (copyCol && !options.skipAnim) {
+        copyCol.classList.remove('ps-swap');
+        void copyCol.offsetWidth;
+        copyCol.classList.add('ps-swap');
+      }
+
+      if (counterEl) counterEl.textContent = `${s.num} / 05`;
+      if (kickerEl) kickerEl.textContent = s.kicker;
+      if (titleEl) titleEl.textContent = s.title;
+      if (descEl) descEl.textContent = s.desc;
+      if (listEl) listEl.innerHTML = s.highlights.map((h) => `<li>${h}</li>`).join('');
+      if (badgeEl) badgeEl.textContent = s.badge;
+      artCanvas.innerHTML = s.svg;
+
+      if (prevBtn) prevBtn.disabled = clamped === 0;
+      if (nextBtn) {
+        const span = nextBtn.querySelector('span');
+        if (span) span.textContent = clamped === PROCESS_STEPS.length - 1 ? 'Start Free' : 'Next Step';
+      }
+
+      updateTicks(clamped);
+      positionLiquidPill(clamped, !options.skipAnim);
+    }
+
+    function jumpToStep(idx) {
+      manualLockUntil = performance.now() + 850;
+      applyStep(idx);
+      if (window.innerWidth >= 960) {
+        const scrollable = outer.offsetHeight - window.innerHeight;
+        if (scrollable > 120) {
+          const topStart = window.scrollY + outer.getBoundingClientRect().top - 64;
+          const frac = idx / (PROCESS_STEPS.length - 1);
+          window.scrollTo({
+            top: Math.max(0, topStart + scrollable * frac * 0.92),
+            behavior: REDUCED_MOTION ? 'auto' : 'smooth',
+          });
+        }
+      }
+    }
+
+    stepBtns.forEach((btn) => {
+      btn.addEventListener('click', () => jumpToStep(Number(btn.getAttribute('data-step'))));
+    });
+
+    prevBtn?.addEventListener('click', () => {
+      if (activeIdx > 0) jumpToStep(activeIdx - 1);
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      if (activeIdx < PROCESS_STEPS.length - 1) jumpToStep(activeIdx + 1);
+      else window.openLicenseModal?.('quote');
+    });
+
+    rulerSurface?.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        jumpToStep((activeIdx + 1) % PROCESS_STEPS.length);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        jumpToStep((activeIdx - 1 + PROCESS_STEPS.length) % PROCESS_STEPS.length);
+      }
+    });
+
+    const onScroll = () => {
+      if (window.innerWidth < 960 || performance.now() < manualLockUntil) return;
+      const rect = outer.getBoundingClientRect();
+      const total = Math.max(1, outer.offsetHeight - window.innerHeight * 0.85);
+      const passed = -rect.top + 80;
+      if (passed < -40 || passed > total + 120) return;
+      const progress = Math.max(0, Math.min(0.999, passed / total));
+      const targetIdx = Math.min(PROCESS_STEPS.length - 1, Math.floor(progress * PROCESS_STEPS.length));
+      if (targetIdx !== activeIdx) applyStep(targetIdx);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', () => positionLiquidPill(activeIdx, false), { passive: true });
+    window.addEventListener('load', () => positionLiquidPill(activeIdx, false), { once: true });
+
+    applyStep(0, { force: true, skipAnim: true });
+    requestAnimationFrame(() => positionLiquidPill(0, false));
+  }
+
+  /* ------------------------------------------------------------------------
      5. Sliding Segmented Controls (FAQ Topic Filter)
      ------------------------------------------------------------------------ */
   function positionSegThumb(group) {
@@ -864,6 +1165,7 @@
     initScrollReveals();
     initHeroWave();
     initHeroNotifStack();
+    initProcessStepper();
     initSegmentedGroups();
     initMarquee();
     initCustomers();
