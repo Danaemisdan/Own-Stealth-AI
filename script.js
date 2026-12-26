@@ -88,6 +88,18 @@
     if (btn && drawer) {
       btn.addEventListener('click', () => drawer.classList.toggle('open'));
     }
+
+    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href');
+        if (!id || id === '#') return;
+        const target = document.querySelector(id);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
+        }
+      });
+    });
   }
 
   window.closeMobileDrawer = () => {
@@ -752,23 +764,6 @@
       }
     });
 
-    const onWheelLock = (e) => {
-      if (REDUCED_MOTION || performance.now() < manualLockUntil) return;
-      const rect = outer.getBoundingClientRect();
-      const stickyFrame = outer.querySelector('.process-sticky-frame');
-      const frameH = stickyFrame?.offsetHeight || 620;
-      const inStickyZone = rect.top <= 62 && rect.bottom >= frameH + 70;
-      if (!inStickyZone) return;
-
-      // Normalize huge trackpad / fast wheel flicks so user sees every step at constant pace
-      const MAX_STEP_PX = 42;
-      if (Math.abs(e.deltaY) > MAX_STEP_PX) {
-        e.preventDefault();
-        window.scrollBy({ top: Math.sign(e.deltaY) * MAX_STEP_PX, behavior: 'auto' });
-      }
-    };
-    window.addEventListener('wheel', onWheelLock, { passive: false });
-
     const onScroll = () => {
       if (performance.now() < manualLockUntil) return;
       const rect = outer.getBoundingClientRect();
@@ -1323,9 +1318,9 @@
     const PHRASES = [
       "Capture Your Competitor's Audience.",
       'Grow Your Business Without Limits.',
-      'Increase Sales For Your Services & Products.',
-      'Turn Rival Viewers Into Daily Buyers.',
-      'Scale Creators, Freelancers & Teams.',
+      'Increase Sales For Your Services.',
+      'Turn Rival Viewers Into Buyers.',
+      'Scale Creators & Teams Locally.',
     ];
     const GLYPHS = 'abcdefghijkmnpqrstuvwxyz';
     let idx = 0;

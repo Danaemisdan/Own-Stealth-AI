@@ -174,7 +174,8 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
+  overflow-anchor: none;
   scroll-padding-top: var(--nav-h-compact);
   background: var(--bg);
   color: var(--ink);
@@ -2034,7 +2035,7 @@ button {
 
 .process-pin-outer {
   position: relative;
-  min-height: 310vh;
+  min-height: 265vh;
 }
 
 .process-sticky-frame {
@@ -2279,6 +2280,7 @@ button {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-height: 122px;
 }
 
 .ps-copy-wrap.ps-swap {
@@ -2908,6 +2910,8 @@ button {
   grid-template-columns: 1fr;
   gap: 1px;
   background: var(--grid-gap-bg);
+  min-height: 310px;
+  overflow-anchor: none;
 }
 
 @media (min-width: 960px) {
@@ -2937,6 +2941,7 @@ button {
   letter-spacing: -0.015em;
   color: var(--ink);
   margin-bottom: 24px;
+  min-height: 4.3em;
 }
 
 /* ==========================================================================
@@ -3420,10 +3425,11 @@ button {
 }
 
 .cta-scramble-heading {
-  min-height: 2.25em;
+  min-height: 2.8em;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow-anchor: none;
 }
 
 /* ==========================================================================
