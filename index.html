@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" href="./stealth-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=43">
+  <link rel="stylesheet" href="./styles.css?v=44">
 </head>
 <body>
   <div class="cyber-scan-beam" id="cyberScanBeam" aria-hidden="true"></div>
@@ -155,70 +155,46 @@
 
     <div class="dot-spacer"><div class="dot-spacer-inner"><div class="dot-spacer-fill"></div></div></div>
 
-    <!-- 2. INTERACTIVE 5-STEP PROCESS STEPPER (SCROLL-DRIVEN + LINE-ART SELF-DRAWING) -->
+    <!-- 2. INTERACTIVE 5-STEP PROCESS STEPPER (SLIDING PILL + ISOMETRIC LINE-ART) -->
     <section id="process" class="rail-section process-pin-outer section-rise" aria-label="How Stealth AI Works">
       <div class="process-sticky-frame">
         <div class="rail-wrap process-rail-wrap">
           <div class="rail-inner process-rail-inner">
-            <div class="process-head">
-              <h2 class="sec-h2">Five steps from rival traffic to owned revenue.</h2>
-              <p class="sec-lead">Scroll or click any step from 01 to 05 to watch how Stealth captures live buyers, warms them inside Chrome, and compounds your brand.</p>
-            </div>
+            <div class="ps-container">
+              <h2 class="ps-main-heading"><strong>5 steps</strong> from competitor traffic to sales</h2>
 
-            <div class="process-stage-grid">
-              <!-- Left Column: Step Copy & Outcome Metrics -->
-              <div class="ps-copy-col" id="psCopyCol">
-                <div class="ps-meta-row">
-                  <span class="ps-counter" id="psCounter">01 / 05</span>
-                  <span class="ps-kicker" id="psKicker">Audience Capture</span>
-                </div>
-                <h3 class="ps-step-title" id="psStepTitle">Drop any competitor handle, reel, or niche.</h3>
-                <p class="ps-step-desc" id="psStepDesc">Point Stealth at competing YouTube channels, Instagram accounts, Google Maps listings, or LinkedIn threads — zero cloud API keys or manual lists.</p>
-                <ul class="ps-highlights" id="psHighlights"></ul>
-                <div class="ps-step-actions">
-                  <button type="button" class="ps-nav-btn" id="psPrevBtn" aria-label="Previous step">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
-                    <span>Prev</span>
-                  </button>
-                  <button type="button" class="ps-nav-btn ps-nav-btn--next" id="psNextBtn" aria-label="Next step">
-                    <span>Next Step</span>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
-                  </button>
-                </div>
-              </div>
+              <!-- Top Sliding Capsule Track (Exact @floodesign Process Stepper Mechanism) -->
+              <div class="ps-capsule" id="psRulerSurface" role="tablist" aria-label="Process steps 1 to 5">
+                <svg class="ps-goo-defs" width="0" height="0" aria-hidden="true">
+                  <defs>
+                    <filter id="psGooFilter">
+                      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur" />
+                      <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -12" result="goo" />
+                      <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+                    </filter>
+                  </defs>
+                </svg>
 
-              <!-- Right Column: Self-Drawing Line Art Blueprint Card -->
-              <div class="ps-art-col">
-                <div class="ps-art-card" id="psArtCard">
-                  <div class="ps-art-chrome">
-                    <span class="ps-art-badge" id="psArtBadge">Step 01 · Targeting</span>
-                    <span class="ps-art-pulse" aria-hidden="true"><i></i> Live Preview</span>
-                  </div>
-                  <div class="ps-art-canvas" id="psArtCanvas"></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Interactive 1-5 Ruler & Liquid-Gooey Morphing Pill Stepper -->
-            <div class="ps-track-wrap" role="tablist" aria-label="Process steps 1 to 5">
-              <!-- Hidden SVG Gooey Filter for Liquid Pill Stretching -->
-              <svg class="ps-goo-defs" width="0" height="0" aria-hidden="true">
-                <defs>
-                  <filter id="psGooFilter">
-                    <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
-                    <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo" />
-                    <feComposite in="SourceGraphic" in2="goo" operator="atop" />
-                  </filter>
-                </defs>
-              </svg>
-
-              <div class="ps-ruler-surface" id="psRulerSurface">
                 <div class="ps-ruler-ticks" id="psRulerTicks" aria-hidden="true"></div>
                 <div class="ps-goo-layer" aria-hidden="true">
                   <div class="ps-liquid-neck" id="psLiquidNeck"></div>
                   <div class="ps-liquid-pill" id="psLiquidPill"></div>
                 </div>
                 <div class="ps-steps-row" id="psStepsRow"></div>
+              </div>
+
+              <!-- Two-Column Clean Card: Left Step Copy + Right Isometric Halftone Line Art -->
+              <div class="ps-card">
+                <div class="ps-card-left">
+                  <span class="ps-circle-badge" id="psCircleBadge">1</span>
+                  <div class="ps-copy-wrap" id="psCopyCol">
+                    <h3 class="ps-step-title" id="psStepTitle">Target any competitor</h3>
+                    <p class="ps-step-desc" id="psStepDesc">Point Stealth at rival Instagram pages, YouTube channels, or Maps listings with zero manual spreadsheets.</p>
+                  </div>
+                </div>
+                <div class="ps-art-panel">
+                  <div class="ps-art-canvas" id="psArtCanvas"></div>
+                </div>
               </div>
             </div>
           </div>
@@ -667,6 +643,6 @@
     </div>
   </div>
 
-  <script src="./script.js?v=43"></script>
+  <script src="./script.js?v=44"></script>
 </body>
 </html>

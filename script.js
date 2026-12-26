@@ -271,12 +271,12 @@
     if (!stack || !heroEl) return;
 
     const NOTIFS = [
-      { app: 'Instagram', icon: 'instagram', time: 'now', msg: 'Buyer commented "Price?" on competitor Reel — warmed & DM sent' },
-      { app: 'WhatsApp', icon: 'whatsapp', time: 'now', msg: 'Qualified lead replied directly asking for package details' },
-      { app: 'YouTube', icon: 'youtube', time: '1m ago', msg: 'Viewer asked for tool recommendation on rival video — replied first' },
-      { app: 'Google Maps', icon: 'googlemaps', time: '2m ago', msg: 'Captured 2★ competitor review lead — warm offer queued' },
-      { app: 'LinkedIn', icon: 'linkedin', time: '2m ago', msg: 'Founder accepted warm intro & requested a walkthrough' },
-      { app: 'TikTok', icon: 'tiktok', time: '3m ago', msg: 'Active buyers pulled from viral competitor comment thread' },
+      { app: 'Instagram', icon: 'instagram', time: 'now', msg: 'New comment on rival Reel: "How much?" — DM sent' },
+      { app: 'WhatsApp', icon: 'whatsapp', time: 'now', msg: 'Lead replied: "Send pricing & availability today"' },
+      { app: 'YouTube', icon: 'youtube', time: '1m ago', msg: 'Subscriber gained from competitor video reply' },
+      { app: 'Google Maps', icon: 'googlemaps', time: '2m ago', msg: 'New 2★ review found nearby — intro offer queued' },
+      { app: 'LinkedIn', icon: 'linkedin', time: '2m ago', msg: 'Founder accepted connection & viewed your profile' },
+      { app: 'TikTok', icon: 'tiktok', time: '3m ago', msg: '14 active buyers captured from trending thread' },
     ];
 
     const activeItems = [];
@@ -288,21 +288,21 @@
       const cRect = contentEl?.getBoundingClientRect();
       const mobile = hRect.width < 768;
       const cardW = mobile ? 266 : 312;
-      const cardH = 88;
+      const cardH = 92;
       const halfW = cardW / 2;
 
       return beacons.filter((b) => {
         if (!b.onScreen) return false;
-        if (b.x < halfW + 16 || b.x > hRect.width - halfW - 16) return false;
-        if (b.y < 146 || b.y > hRect.height - 22) return false;
+        if (b.x < halfW + 24 || b.x > hRect.width - halfW - 24) return false;
+        if (b.y < 162 || b.y > hRect.height - 26) return false;
         if (!mobile && cRect) {
-          const cx1 = cRect.left - hRect.left - 18;
-          const cy1 = cRect.top - hRect.top - 18;
-          const cx2 = cRect.right - hRect.left + 18;
-          const cy2 = cRect.bottom - hRect.top + 18;
+          const cx1 = cRect.left - hRect.left - 22;
+          const cy1 = cRect.top - hRect.top - 22;
+          const cx2 = cRect.right - hRect.left + 22;
+          const cy2 = cRect.bottom - hRect.top + 22;
           const nx1 = b.x - halfW;
           const nx2 = b.x + halfW;
-          const ny1 = b.y - cardH - 16;
+          const ny1 = b.y - cardH - 18;
           const ny2 = b.y;
           const overlapsCopy = !(nx2 < cx1 || nx1 > cx2 || ny2 < cy1 || ny1 > cy2);
           if (overlapsCopy) return false;
@@ -320,23 +320,28 @@
         return free[Math.floor(Math.random() * free.length)];
       }
 
-      const MIN_DIST = 235;
-      const MAX_DIST = 620;
-      const spaced = free.filter((b) => {
-        let minD = Infinity;
+      const MIN_DIST = 265;
+      const MAX_DIST = 610;
+      const nonOverlapping = free.filter((b) => {
         for (const a of activeItems) {
           const dx = Math.abs(b.x - a.beacon.x);
           const dy = Math.abs(b.y - a.beacon.y);
-          const noOverlap = dx > 255 || dy > 105;
-          if (!noOverlap) return false;
-          const dist = Math.hypot(dx, dy);
+          if (dx <= 346 && dy <= 118) return false;
+        }
+        return true;
+      });
+      if (!nonOverlapping.length) return null;
+
+      const spaced = nonOverlapping.filter((b) => {
+        let minD = Infinity;
+        for (const a of activeItems) {
+          const dist = Math.hypot(b.x - a.beacon.x, b.y - a.beacon.y);
           if (dist < minD) minD = dist;
         }
         return minD >= MIN_DIST && minD <= MAX_DIST;
       });
 
-      const pool = spaced.length ? spaced : free.filter((b) => activeItems.every((a) => Math.hypot(b.x - a.beacon.x, b.y - a.beacon.y) >= 180));
-      if (!pool.length) return null;
+      const pool = spaced.length ? spaced : nonOverlapping;
       return pool[Math.floor(Math.random() * pool.length)];
     }
 
@@ -356,7 +361,6 @@
       el.style.left = `${beacon.x.toFixed(1)}px`;
       el.style.top = `${beacon.y.toFixed(1)}px`;
       el.innerHTML = `
-        <span class="lg-notif-beacon" aria-hidden="true"></span>
         <div class="lg-notif-icon">
           <img src="./icons/${n.icon}.svg" alt="">
         </div>
@@ -374,7 +378,7 @@
       activeItems.push(item);
       window.__stealthActiveWaveDotIds.add(beacon.id);
 
-      const dwellMs = 3400 + Math.random() * 1200;
+      const dwellMs = 3600 + Math.random() * 1100;
       setTimeout(() => {
         el.classList.add('exiting');
         window.__stealthActiveWaveDotIds.delete(beacon.id);
@@ -382,7 +386,7 @@
           el.remove();
           const idx = activeItems.indexOf(item);
           if (idx !== -1) activeItems.splice(idx, 1);
-        }, 680);
+        }, 740);
       }, dwellMs);
     }
 
@@ -397,144 +401,216 @@
     requestAnimationFrame(() => {
       spawnOne();
       if (!REDUCED_MOTION) {
-        setTimeout(spawnOne, 900);
-        setTimeout(spawnOne, 1800);
+        setTimeout(spawnOne, 950);
+        setTimeout(spawnOne, 1900);
       }
     });
 
     if (!REDUCED_MOTION) {
       const loop = () => {
         spawnOne();
-        setTimeout(loop, 1450 + Math.random() * 850);
+        setTimeout(loop, 1500 + Math.random() * 850);
       };
-      setTimeout(loop, 2400);
+      setTimeout(loop, 2500);
     }
   }
 
   /* ------------------------------------------------------------------------
-     4B. 5-Step Process Stepper + Liquid Pill Ruler + Self-Drawing Line Art
+     4B. 5-Step Process Stepper (Capsule Sliding Pill + Isometric Line Art)
      ------------------------------------------------------------------------ */
+  const PS_HALFTONE_DEF = `
+    <defs>
+      <pattern id="psHalftone" width="4" height="4" patternUnits="userSpaceOnUse">
+        <circle cx="1.8" cy="1.8" r="0.65" fill="currentColor" opacity="0.28" />
+      </pattern>
+    </defs>
+  `;
+
   const PROCESS_STEPS = [
     {
-      num: '01',
-      label: 'Target',
-      kicker: 'Audience Capture',
-      badge: 'Step 01 · Targeting',
-      title: 'Drop any competitor handle, reel, or niche.',
-      desc: 'Point Stealth at competing YouTube channels, Instagram pages, Google Maps listings, or LinkedIn threads — zero cloud API keys or manual spreadsheets.',
-      highlights: ['IG & TikTok rivals', 'YouTube & Shorts', 'Google Maps 1–3★ gaps'],
+      num: '1',
+      pillLabel: 'Target rivals',
+      title: 'Target rivals',
+      desc: 'Add any competitor Instagram account, YouTube channel, or Maps listing in seconds.',
       svg: `
-        <svg class="ps-lineart-svg" viewBox="0 0 380 220" aria-hidden="true">
-          <circle class="ps-draw ps-draw--dim" pathLength="100" style="--d:0" cx="190" cy="110" r="82" />
-          <circle class="ps-draw ps-draw--dim" pathLength="100" style="--d:1" cx="190" cy="110" r="54" />
-          <circle class="ps-draw ps-draw--accent" pathLength="100" style="--d:2" cx="190" cy="110" r="24" />
-          <line class="ps-draw ps-draw--dim" pathLength="100" style="--d:1" x1="88" y1="110" x2="292" y2="110" />
-          <line class="ps-draw ps-draw--dim" pathLength="100" style="--d:1" x1="190" y1="14" x2="190" y2="206" />
-          <rect class="ps-draw" pathLength="100" style="--d:3" x="24" y="34" width="92" height="38" rx="8" />
-          <line class="ps-draw ps-draw--accent" pathLength="100" style="--d:4" x1="116" y1="53" x2="168" y2="92" />
-          <rect class="ps-draw" pathLength="100" style="--d:3" x="264" y="34" width="92" height="38" rx="8" />
-          <line class="ps-draw ps-draw--accent" pathLength="100" style="--d:4" x1="264" y1="53" x2="212" y2="92" />
-          <rect class="ps-draw ps-draw--emerald" pathLength="100" style="--d:4" x="24" y="148" width="92" height="38" rx="8" />
-          <line class="ps-draw ps-draw--emerald" pathLength="100" style="--d:5" x1="116" y1="167" x2="168" y2="128" />
-          <circle class="ps-draw ps-draw--emerald" pathLength="100" style="--d:5" cx="190" cy="110" r="6" />
-          <text class="ps-art-text ps-draw-fill" style="--d:3" x="40" y="57">Instagram</text>
-          <text class="ps-art-text ps-draw-fill" style="--d:3" x="284" y="57">YouTube</text>
-          <text class="ps-art-text ps-draw-fill" style="--d:4" x="38" y="171">Google Maps</text>
+        <svg class="ps-art" viewBox="0 0 600 440" aria-hidden="true">
+          ${PS_HALFTONE_DEF}
+          <path class="ps-d" d="M 54 220 L 546 220 M 148 110 L 502 152 M 148 330 L 502 288" />
+          <!-- Back layer window: Maps -->
+          <polygon class="ps-w" style="--g:1" points="396,112 514,122 514,322 396,332" />
+          <polygon class="ps-h" style="--g:1" points="408,128 502,136 502,306 408,314" />
+          <polygon class="ps-l" pathLength="100" style="--g:1" points="396,112 514,122 514,322 396,332" />
+          <circle class="ps-l ps-emerald" pathLength="100" style="--g:2" cx="455" cy="212" r="24" />
+          <circle class="ps-l" pathLength="100" style="--g:2" cx="455" cy="212" r="8" />
+          <!-- Middle layer window: YouTube -->
+          <polygon class="ps-w" style="--g:3" points="306,102 434,114 434,330 306,342" />
+          <polygon class="ps-l" pathLength="100" style="--g:3" points="306,102 434,114 434,330 306,342" />
+          <rect class="ps-h" style="--g:4" x="322" y="156" width="96" height="62" rx="4" />
+          <polygon class="ps-l ps-accent" pathLength="100" style="--g:4" points="360,174 360,202 386,188" />
+          <line class="ps-z" pathLength="100" style="--g:4" x1="322" y1="242" x2="412" y2="245" />
+          <line class="ps-z" pathLength="100" style="--g:5" x1="322" y1="262" x2="390" y2="264" />
+          <!-- Front main browser window: Competitor feed -->
+          <polygon class="ps-w" style="--g:5" points="86,114 274,98 274,344 86,328" />
+          <polygon class="ps-l" pathLength="100" style="--g:5" points="86,114 274,98 274,344 86,328" />
+          <line class="ps-z" pathLength="100" style="--g:6" x1="86" y1="146" x2="274" y2="132" />
+          <circle class="ps-l" pathLength="100" style="--g:6" cx="106" cy="128" r="3" />
+          <circle class="ps-l" pathLength="100" style="--g:6" cx="118" cy="127" r="3" />
+          <circle class="ps-l" pathLength="100" style="--g:6" cx="130" cy="126" r="3" />
+          <!-- Halftone radar & crosshair inside main frame -->
+          <circle class="ps-h" style="--g:7" cx="180" cy="232" r="56" />
+          <circle class="ps-l" pathLength="100" style="--g:7" cx="180" cy="232" r="56" />
+          <circle class="ps-l ps-accent" pathLength="100" style="--g:8" cx="180" cy="232" r="34" />
+          <circle class="ps-l" pathLength="100" style="--g:8" cx="180" cy="232" r="12" />
+          <line class="ps-z" pathLength="100" style="--g:8" x1="112" y1="232" x2="248" y2="232" />
+          <line class="ps-z" pathLength="100" style="--g:8" x1="180" y1="164" x2="180" y2="300" />
+          <text class="ps-t" style="--g:5" x="148" y="84">Competitor channels</text>
+          <text class="ps-t" style="--g:7" x="342" y="84">Live target feeds</text>
         </svg>
       `,
     },
     {
-      num: '02',
-      label: 'Extract',
-      kicker: 'Intent Harvest',
-      badge: 'Step 02 · Live Intent',
-      title: 'Pull active buyers before anyone else replies.',
-      desc: 'Capture prospects commenting "price?", liking competitor Reels, posting 1–3★ rival reviews, or subscribing right now into your structured local table.',
-      highlights: ['"Price?" commenters', 'Liker & follower feeds', '1-click local CSV'],
+      num: '2',
+      pillLabel: 'Pull buyers',
+      title: 'Pull live buyers',
+      desc: 'Automatically capture people asking "how much?", liking competitor Reels, or leaving 1–3★ reviews.',
       svg: `
-        <svg class="ps-lineart-svg" viewBox="0 0 380 220" aria-hidden="true">
-          <rect class="ps-draw" pathLength="100" style="--d:0" x="44" y="22" width="84" height="30" rx="6" />
-          <rect class="ps-draw ps-draw--accent" pathLength="100" style="--d:1" x="148" y="22" width="84" height="30" rx="6" />
-          <rect class="ps-draw ps-draw--emerald" pathLength="100" style="--d:1" x="252" y="22" width="84" height="30" rx="6" />
-          <path class="ps-draw" pathLength="100" style="--d:2" d="M 76 66 L 304 66 L 216 124 L 216 146 L 164 146 L 164 124 Z" />
-          <line class="ps-draw ps-draw--accent" pathLength="100" style="--d:3" x1="190" y1="146" x2="190" y2="164" />
-          <rect class="ps-draw ps-draw--emerald" pathLength="100" style="--d:4" x="88" y="164" width="204" height="40" rx="8" />
-          <line class="ps-draw ps-draw--dim" pathLength="100" style="--d:5" x1="104" y1="184" x2="196" y2="184" />
-          <line class="ps-draw ps-draw--emerald" pathLength="100" style="--d:5" x1="214" y1="184" x2="274" y2="184" />
-          <text class="ps-art-text ps-draw-fill" style="--d:1" x="62" y="40">"Price?"</text>
-          <text class="ps-art-text ps-draw-fill" style="--d:1" x="166" y="40">1–3★ Gap</text>
-          <text class="ps-art-text ps-draw-fill" style="--d:2" x="266" y="40">Reel Likes</text>
+        <svg class="ps-art" viewBox="0 0 600 440" aria-hidden="true">
+          ${PS_HALFTONE_DEF}
+          <path class="ps-d" d="M 70 156 L 530 156 M 110 296 L 490 296" />
+          <!-- Left floating signal cards -->
+          <rect class="ps-w" style="--g:1" x="74" y="86" width="144" height="58" rx="8" />
+          <rect class="ps-h" style="--g:1" x="82" y="94" width="128" height="42" rx="4" />
+          <rect class="ps-l ps-accent" pathLength="100" style="--g:1" x="74" y="86" width="144" height="58" rx="8" />
+          <line class="ps-z" pathLength="100" style="--g:2" x1="92" y1="108" x2="176" y2="108" />
+          <line class="ps-z" pathLength="100" style="--g:2" x1="92" y1="122" x2="152" y2="122" />
+
+          <rect class="ps-w" style="--g:2" x="228" y="74" width="144" height="58" rx="8" />
+          <rect class="ps-l" pathLength="100" style="--g:2" x="228" y="74" width="144" height="58" rx="8" />
+          <line class="ps-z" pathLength="100" style="--g:3" x1="246" y1="96" x2="334" y2="96" />
+          <line class="ps-z" pathLength="100" style="--g:3" x1="246" y1="110" x2="306" y2="110" />
+
+          <rect class="ps-w" style="--g:3" x="382" y="86" width="144" height="58" rx="8" />
+          <rect class="ps-l ps-emerald" pathLength="100" style="--g:3" x="382" y="86" width="144" height="58" rx="8" />
+          <line class="ps-z" pathLength="100" style="--g:4" x1="400" y1="108" x2="486" y2="108" />
+          <line class="ps-z" pathLength="100" style="--g:4" x1="400" y1="122" x2="458" y2="122" />
+
+          <!-- Isometric Funnel Stage -->
+          <polygon class="ps-w" style="--g:4" points="146,174 454,174 338,256 262,256" />
+          <polygon class="ps-h" style="--g:4" points="166,184 434,184 332,248 268,248" />
+          <polygon class="ps-l" pathLength="100" style="--g:4" points="146,174 454,174 338,256 262,256" />
+
+          <!-- Structured output card below -->
+          <rect class="ps-w" style="--g:6" x="150" y="284" width="300" height="106" rx="10" />
+          <rect class="ps-l" pathLength="100" style="--g:6" x="150" y="284" width="300" height="106" rx="10" />
+          <line class="ps-z" pathLength="100" style="--g:7" x1="176" y1="316" x2="366" y2="316" />
+          <circle class="ps-l ps-emerald" pathLength="100" style="--g:7" cx="406" cy="316" r="8" />
+          <line class="ps-z" pathLength="100" style="--g:8" x1="176" y1="344" x2="342" y2="344" />
+          <circle class="ps-l ps-emerald" pathLength="100" style="--g:8" cx="406" cy="344" r="8" />
+          <line class="ps-z" pathLength="100" style="--g:9" x1="176" y1="370" x2="380" y2="370" />
+          <text class="ps-t" style="--g:3" x="108" y="68">"How much?"</text>
+          <text class="ps-t" style="--g:4" x="268" y="56">1–3★ review</text>
+          <text class="ps-t" style="--g:4" x="424" y="68">Reel likes</text>
         </svg>
       `,
     },
     {
-      num: '03',
-      label: 'Warm',
-      kicker: 'Chrome Warming',
-      badge: 'Step 03 · Human Pacing',
-      title: 'Engage at human speed inside your real Chrome.',
-      desc: 'No datacenter bots or flagged proxy farms. Stealth visits profiles, watches stories, likes, and replies straight inside your logged-in Chrome browser.',
-      highlights: ['Real Chrome profile', 'Randomized delays', 'Zero cloud proxies'],
+      num: '3',
+      pillLabel: 'Warm in Chrome',
+      title: 'Warm inside Chrome',
+      desc: 'Runs at natural human cadence inside your own signed-in Chrome browser with zero cloud proxies.',
       svg: `
-        <svg class="ps-lineart-svg" viewBox="0 0 380 220" aria-hidden="true">
-          <rect class="ps-draw" pathLength="100" style="--d:0" x="42" y="24" width="296" height="172" rx="12" />
-          <line class="ps-draw ps-draw--dim" pathLength="100" style="--d:1" x1="42" y1="54" x2="338" y2="54" />
-          <circle class="ps-draw ps-draw--accent" pathLength="100" style="--d:1" cx="62" cy="39" r="4" />
-          <circle class="ps-draw ps-draw--dim" pathLength="100" style="--d:1" cx="76" cy="39" r="4" />
-          <circle class="ps-draw ps-draw--emerald" pathLength="100" style="--d:1" cx="90" cy="39" r="4" />
-          <path class="ps-draw ps-draw--accent" pathLength="100" style="--d:2" d="M 68 126 C 98 76, 130 168, 162 118 C 194 68, 224 166, 256 112 C 282 72, 304 128, 314 116" />
-          <circle class="ps-draw ps-draw--emerald" pathLength="100" style="--d:4" cx="162" cy="118" r="7" />
-          <circle class="ps-draw ps-draw--emerald" pathLength="100" style="--d:5" cx="256" cy="112" r="7" />
-          <line class="ps-draw ps-draw--dim" pathLength="100" style="--d:4" x1="72" y1="170" x2="308" y2="170" />
-          <text class="ps-art-text ps-draw-fill" style="--d:3" x="114" y="42">Your Chrome Profile</text>
-          <text class="ps-art-text ps-draw-fill" style="--d:4" x="72" y="186">Human pacing: natural 18–47s delays</text>
+        <svg class="ps-art" viewBox="0 0 600 440" aria-hidden="true">
+          ${PS_HALFTONE_DEF}
+          <path class="ps-d" d="M 52 220 L 548 220 M 300 54 L 300 386" />
+          <!-- Isometric main Chrome card -->
+          <rect class="ps-w" style="--g:1" x="88" y="76" width="424" height="278" rx="14" />
+          <rect class="ps-l" pathLength="100" style="--g:1" x="88" y="76" width="424" height="278" rx="14" />
+          <line class="ps-z" pathLength="100" style="--g:2" x1="88" y1="114" x2="512" y2="114" />
+          <circle class="ps-l ps-accent" pathLength="100" style="--g:2" cx="114" cy="95" r="4" />
+          <circle class="ps-l" pathLength="100" style="--g:2" cx="130" cy="95" r="4" />
+          <circle class="ps-l ps-emerald" pathLength="100" style="--g:2" cx="146" cy="95" r="4" />
+          <!-- Address capsule -->
+          <rect class="ps-z" pathLength="100" style="--g:3" x="174" y="86" width="218" height="18" rx="9" />
+          <!-- Left halftone avatar panel -->
+          <rect class="ps-h" style="--g:4" x="114" y="138" width="128" height="190" rx="8" />
+          <rect class="ps-z" pathLength="100" style="--g:4" x="114" y="138" width="128" height="190" rx="8" />
+          <circle class="ps-l" pathLength="100" style="--g:5" cx="178" cy="196" r="24" />
+          <path class="ps-l" pathLength="100" style="--g:5" d="M 142 262 C 142 238, 214 238, 214 262" />
+          <!-- Right organic sine wave curve -->
+          <rect class="ps-w" style="--g:5" x="266" y="138" width="222" height="190" rx="8" />
+          <rect class="ps-l" pathLength="100" style="--g:5" x="266" y="138" width="222" height="190" rx="8" />
+          <path class="ps-l ps-accent" pathLength="100" style="--g:6" d="M 284 242 C 314 178, 344 294, 376 226 C 408 164, 438 278, 470 212" />
+          <circle class="ps-l ps-emerald" pathLength="100" style="--g:7" cx="376" cy="226" r="7" />
+          <circle class="ps-l ps-emerald" pathLength="100" style="--g:8" cx="470" cy="212" r="7" />
+          <line class="ps-z" pathLength="100" style="--g:7" x1="286" y1="298" x2="466" y2="298" />
+          <text class="ps-t" style="--g:6" x="304" y="166">Natural pacing curve</text>
         </svg>
       `,
     },
     {
-      num: '04',
-      label: 'Close',
-      kicker: 'Revenue Engine',
-      badge: 'Step 04 · Direct Close',
-      title: 'Turn warm attention into booked sales & growth.',
-      desc: 'Send context-rich DMs, WhatsApp handoffs, and creator collaborations triggered by what the prospect actually did — built for freelancers, startups, and teams.',
-      highlights: ['Context DMs & replies', 'WhatsApp & CRM push', 'Zero cold blast feel'],
+      num: '4',
+      pillLabel: 'Close warm',
+      title: 'Close warm leads',
+      desc: 'Start natural DMs and WhatsApp replies referenced to what the buyer just engaged with.',
       svg: `
-        <svg class="ps-lineart-svg" viewBox="0 0 380 220" aria-hidden="true">
-          <rect class="ps-draw" pathLength="100" style="--d:0" x="46" y="34" width="166" height="58" rx="12" />
-          <path class="ps-draw" pathLength="100" style="--d:1" d="M 68 92 L 60 110 L 88 92" />
-          <line class="ps-draw ps-draw--dim" pathLength="100" style="--d:2" x1="66" y1="56" x2="188" y2="56" />
-          <line class="ps-draw ps-draw--accent" pathLength="100" style="--d:2" x1="66" y1="72" x2="150" y2="72" />
-          <rect class="ps-draw ps-draw--emerald" pathLength="100" style="--d:3" x="168" y="108" width="166" height="64" rx="12" />
-          <path class="ps-draw ps-draw--emerald" pathLength="100" style="--d:4" d="M 304 172 L 314 190 L 284 172" />
-          <circle class="ps-draw ps-draw--emerald" pathLength="100" style="--d:5" cx="298" cy="140" r="14" />
-          <polyline class="ps-draw ps-draw--emerald" pathLength="100" style="--d:5" points="291,140 296,145 306,135" />
-          <line class="ps-draw ps-draw--dim" pathLength="100" style="--d:4" x1="186" y1="132" x2="270" y2="132" />
-          <line class="ps-draw ps-draw--dim" pathLength="100" style="--d:4" x1="186" y1="148" x2="254" y2="148" />
-          <text class="ps-art-text ps-draw-fill" style="--d:4" x="186" y="198">Warm reply booked</text>
+        <svg class="ps-art" viewBox="0 0 600 440" aria-hidden="true">
+          ${PS_HALFTONE_DEF}
+          <path class="ps-d" d="M 80 120 L 520 320 M 80 320 L 520 120" />
+          <!-- Back layered CRM card -->
+          <rect class="ps-w" style="--g:1" x="258" y="88" width="256" height="184" rx="12" />
+          <rect class="ps-h" style="--g:1" x="272" y="102" width="228" height="156" rx="8" />
+          <rect class="ps-l" pathLength="100" style="--g:1" x="258" y="88" width="256" height="184" rx="12" />
+          <!-- Incoming question bubble -->
+          <rect class="ps-w" style="--g:3" x="84" y="104" width="234" height="86" rx="12" />
+          <rect class="ps-l" pathLength="100" style="--g:3" x="84" y="104" width="234" height="86" rx="12" />
+          <path class="ps-l" pathLength="100" style="--g:4" d="M 114 190 L 100 214 L 140 190" />
+          <line class="ps-z" pathLength="100" style="--g:4" x1="108" y1="136" x2="274" y2="136" />
+          <line class="ps-z" pathLength="100" style="--g:5" x1="108" y1="158" x2="232" y2="158" />
+          <!-- Warm reply + closed deal card front -->
+          <rect class="ps-w" style="--g:6" x="218" y="218" width="292" height="126" rx="14" />
+          <rect class="ps-l ps-emerald" pathLength="100" style="--g:6" x="218" y="218" width="292" height="126" rx="14" />
+          <line class="ps-z" pathLength="100" style="--g:7" x1="246" y1="258" x2="404" y2="258" />
+          <line class="ps-z" pathLength="100" style="--g:7" x1="246" y1="282" x2="378" y2="282" />
+          <line class="ps-z" pathLength="100" style="--g:8" x1="246" y1="306" x2="340" y2="306" />
+          <circle class="ps-h" style="--g:8" cx="458" cy="282" r="24" />
+          <circle class="ps-l ps-emerald" pathLength="100" style="--g:8" cx="458" cy="282" r="24" />
+          <polyline class="ps-l ps-emerald" pathLength="100" style="--g:9" points="446,282 454,290 472,272" />
+          <text class="ps-t" style="--g:5" x="110" y="92">Buyer DM</text>
+          <text class="ps-t" style="--g:8" x="234" y="366">Warm reply -> closed sale</text>
         </svg>
       `,
     },
     {
-      num: '05',
-      label: 'Compound',
-      kicker: 'Own Forever',
-      badge: 'Step 05 · Lifetime Scale',
-      title: 'Auto-publish daily. Pay once. Own forever.',
-      desc: 'No Claude token bill creeping up every month. No artificial lead limits. Publish daily, export unlimited leads, and compound your channel or revenue permanently.',
-      highlights: ['$0 monthly API tax', 'Daily content loop', 'Unlimited lifetime exports'],
+      num: '5',
+      pillLabel: 'Scale forever',
+      title: 'Compound growth forever',
+      desc: 'Publish daily, export unlimited buyer lists locally, and scale permanently without monthly API fees.',
       svg: `
-        <svg class="ps-lineart-svg" viewBox="0 0 380 220" aria-hidden="true">
-          <line class="ps-draw ps-draw--dim" pathLength="100" style="--d:0" x1="48" y1="182" x2="336" y2="182" />
-          <line class="ps-draw ps-draw--dim" pathLength="100" style="--d:0" x1="48" y1="30" x2="48" y2="182" />
-          <rect class="ps-draw ps-draw--dim" pathLength="100" style="--d:1" x="72" y="148" width="36" height="34" rx="4" />
-          <rect class="ps-draw ps-draw--dim" pathLength="100" style="--d:2" x="126" y="122" width="36" height="60" rx="4" />
-          <rect class="ps-draw ps-draw--accent" pathLength="100" style="--d:3" x="180" y="92" width="36" height="90" rx="4" />
-          <rect class="ps-draw ps-draw--emerald" pathLength="100" style="--d:4" x="234" y="60" width="36" height="122" rx="4" />
-          <rect class="ps-draw ps-draw--emerald" pathLength="100" style="--d:5" x="288" y="34" width="36" height="148" rx="4" />
-          <path class="ps-draw ps-draw--accent" pathLength="100" style="--d:4" d="M 76 138 Q 178 112 308 32" />
-          <polyline class="ps-draw ps-draw--accent" pathLength="100" style="--d:5" points="294,30 308,32 306,46" />
-          <text class="ps-art-text ps-draw-fill" style="--d:5" x="88" y="202">Pay once — growth compounds forever</text>
+        <svg class="ps-art" viewBox="0 0 600 440" aria-hidden="true">
+          ${PS_HALFTONE_DEF}
+          <path class="ps-d" d="M 88 334 L 516 334 M 88 274 L 516 274 M 88 214 L 516 214 M 88 154 L 516 154" />
+          <!-- Axis -->
+          <line class="ps-z" pathLength="100" style="--g:1" x1="94" y1="334" x2="510" y2="334" />
+          <line class="ps-z" pathLength="100" style="--g:1" x1="94" y1="86" x2="94" y2="334" />
+          <!-- Rising 3D bars with halftone shading -->
+          <rect class="ps-w" style="--g:2" x="128" y="276" width="52" height="58" rx="5" />
+          <rect class="ps-l" pathLength="100" style="--g:2" x="128" y="276" width="52" height="58" rx="5" />
+          <rect class="ps-w" style="--g:3" x="204" y="232" width="52" height="102" rx="5" />
+          <rect class="ps-h" style="--g:3" x="210" y="238" width="40" height="90" rx="3" />
+          <rect class="ps-l" pathLength="100" style="--g:3" x="204" y="232" width="52" height="102" rx="5" />
+          <rect class="ps-w" style="--g:4" x="280" y="182" width="52" height="152" rx="5" />
+          <rect class="ps-h" style="--g:4" x="286" y="188" width="40" height="140" rx="3" />
+          <rect class="ps-l ps-accent" pathLength="100" style="--g:4" x="280" y="182" width="52" height="152" rx="5" />
+          <rect class="ps-w" style="--g:5" x="356" y="132" width="52" height="202" rx="5" />
+          <rect class="ps-h" style="--g:5" x="362" y="138" width="40" height="190" rx="3" />
+          <rect class="ps-l ps-emerald" pathLength="100" style="--g:5" x="356" y="132" width="52" height="202" rx="5" />
+          <rect class="ps-w" style="--g:6" x="432" y="88" width="52" height="246" rx="5" />
+          <rect class="ps-h" style="--g:6" x="438" y="94" width="40" height="234" rx="3" />
+          <rect class="ps-l ps-emerald" pathLength="100" style="--g:6" x="432" y="88" width="52" height="246" rx="5" />
+          <!-- Exponential growth line -->
+          <path class="ps-l ps-accent" pathLength="100" style="--g:7" d="M 118 264 Q 290 220 462 72" />
+          <polyline class="ps-l ps-accent" pathLength="100" style="--g:8" points="444,70 462,72 458,90" />
+          <text class="ps-t" style="--g:8" x="150" y="368">Zero API tax · Compounding reach &amp; exports</text>
         </svg>
       `,
     },
@@ -547,76 +623,79 @@
     const stepsRow = document.getElementById('psStepsRow');
     const liquidPill = document.getElementById('psLiquidPill');
     const liquidNeck = document.getElementById('psLiquidNeck');
+    const circleBadge = document.getElementById('psCircleBadge');
     const copyCol = document.getElementById('psCopyCol');
-    const counterEl = document.getElementById('psCounter');
-    const kickerEl = document.getElementById('psKicker');
     const titleEl = document.getElementById('psStepTitle');
     const descEl = document.getElementById('psStepDesc');
-    const listEl = document.getElementById('psHighlights');
-    const badgeEl = document.getElementById('psArtBadge');
     const artCanvas = document.getElementById('psArtCanvas');
-    const prevBtn = document.getElementById('psPrevBtn');
-    const nextBtn = document.getElementById('psNextBtn');
     if (!outer || !stepsRow || !ticksHost || !artCanvas) return;
 
-    const TICK_COUNT = 49; // indices 0, 12, 24, 36, 48 align with the 5 steps
-    ticksHost.innerHTML = Array.from({ length: TICK_COUNT }, (_, i) => {
-      const major = i % 12 === 0 ? ' major' : '';
-      return `<span class="ps-tick${major}" data-ti="${i}"></span>`;
-    }).join('');
+    const TICK_COUNT = 54;
+    ticksHost.innerHTML = Array.from({ length: TICK_COUNT }, (_, i) =>
+      `<span class="ps-tick" data-ti="${i}"></span>`
+    ).join('');
     const tickEls = Array.from(ticksHost.querySelectorAll('.ps-tick'));
 
     stepsRow.innerHTML = PROCESS_STEPS.map((s, idx) => `
-      <button type="button" class="ps-step-btn" role="tab" aria-selected="${idx === 0}" data-step="${idx}">
-        <span class="ps-step-orb">${s.num}</span>
-        <span class="ps-step-label">${s.label}</span>
+      <button type="button" class="ps-node-btn" role="tab" aria-selected="${idx === 0}" data-step="${idx}">
+        <span class="ps-node-dot">${s.num}</span>
+        <span class="ps-node-name">${s.pillLabel}</span>
       </button>
     `).join('');
-    const stepBtns = Array.from(stepsRow.querySelectorAll('.ps-step-btn'));
+    const stepBtns = Array.from(stepsRow.querySelectorAll('.ps-node-btn'));
 
     let activeIdx = 0;
-    let lastPillX = null;
+    let lastPillCenter = null;
     let neckTimer = null;
     let manualLockUntil = 0;
 
-    function updateTicks(idx) {
-      const anchor = idx * 12;
-      tickEls.forEach((el, ti) => {
-        const dist = Math.abs(ti - anchor);
-        const swell = Math.max(0, 1 - dist / 7);
-        el.style.transform = `scaleY(${(1 + swell * 1.18).toFixed(2)})`;
-        el.classList.toggle('hot', dist <= 3);
-      });
-    }
-
-    function positionLiquidPill(idx, animateNeck) {
-      const btn = stepBtns[idx];
-      const orb = btn?.querySelector('.ps-step-orb');
-      if (!orb || !rulerSurface || !liquidPill) return;
+    function syncCapsuleAndTicks(animateNeck) {
+      const btn = stepBtns[activeIdx];
+      if (!btn || !rulerSurface || !liquidPill) return;
       const surfRect = rulerSurface.getBoundingClientRect();
-      const orbRect = orb.getBoundingClientRect();
-      if (!surfRect.width) return;
+      const btnRect = btn.getBoundingClientRect();
+      if (!surfRect.width || !btnRect.width) return;
 
-      const targetX = orbRect.left - surfRect.left + orbRect.width / 2;
-      liquidPill.style.left = `${targetX.toFixed(1)}px`;
+      const leftPx = btnRect.left - surfRect.left;
+      const widthPx = btnRect.width;
+      const centerPx = leftPx + widthPx / 2;
+
+      liquidPill.style.left = `${leftPx.toFixed(1)}px`;
+      liquidPill.style.width = `${widthPx.toFixed(1)}px`;
 
       if (liquidNeck) {
-        if (animateNeck && lastPillX !== null && Math.abs(targetX - lastPillX) > 4 && !REDUCED_MOTION) {
-          const midX = (targetX + lastPillX) / 2;
-          const span = Math.min(180, Math.abs(targetX - lastPillX) * 0.52 + 46);
-          liquidNeck.style.left = `${midX.toFixed(1)}px`;
-          liquidNeck.style.width = `${span.toFixed(1)}px`;
+        if (animateNeck && lastPillCenter !== null && Math.abs(centerPx - lastPillCenter) > 8 && !REDUCED_MOTION) {
+          const neckLeft = Math.min(lastPillCenter, centerPx) - 18;
+          const neckSpan = Math.max(44, Math.min(210, Math.abs(centerPx - lastPillCenter) * 0.65 + 42));
+          liquidNeck.style.left = `${neckLeft.toFixed(1)}px`;
+          liquidNeck.style.width = `${neckSpan.toFixed(1)}px`;
           if (neckTimer) clearTimeout(neckTimer);
           neckTimer = setTimeout(() => {
-            liquidNeck.style.left = `${targetX.toFixed(1)}px`;
-            liquidNeck.style.width = '50px';
+            liquidNeck.style.left = `${(centerPx - 22).toFixed(1)}px`;
+            liquidNeck.style.width = '44px';
           }, 150);
         } else {
-          liquidNeck.style.left = `${targetX.toFixed(1)}px`;
-          liquidNeck.style.width = '50px';
+          liquidNeck.style.left = `${(centerPx - 22).toFixed(1)}px`;
+          liquidNeck.style.width = '44px';
         }
       }
-      lastPillX = targetX;
+      lastPillCenter = centerPx;
+
+      // Hide ruler ticks covered by any step button & swell ticks flanking the pill
+      const btnBoxes = stepBtns.map((b) => b.getBoundingClientRect());
+      const pillRight = btnRect.right;
+      tickEls.forEach((tick) => {
+        const tRect = tick.getBoundingClientRect();
+        const tx = tRect.left + tRect.width / 2;
+        const isCovered = btnBoxes.some((box) => tx >= box.left - 4 && tx <= box.right + 4);
+        tick.classList.toggle('covered', isCovered);
+        if (!isCovered) {
+          const distEdge = Math.min(Math.abs(tx - btnRect.left), Math.abs(tx - pillRight));
+          const swell = Math.max(0, 1 - distEdge / 68);
+          tick.style.transform = `scaleY(${(1 + swell * 0.55).toFixed(2)})`;
+          tick.classList.toggle('hot', distEdge < 34);
+        }
+      });
     }
 
     function applyStep(idx, options = {}) {
@@ -627,7 +706,6 @@
 
       stepBtns.forEach((b, i) => {
         b.setAttribute('aria-selected', i === clamped ? 'true' : 'false');
-        b.classList.toggle('passed', i < clamped);
       });
 
       if (copyCol && !options.skipAnim) {
@@ -636,22 +714,12 @@
         copyCol.classList.add('ps-swap');
       }
 
-      if (counterEl) counterEl.textContent = `${s.num} / 05`;
-      if (kickerEl) kickerEl.textContent = s.kicker;
+      if (circleBadge) circleBadge.textContent = s.num;
       if (titleEl) titleEl.textContent = s.title;
       if (descEl) descEl.textContent = s.desc;
-      if (listEl) listEl.innerHTML = s.highlights.map((h) => `<li>${h}</li>`).join('');
-      if (badgeEl) badgeEl.textContent = s.badge;
       artCanvas.innerHTML = s.svg;
 
-      if (prevBtn) prevBtn.disabled = clamped === 0;
-      if (nextBtn) {
-        const span = nextBtn.querySelector('span');
-        if (span) span.textContent = clamped === PROCESS_STEPS.length - 1 ? 'Start Free' : 'Next Step';
-      }
-
-      updateTicks(clamped);
-      positionLiquidPill(clamped, !options.skipAnim);
+      requestAnimationFrame(() => syncCapsuleAndTicks(!options.skipAnim));
     }
 
     function jumpToStep(idx) {
@@ -672,15 +740,6 @@
 
     stepBtns.forEach((btn) => {
       btn.addEventListener('click', () => jumpToStep(Number(btn.getAttribute('data-step'))));
-    });
-
-    prevBtn?.addEventListener('click', () => {
-      if (activeIdx > 0) jumpToStep(activeIdx - 1);
-    });
-
-    nextBtn?.addEventListener('click', () => {
-      if (activeIdx < PROCESS_STEPS.length - 1) jumpToStep(activeIdx + 1);
-      else window.openLicenseModal?.('quote');
     });
 
     rulerSurface?.addEventListener('keydown', (e) => {
@@ -705,11 +764,10 @@
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', () => positionLiquidPill(activeIdx, false), { passive: true });
-    window.addEventListener('load', () => positionLiquidPill(activeIdx, false), { once: true });
+    window.addEventListener('resize', () => syncCapsuleAndTicks(false), { passive: true });
+    window.addEventListener('load', () => syncCapsuleAndTicks(false), { once: true });
 
     applyStep(0, { force: true, skipAnim: true });
-    requestAnimationFrame(() => positionLiquidPill(0, false));
   }
 
   /* ------------------------------------------------------------------------
