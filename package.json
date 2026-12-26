@@ -3,6 +3,6 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "build": "rm -rf dist && mkdir -p dist && cp -R index.html styles.css script.js stealth-logo.png solutions crowd_peeps audio dist/"
+    "build": "rm -rf dist && mkdir -p dist && cp -R index.html styles.css script.js stealth-logo.png icons solutions crowd_peeps audio dist/"
   }
 }

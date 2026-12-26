@@ -157,103 +157,99 @@
 
     <div class="dot-spacer"><div class="dot-spacer-inner"><div class="dot-spacer-fill"></div></div></div>
 
-    <!-- 2. REAL STEALTH SPLIT-PANE CHROME BROWSER SHOWCASE -->
+    <!-- 2. MINIMAL INTERACTIVE MINDMAP (#lead-surface) -->
     <section id="lead-surface" class="rail-section section-rise">
       <div class="rail-wrap">
         <div class="rail-inner">
           <div class="sec-center-head">
-            <h2 class="sec-h2">Turn Any Competitor's Audience Into Your Sales &amp; Growth.</h2>
+            <h2 class="sec-h2">Turn any competitor's audience into your sales &amp; growth.</h2>
             <p class="sec-lead">
-              Built for solo freelancers, YouTube creators, startups, and full companies. Stealth runs inside your real Chrome — capturing active buyers, subscribers, and commenters while growing your own channels daily.
+              For freelancers, YouTube creators, startups, and companies. One local flow that captures active buyers and grows your channels daily — zero API burn.
             </p>
           </div>
 
-          <div class="app-stage-wrap">
-            <div class="app-mode-bar" role="tablist" aria-label="App execution modes">
-              <button type="button" class="app-mode-pill active" onclick="switchBrowserMode('reels', this)">01 · Reels, Shorts &amp; Comments</button>
-              <button type="button" class="app-mode-pill" onclick="switchBrowserMode('maps', this)">02 · Clients, Maps &amp; Reviews</button>
-              <button type="button" class="app-mode-pill" onclick="switchBrowserMode('warm', this)">03 · Warm-Up &amp; Direct Sales</button>
-              <button type="button" class="app-mode-pill" onclick="switchBrowserMode('feeds', this)">04 · Viral Daily Growth</button>
-            </div>
+          <div class="mindmap-stage">
+            <div class="mindmap-canvas-box" id="mindmapBox">
+              <svg class="mindmap-svg" viewBox="0 0 1000 360" preserveAspectRatio="none" aria-hidden="true">
+                <!-- Left -> Center -->
+                <path class="mindmap-path active" data-mm="0" d="M 330 45 C 405 45, 415 180, 458 180" />
+                <path class="mindmap-path" data-mm="1" d="M 330 135 C 405 135, 415 180, 458 180" />
+                <path class="mindmap-path" data-mm="2" d="M 330 225 C 405 225, 415 180, 458 180" />
+                <path class="mindmap-path" data-mm="3" d="M 330 315 C 405 315, 415 180, 458 180" />
+                <!-- Pulses Left -> Center -->
+                <path class="swarm-path-pulse" stroke="var(--accent-bright)" style="--hop:0" pathLength="1" d="M 330 45 C 405 45, 415 180, 458 180" />
+                <path class="swarm-path-pulse" stroke="var(--accent-bright)" style="--hop:1" pathLength="1" d="M 330 135 C 405 135, 415 180, 458 180" />
+                <path class="swarm-path-pulse" stroke="var(--accent-bright)" style="--hop:2" pathLength="1" d="M 330 225 C 405 225, 415 180, 458 180" />
+                <path class="swarm-path-pulse" stroke="var(--accent-bright)" style="--hop:3" pathLength="1" d="M 330 315 C 405 315, 415 180, 458 180" />
 
-            <div class="stealth-split-shell">
-              <!-- LEFT: EMBEDDED REAL CHROME BROWSER -->
-              <div class="browser-pane-mock">
-                <div class="b-tabbar">
-                  <div class="b-brand-mini">
-                    <img src="./stealth-logo.png" alt="Stealth" width="18" height="18">
-                    <span>Stealth Browser</span>
-                  </div>
-                  <div class="b-tab-chip" id="browserTabTitle">Instagram · @rival_agency/reels</div>
-                  <div class="b-profile-pill">
-                    <span style="width:7px;height:7px;border-radius:50%;background:var(--emerald-bright);"></span>
-                    <span>Default Profile</span>
-                  </div>
-                </div>
+                <!-- Center -> Right -->
+                <path class="mindmap-path active" data-mm="0" d="M 542 180 C 585 180, 595 45, 670 45" />
+                <path class="mindmap-path" data-mm="1" d="M 542 180 C 585 180, 595 135, 670 135" />
+                <path class="mindmap-path" data-mm="2" d="M 542 180 C 585 180, 595 225, 670 225" />
+                <path class="mindmap-path" data-mm="3" d="M 542 180 C 585 180, 595 315, 670 315" />
+                <!-- Pulses Center -> Right -->
+                <path class="swarm-path-pulse" stroke="var(--emerald-bright)" style="--hop:0.5" pathLength="1" d="M 542 180 C 585 180, 595 45, 670 45" />
+                <path class="swarm-path-pulse" stroke="var(--emerald-bright)" style="--hop:1.5" pathLength="1" d="M 542 180 C 585 180, 595 135, 670 135" />
+                <path class="swarm-path-pulse" stroke="var(--emerald-bright)" style="--hop:2.5" pathLength="1" d="M 542 180 C 585 180, 595 225, 670 225" />
+                <path class="swarm-path-pulse" stroke="var(--emerald-bright)" style="--hop:3.5" pathLength="1" d="M 542 180 C 585 180, 595 315, 670 315" />
+              </svg>
 
-                <div class="b-navbar">
-                  <span class="mono" style="font-size:12px; color:var(--ink-muted);">&larr; &rarr; &#x21bb;</span>
-                  <div class="b-url-bar">
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                    <span id="browserUrlText">https://instagram.com/rival_agency/reels/</span>
-                  </div>
-                  <span class="mono" style="font-size:11px; padding:4px 9px; border-radius:6px; border:1px solid var(--line); color:var(--ink-muted);">Split</span>
-                </div>
-
-                <div class="b-viewport">
-                  <div class="b-scan-line"></div>
-                  <div class="b-hud-pill">
-                    <i></i>
-                    <span id="browserHudText">Agent Running · Extracting Reel "others" likers &amp; comments...</span>
-                  </div>
-
-                  <div class="b-target-grid" id="browserTargetGrid"></div>
-
-                  <div style="position:relative; z-index:2; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-family:var(--font-mono); font-size:11px; color:var(--ink-muted);">
-                    <span id="browserFootStatus">LOCAL CHROME SESSION · 0 API TOKENS BURNED</span>
-                    <span style="color:var(--emerald-bright);">HUMAN PACING ACTIVE</span>
-                  </div>
-                </div>
+              <!-- Left: Sources -->
+              <div class="mindmap-col">
+                <button type="button" class="mm-node active" data-mm="0" onclick="selectMindmap(0)">
+                  <span class="mm-node-title">Instagram &amp; Reels</span>
+                  <span class="mm-node-meta">LIKERS + COMMENTS</span>
+                </button>
+                <button type="button" class="mm-node" data-mm="1" onclick="selectMindmap(1)">
+                  <span class="mm-node-title">YouTube &amp; Shorts</span>
+                  <span class="mm-node-meta">VIEWER INTENT</span>
+                </button>
+                <button type="button" class="mm-node" data-mm="2" onclick="selectMindmap(2)">
+                  <span class="mm-node-title">Google Maps &amp; Reviews</span>
+                  <span class="mm-node-meta">1–3★ GAPS</span>
+                </button>
+                <button type="button" class="mm-node" data-mm="3" onclick="selectMindmap(3)">
+                  <span class="mm-node-title">LinkedIn &amp; X</span>
+                  <span class="mm-node-meta">B2B + CREATORS</span>
+                </button>
               </div>
 
-              <!-- RIGHT: DOCKED STEALTH AI COCKPIT -->
-              <div class="cockpit-pane-mock">
-                <div class="cockpit-top-strip">
-                  <div style="display:flex; align-items:center; gap:9px;">
-                    <span class="ok-h26-logo-badge" style="width:28px; height:28px; border-radius:7px;">
-                      <img src="./stealth-logo.png" alt="Stealth" style="width:18px; height:18px;">
-                    </span>
-                    <div>
-                      <div style="font-size:13.5px; font-weight:600; color:var(--ink);">Stealth AI</div>
-                      <div class="mono" style="font-size:10.5px; color:var(--ink-muted);">LOCAL DESKTOP ENGINE</div>
-                    </div>
-                  </div>
-                  <span class="cockpit-tag green">Safe Pacing</span>
+              <!-- Center: Stealth Core -->
+              <div class="mm-hub">
+                <div class="mm-hub-core">
+                  <img src="./stealth-logo.png" alt="Stealth AI">
                 </div>
+                <span class="mm-hub-label">Local Chrome · $0 API</span>
+              </div>
 
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-                  <div style="padding:12px; border-radius:10px; background:var(--surface-elev); border:1px solid var(--line);">
-                    <div class="mono" style="font-size:10.5px; color:var(--ink-muted);">CAPTURED LOCALLY</div>
-                    <div class="tnum" id="cockpitCapturedCount" style="font-size:1.55rem; font-weight:600; color:var(--ink);">1,420</div>
-                  </div>
-                  <div style="padding:12px; border-radius:10px; background:var(--surface-elev); border:1px solid var(--line);">
-                    <div class="mono" style="font-size:10.5px; color:var(--ink-muted);">API COST</div>
-                    <div class="tnum" style="font-size:1.55rem; font-weight:600; color:var(--emerald-bright);">$0.00</div>
-                  </div>
-                </div>
-
-                <div class="cockpit-feed" id="cockpitLeadFeed"></div>
-
-                <div style="display:flex; gap:8px; padding-top:8px; border-top:1px solid var(--line);">
-                  <button type="button" class="btn-flat" style="flex:1; font-size:12px;" onclick="openLicenseModal('download')">Download Browser</button>
-                  <button type="button" class="btn-flat" style="flex:1; font-size:12px; border-color:var(--accent);" onclick="openLicenseModal('quote')">Get Lifetime Key</button>
-                </div>
+              <!-- Right: Outcomes -->
+              <div class="mindmap-col">
+                <button type="button" class="mm-node outcome active" data-mm="0" onclick="selectMindmap(0)">
+                  <span class="mm-node-title">Warm Buyers In Chrome</span>
+                  <span class="mm-node-meta">HUMAN PACED</span>
+                </button>
+                <button type="button" class="mm-node outcome" data-mm="1" onclick="selectMindmap(1)">
+                  <span class="mm-node-title">Grow Subscribers &amp; Reach</span>
+                  <span class="mm-node-meta">VIRAL LOOP</span>
+                </button>
+                <button type="button" class="mm-node outcome" data-mm="2" onclick="selectMindmap(2)">
+                  <span class="mm-node-title">Flip Unhappy Rival Clients</span>
+                  <span class="mm-node-meta">CONTEXT DM</span>
+                </button>
+                <button type="button" class="mm-node outcome" data-mm="3" onclick="selectMindmap(3)">
+                  <span class="mm-node-title">Daily Feeds &amp; CSV Export</span>
+                  <span class="mm-node-meta">OWNED FOREVER</span>
+                </button>
               </div>
             </div>
+
+            <p class="mindmap-caption" id="mindmapCaption">
+              Pulls competitor Reel likers &amp; "price?" commenters &rarr; warms them in your Chrome profile &rarr; closes sales &amp; builds followers without ads.
+            </p>
           </div>
 
           <div class="cmd-footer-bar">
-            <span style="font-size:0.95rem; color:var(--ink-body);">Every phone, email, handle &amp; review stays in your own local database — export to Excel in 1 click.</span>
+            <span style="font-size:0.95rem; color:var(--ink-body);">Click any channel to trace the flow — zero cloud proxies, zero monthly token bills.</span>
             <button type="button" class="button05 button05--primary" onclick="openLicenseModal('quote')">
               <span class="button05_bg"></span>
               <span data-text="Get Lifetime Key" class="button05_inner">

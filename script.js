@@ -354,163 +354,74 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Real Stealth Split-Pane Chrome Browser Mode Switcher
+     7. Minimal Interactive Mindmap Controller
      ------------------------------------------------------------------------ */
-  const BROWSER_MODES = {
-    reels: {
-      tab: 'Instagram & YouTube · Rival Audience',
-      url: 'https://instagram.com/rival_channel/reels/',
-      hud: 'Agent Running · Capturing Reel likers, YouTube commenters & active buyers...',
-      foot: 'FOR CREATORS, CHANNELS & BRANDS · $0 API FEES',
-      captured: '1,420',
-      targets: [
-        { cls: 'hot', tag: 'COMMENT · BUYER INTENT', title: '@arjun_studio', sub: 'Asked "Price & link?" on rival Reel 2m ago' },
-        { cls: 'win', tag: 'SHORTS & REEL LIKERS', title: '1,420 Active Viewers', sub: 'Pulled straight from high-engagement rival drops' },
-        { cls: '', tag: 'YOUTUBE COMMENTS', title: '312 Channel Subscribers', sub: 'People asking for tools & alternatives in comments' },
-        { cls: 'win', tag: 'VIRAL LOOP READY', title: 'SQLite + CSV Owned', sub: 'Use for DMs, collabs, or instant sales outreach' },
-      ],
-      feed: [
-        { name: '@arjun_studio', meta: 'Asked "Price?" on Reel', badge: 'HOT BUYER', cls: 'red' },
-        { name: 'YouTube Commenter', meta: 'Asked for alternative', badge: 'WARMED ✓', cls: 'green' },
-        { name: '@creator_hub', meta: 'Rival Reel liker', badge: 'DM SENT', cls: 'red' },
-        { name: 'audience_export.csv', meta: '1,420 active profiles', badge: 'EXPORTED', cls: 'green' },
-      ],
-    },
-    maps: {
-      tab: 'Google Maps · Freelance & B2B Clients',
-      url: 'https://google.com/maps/search/businesses',
-      hud: 'Agent Running · Pulling websites, phones & 1–3★ rival reviews...',
-      foot: 'FREELANCERS · AGENCIES · STARTUPS · COMPANIES',
-      captured: '684',
-      targets: [
-        { cls: 'hot', tag: '2★ RIVAL REVIEW', title: '"Slow support & delays"', sub: 'Turn frustrated rival customers into your clients' },
-        { cls: 'win', tag: 'DIRECT CONTACTS', title: '312 Companies Mapped', sub: 'Websites, phones, emails & LinkedIn handles ready' },
-        { cls: '', tag: 'FREELANCE & AGENCY', title: '42 Local Leads Ranked', sub: 'Spots businesses needing better sites, ads, or video' },
-        { cls: 'win', tag: 'WIN-OVER QUEUE', title: 'Personalized Pitch', sub: 'Reaches out calmly with the exact fix they want' },
-      ],
-      feed: [
-        { name: '2★ Reviewer · Local', meta: '"No reply for 10 days"', badge: 'WIN-OVER', cls: 'red' },
-        { name: 'Apex Studio · +91-98...', meta: 'Site + IG + Direct Mail', badge: 'MAPPED ✓', cls: 'green' },
-        { name: 'SaaS Startup · LI', meta: 'Founder & growth lead', badge: 'QUEUED', cls: 'red' },
-        { name: 'clients_list.xlsx', meta: '684 verified contacts', badge: 'SAVED', cls: 'green' },
-      ],
-    },
-    warm: {
-      tab: 'Chrome Warm-Up · Sales & Subscribers',
-      url: 'https://instagram.com/direct/inbox/',
-      hud: 'Agent Running · Human-paced warm-up + personal DM for sales...',
-      foot: 'ZERO CLOUD BOTS · REAL CHROME SESSION',
-      captured: '391',
-      targets: [
-        { cls: 'win', tag: 'STEP 01 · NOTICE YOU', title: 'Follow + Story View', sub: 'Prospect sees your channel before any message' },
-        { cls: 'hot', tag: 'STEP 02 · HUMAN PACING', title: '45–110ms Keystrokes', sub: 'Natural pauses keep every account safe' },
-        { cls: 'win', tag: 'STEP 03 · REAL CONTEXT', title: 'Zero Cold Spam', sub: 'Mentions their comment, niche, or rival review' },
-        { cls: '', tag: 'STEP 04 · CLOSE SALE', title: '"Send link / pricing"', sub: 'Converts viewers and leads straight to WhatsApp or site' },
-      ],
-      feed: [
-        { name: '@rahul_traders', meta: 'Warm DM replied', badge: 'SALE CLOSED ✓', cls: 'green' },
-        { name: 'YouTube Viewer', meta: 'Subscribed & replied', badge: 'CONVERTED ✓', cls: 'green' },
-        { name: '@kora_supply', meta: 'Human pause: 48s', badge: 'WARMING', cls: 'red' },
-        { name: 'Chrome Trust Shield', meta: '0 flags · Local IP', badge: '100% SAFE', cls: 'green' },
-      ],
-    },
-    feeds: {
-      tab: 'Viral Growth · IG · YT · LI · X · FB',
-      url: 'https://stealth.local/viral-growth',
-      hud: 'Agent Running · Posting daily offers & content across every channel...',
-      foot: 'GO VIRAL · BUILD AUDIENCE · COMPOUND SALES',
-      captured: '48,300',
-      targets: [
-        { cls: 'hot', tag: 'REELS & SHORTS', title: 'Daily Viral Hooks', sub: 'Keeps rival viewers coming back to your channel' },
-        { cls: 'win', tag: 'LINKEDIN & X', title: 'Founder & Creator Posts', sub: 'Turns profile traffic into inbound clients & users' },
-        { cls: '', tag: 'FACEBOOK + GROUPS', title: 'Community Offer Drops', sub: 'Auto-published from your signed-in Chrome' },
-        { cls: 'win', tag: 'COMPOUNDING REACH', title: 'You Own Every Follower', sub: 'No external scheduler fees — grows your brand 24/7' },
-      ],
-      feed: [
-        { name: 'Instagram Reel', meta: 'Published · Viral Hook', badge: 'LIVE ✓', cls: 'green' },
-        { name: 'YouTube Shorts', meta: 'Engaged 140 commenters', badge: 'GROWING ✓', cls: 'green' },
-        { name: 'LinkedIn Post', meta: 'Inbound client DM', badge: 'LIVE ✓', cls: 'green' },
-        { name: 'X / Twitter Thread', meta: 'Auto-posted · 4.2K views', badge: 'VIRAL', cls: 'red' },
-      ],
-    },
-  };
-
-  window.switchBrowserMode = (key, btn) => {
-    if (btn) {
-      document.querySelectorAll('.app-mode-pill').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-    }
-    const m = BROWSER_MODES[key] || BROWSER_MODES.reels;
-    const tEl = document.getElementById('browserTabTitle');
-    const uEl = document.getElementById('browserUrlText');
-    const hEl = document.getElementById('browserHudText');
-    const fEl = document.getElementById('browserFootStatus');
-    const cEl = document.getElementById('cockpitCapturedCount');
-    const gEl = document.getElementById('browserTargetGrid');
-    const feedEl = document.getElementById('cockpitLeadFeed');
-
-    if (tEl) tEl.textContent = m.tab;
-    if (uEl) uEl.textContent = m.url;
-    if (hEl) hEl.textContent = m.hud;
-    if (fEl) fEl.textContent = m.foot;
-    if (cEl) cEl.textContent = m.captured;
-
-    if (gEl) {
-      gEl.innerHTML = m.targets.map((card) => `
-        <div class="b-target-card ${card.cls}">
-          <span class="mono" style="font-size:10px; color:var(--accent-bright);">${card.tag}</span>
-          <strong style="font-size:0.94rem; color:var(--ink);">${card.title}</strong>
-          <span style="font-size:12px; color:var(--ink-muted); line-height:1.4;">${card.sub}</span>
-        </div>`).join('');
-    }
-    if (feedEl) {
-      feedEl.innerHTML = m.feed.map((row) => `
-        <div class="cockpit-lead-row">
-          <div style="min-width:0;">
-            <div style="font-size:13px; font-weight:600; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${row.name}</div>
-            <div style="font-size:11.5px; color:var(--ink-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${row.meta}</div>
-          </div>
-          <span class="cockpit-tag ${row.cls}">${row.badge}</span>
-        </div>`).join('');
-    }
-  };
-
-  /* ------------------------------------------------------------------------
-     8. Integrations 3-Row Social & Lead App Marquee + Liquid-Glass Pill Lens
-     ------------------------------------------------------------------------ */
-  const SOCIAL_LEAD_APPS = [
-    { name: 'Instagram', color: '#E1306C', connected: true, desc: 'Pulls Reel "others" likers, price-asking comments & competitor followers — warms & DMs in Chrome.', icon: '<rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="var(--cutout)" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="var(--cutout)"/>' },
-    { name: 'LinkedIn', color: '#0A66C2', connected: true, desc: 'Extracts B2B decision makers engaging with rival posts & connects with personalized notes.', icon: '<rect x="2" y="2" width="20" height="20" rx="4" fill="currentColor"/><path d="M7.5 10.5v6.5M7.5 7.2v.6M11.2 17v-6.5m0 2.2a2.7 2.7 0 0 1 5.3 0V17" fill="none" stroke="var(--cutout)" stroke-width="2.1" stroke-linecap="round"/>' },
-    { name: 'Google Maps', color: '#EA4335', connected: true, desc: 'Maps local & global competitors, websites, phones, emails & 1–3★ customer reviews.', icon: '<path d="M12 2C7.8 2 4.5 5.2 4.5 9.3c0 5.4 7.5 12.7 7.5 12.7s7.5-7.3 7.5-12.7C19.5 5.2 16.2 2 12 2Z" fill="currentColor"/><circle cx="12" cy="9.3" r="2.8" fill="var(--cutout)"/>' },
-    { name: 'Facebook', color: '#1877F2', connected: true, desc: 'Scrapes public rival pages & niche groups, warms members, and auto-publishes offers.', icon: '<circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M13.5 13h2.2l.4-2.8h-2.6V8.5c0-.8.4-1.3 1.3-1.3h1.4V4.7c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5v2.1H8.4V13h2.4v7h2.7v-7Z" fill="var(--cutout)"/>' },
-    { name: 'X / Twitter', color: '#ffffff', lightColor: '#0f172a', connected: true, desc: 'Monitors rival replies, warms prospects calmly, and schedules high-converting threads.', icon: '<path d="M18.3 3H21l-6.6 7.5L22 21h-6l-4.7-6.2L5.9 21H3.2l7-8L3 3h6.1l4.2 5.6L18.3 3Zm-1 16.2h1.6L8.2 4.7H6.5l10.8 14.5Z" fill="currentColor"/>' },
-    { name: 'YouTube', color: '#FF0000', connected: true, desc: 'Finds buyers commenting on competitor tutorials & Shorts and replies with your offer.', icon: '<rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="currentColor"/><polygon points="10,8.5 16.2,12 10,15.5" fill="var(--cutout)"/>' },
-    { name: 'TikTok', color: '#FE2C55', connected: true, desc: 'Captures viral rival comment intent and tracks creator audiences across niches.', icon: '<path d="M16.5 3c.5 2.4 2.2 4 4.5 4.3v3.1c-1.7-.1-3.3-.6-4.5-1.5v6.4a5.5 5.5 0 1 1-4.8-5.45v3.2a2.4 2.4 0 1 0 1.7 2.25V3h3.1Z" fill="currentColor"/>' },
-    { name: 'Reddit', color: '#FF4500', connected: true, desc: 'Spots live buying threads in niche subreddits so you reply first without spam.', icon: '<circle cx="12" cy="12" r="10" fill="currentColor"/><ellipse cx="12" cy="13.8" rx="5.5" ry="3.8" fill="var(--cutout)"/><circle cx="10" cy="13.5" r="0.95" fill="currentColor"/><circle cx="14" cy="13.5" r="0.95" fill="currentColor"/><path d="M12 10l1.6-3.4 2.4.6" fill="none" stroke="var(--cutout)" stroke-width="1.4" stroke-linecap="round"/><circle cx="16.5" cy="7.4" r="1.1" fill="var(--cutout)"/>' },
-    { name: 'WhatsApp', color: '#25D366', connected: true, desc: 'Closes warm buyers directly on WhatsApp with quote & catalog handoff.', icon: '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Z" fill="currentColor"/><path d="M9.1 8.2c-.3-.6-.6-.6-.9-.6h-.7c-.3 0-.7.1-1 .5s-1.3 1.2-1.3 3 1.3 3.5 1.5 3.7c.2.3 2.5 4 6.2 5.4 3 .1 3.7-.6 4.4-1.2.6-.6.8-1.4.8-1.8 0-.3-.3-.4-.6-.6l-2.1-1c-.3-.1-.5-.2-.8.2l-.9 1.1c-.2.2-.4.2-.7.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.7l.7-.8c.2-.2.2-.4.3-.6s0-.5-.1-.7l-1-2.2Z" fill="var(--cutout)"/>' },
-    { name: 'Threads', color: '#ffffff', lightColor: '#0f172a', connected: true, desc: 'Cross-posts daily brand proof and tracks competitor replies in real time.', icon: '<path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2Zm3.9 12.1c-.4 2.4-2.1 3.8-4.4 3.8-2.6 0-4.4-1.9-4.4-4.8 0-3 1.9-5 4.6-5 1.6 0 2.9.6 3.7 1.7l-1.5 1.1c-.5-.6-1.3-.9-2.2-.9-1.5 0-2.5 1.2-2.5 3.1 0 1.9 1 3.1 2.4 3.1 1.1 0 2-.6 2.3-1.6h-2.4v-1.6h4.5c.1.4.1.8-.1 1.1Z" fill="currentColor"/>' },
-    { name: 'Telegram', color: '#26A5E4', connected: true, desc: 'Tracks public buyer communities & routes hot leads straight to your team.', icon: '<circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M17.3 7.6 6.1 11.9c-.8.3-.8.8-.1 1l2.8.9 6.6-4.1c.3-.2.6-.1.4.1l-5.3 4.8-.2 3c.3 0 .4-.1.6-.3l1.4-1.4 2.9 2.1c.5.3.9.1 1-.5l1.9-8.8c.2-.8-.3-1.1-.8-1Z" fill="var(--cutout)"/>' },
-    { name: 'Discord', color: '#5865F2', connected: true, desc: 'Discovers niche SaaS & creator communities looking for alternatives.', icon: '<path d="M19.5 6.4A15.4 15.4 0 0 0 15.7 5l-.4.9a14 14 0 0 0-6.6 0L8.3 5a15.4 15.4 0 0 0-3.8 1.4C2.1 10 1.5 13.5 1.8 17a15.6 15.6 0 0 0 4.7 2.4l1-1.6a10 10 0 0 1-1.6-.8l.4-.3a11.1 11.1 0 0 0 11.4 0l.4.3a10 10 0 0 1-1.6.8l1 1.6a15.6 15.6 0 0 0 4.7-2.4c.4-4-.7-7.5-2.7-10.6ZM9.3 14.8c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.7.8 1.6 1.8c0 1-.7 1.8-1.6 1.8Zm5.4 0c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.7.8 1.6 1.8c0 1-.7 1.8-1.6 1.8Z" fill="currentColor"/>' },
-    { name: 'Gmail', color: '#EA4335', connected: true, desc: 'Exports verified competitor website emails for instant warm outreach.', icon: '<path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5H17v-7.5l-5 3.7-5-3.7V19H4.5A1.5 1.5 0 0 1 3 17.5v-11Z" fill="currentColor"/>' },
-    { name: 'Slack', color: '#E01E5A', connected: true, desc: 'Pushes instant alerts when a rival gets a 1–2★ review or "price?" comment.', icon: '<path d="M6 15a1.5 1.5 0 1 1-1.5-1.5H6V15Zm.8 0a1.5 1.5 0 0 1 3 0v3.8a1.5 1.5 0 0 1-3 0V15ZM9 6a1.5 1.5 0 1 1 1.5-1.5V6H9Zm0 .8a1.5 1.5 0 0 1 0 3H5.2a1.5 1.5 0 0 1 0-3H9ZM18 9a1.5 1.5 0 1 1 1.5 1.5H18V9Zm-.8 0a1.5 1.5 0 0 1-3 0V5.2a1.5 1.5 0 0 1 3 0V9ZM15 18a1.5 1.5 0 1 1-1.5 1.5V18H15Zm0-.8a1.5 1.5 0 0 1 0-3h3.8a1.5 1.5 0 0 1 0 3H15Z" fill="currentColor"/>' },
-    { name: 'HubSpot', color: '#FF7A59', connected: true, desc: 'Syncs clean enriched rival buyer sheets via 1-click CSV import.', icon: '<path d="M16.8 9.2V6.6a1.8 1.8 0 1 0-1.6 0v2.6a4.5 4.5 0 0 0-2.5 1.2L6.9 6.6a2 2 0 1 0-1 1.4l5.6 3.7a4.5 4.5 0 0 0-.2 1.3 4.5 4.5 0 0 0 8.9 1 4.5 4.5 0 0 0-3.4-4.8Zm-.8 6a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6Z" fill="currentColor"/>' },
-    { name: 'Salesforce', color: '#00A1E0', connected: true, desc: 'Exports territory-mapped leads ready for enterprise SDR teams.', icon: '<path d="M9.8 6.2a4.4 4.4 0 0 1 7.6 1.2A3.7 3.7 0 0 1 21 11.1a3.8 3.8 0 0 1-3.6 3.8H7.1A4.1 4.1 0 0 1 6.7 7a4.3 4.3 0 0 1 3.1-.8Z" fill="currentColor" transform="translate(0 2)"/>' },
-    { name: 'Apollo.io', color: '#F59E0B', connected: true, desc: 'Replaces expensive monthly Apollo credits with unlimited local Maps & LinkedIn scraping.', icon: '<path d="M12 2.5 21 19.5h-4.2l-1.9-3.8H9.1l-1.9 3.8H3L12 2.5Zm0 6.8-1.7 3.5h3.4L12 9.3Z" fill="currentColor"/>' },
-    { name: 'Clay', color: '#10B981', connected: true, desc: 'Enriches rival domains, socials & contact details locally — zero credit burn.', icon: '<path d="M8.5 5A5.5 5.5 0 1 0 14 10.5 5.5 5.5 0 0 0 8.5 5Zm7 8A5.5 5.5 0 1 0 21 18.5 5.5 5.5 0 0 0 15.5 13Z" fill="currentColor"/>' },
-    { name: 'Hunter.io', color: '#FF5722', connected: true, desc: 'Finds website decision-maker emails directly from Google Maps competitor URLs.', icon: '<path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 15.5a5.5 5.5 0 1 1 5.5-5.5 5.5 5.5 0 0 1-5.5 5.5Zm0-8a2.5 2.5 0 1 0 2.5 2.5A2.5 2.5 0 0 0 12 9.5Z" fill="currentColor"/>' },
-    { name: 'Notion', color: '#ffffff', lightColor: '#0f172a', connected: true, desc: 'Exports organized rival battlecards, review gaps & lead lists cleanly.', icon: '<path d="M4.5 4.5 15.5 3.6l4 2.8v13.1l-11 1L4.5 17V4.5Zm3.8 4.2v7.8h1.8v-4.6l3.4 4.6h1.9V8.7h-1.8v4.5l-3.3-4.5H8.3Z" fill="currentColor"/>' },
-    { name: 'Airtable', color: '#FCB400', connected: true, desc: 'Feeds structured multi-platform buyer databases directly from local SQLite.', icon: '<path d="M11.3 3.3 3.5 6.5l7.8 3.2 7.8-3.2-7.8-3.2Zm9.2 4.6-8.4 3.4v8.2l8.4-3.4V7.9Zm-17 .2v8l7.3 3v-8.1L3.5 8.1Z" fill="currentColor"/>' },
-    { name: 'Zapier', color: '#FF4F00', connected: true, desc: 'Triggers custom follow-ups whenever Stealth logs a high-intent reply.', icon: '<path d="M13.5 3h-3v6.2L6.1 4.8 4 7l4.4 4.4H2.2v3h6.2L4 18.8 6.1 21l4.4-4.4V22h3v-5.4l4.4 4.4 2.1-2.2-4.4-4.4h6.2v-3h-6.2L20 7l-2.1-2.2-4.4 4.4V3Z" fill="currentColor"/>' },
-    { name: 'Shopify', color: '#95BF47', connected: true, desc: 'Finds D2C store buyers leaving questions on rival ads and Reels.', icon: '<path d="M18.2 6.8c0-.2-.2-.3-.4-.3h-1.5c-.4-1.5-1.4-2.5-2.8-2.5-.5 0-.9.1-1.3.3-.4-.4-.9-.6-1.5-.6-1.6 0-2.9 1.4-3.2 3.1L5.8 7.3c-.3.1-.5.3-.5.6L4 19.2c0 .3.2.6.5.6l10.2 1.7 5.2-1.2-1.7-13.5Z" fill="currentColor"/>' },
-    { name: 'Excel / CSV', color: '#107C41', connected: true, desc: '1-click export of every scraped follower, phone, email & review with zero limits.', icon: '<rect x="3" y="3" width="18" height="18" rx="3" fill="currentColor"/><path d="m8.2 8.2 7.6 7.6m0-7.6-7.6 7.6" stroke="var(--cutout)" stroke-width="2.2" stroke-linecap="round"/>' },
+  const MINDMAP_CAPTIONS = [
+    'Pulls competitor Reel likers & "price?" commenters → warms them in your Chrome profile → closes sales & builds followers without ads.',
+    'Finds buyers & subscribers commenting on rival YouTube Shorts → engages authentically → routes traffic back to your channel.',
+    'Extracts 1–3★ Google Maps reviews & direct business contacts → flips frustrated rival customers into your warm clients.',
+    'Connects with startup founders & creators on LinkedIn & X → publishes daily offers → exports every lead to CSV forever.',
   ];
 
-  function buildTileHtml(app, isVivid) {
-    const col = isVivid ? (getTheme() === 'light' && app.lightColor ? app.lightColor : app.color) : 'currentColor';
-    const cutout = isVivid ? '#ffffff' : 'var(--tile-bg)';
+  let mindmapTimer = null;
+
+  window.selectMindmap = (idx, fromUser = true) => {
+    document.querySelectorAll('#mindmapBox [data-mm]').forEach((el) => {
+      el.classList.toggle('active', Number(el.getAttribute('data-mm')) === idx);
+    });
+    const cap = document.getElementById('mindmapCaption');
+    if (cap) cap.textContent = MINDMAP_CAPTIONS[idx] || MINDMAP_CAPTIONS[0];
+    if (fromUser && mindmapTimer) {
+      clearInterval(mindmapTimer);
+      mindmapTimer = null;
+    }
+  };
+
+  function initMindmap() {
+    let cur = 0;
+    window.selectMindmap(0, false);
+    if (!REDUCED_MOTION) {
+      mindmapTimer = setInterval(() => {
+        cur = (cur + 1) % 4;
+        window.selectMindmap(cur, false);
+      }, 4200);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     8. Integrations 3-Row Real Brand Logos Marquee + Liquid-Glass Pill Lens
+     ------------------------------------------------------------------------ */
+  const SOCIAL_LEAD_APPS = [
+    { name: 'Instagram', icon: 'instagram', connected: true, desc: 'Pulls Reel "others" likers, price-asking comments & competitor followers — warms & DMs in Chrome.' },
+    { name: 'LinkedIn', icon: 'linkedin', connected: true, desc: 'Extracts B2B decision makers engaging with rival posts & connects with personalized notes.' },
+    { name: 'Google Maps', icon: 'googlemaps', connected: true, desc: 'Maps local & global competitors, websites, phones, emails & 1–3★ customer reviews.' },
+    { name: 'Facebook', icon: 'facebook', connected: true, desc: 'Scrapes public rival pages & niche groups, warms members, and auto-publishes offers.' },
+    { name: 'X / Twitter', icon: 'x', invertLight: true, connected: true, desc: 'Monitors rival replies, warms prospects calmly, and schedules high-converting threads.' },
+    { name: 'YouTube', icon: 'youtube', connected: true, desc: 'Finds buyers commenting on competitor tutorials & Shorts and replies with your offer.' },
+    { name: 'TikTok', icon: 'tiktok', connected: true, desc: 'Captures viral rival comment intent and tracks creator audiences across niches.' },
+    { name: 'Reddit', icon: 'reddit', connected: true, desc: 'Spots live buying threads in niche subreddits so you reply first without spam.' },
+    { name: 'WhatsApp', icon: 'whatsapp', connected: true, desc: 'Closes warm buyers directly on WhatsApp with quote & catalog handoff.' },
+    { name: 'Threads', icon: 'threads', invertLight: true, connected: true, desc: 'Cross-posts daily brand proof and tracks competitor replies in real time.' },
+    { name: 'Telegram', icon: 'telegram', connected: true, desc: 'Tracks public buyer communities & routes hot leads straight to your team.' },
+    { name: 'Discord', icon: 'discord', connected: true, desc: 'Discovers niche SaaS & creator communities looking for alternatives.' },
+    { name: 'Gmail', icon: 'gmail', connected: true, desc: 'Exports verified competitor website emails for instant warm outreach.' },
+    { name: 'Slack', icon: 'slack', connected: true, desc: 'Pushes instant alerts when a rival gets a 1–2★ review or "price?" comment.' },
+    { name: 'HubSpot', icon: 'hubspot', connected: true, desc: 'Syncs clean enriched rival buyer sheets via 1-click CSV import.' },
+    { name: 'Salesforce', icon: 'salesforce', connected: true, desc: 'Exports territory-mapped leads ready for enterprise SDR teams.' },
+    { name: 'Apollo.io', icon: 'apollo', connected: true, desc: 'Replaces expensive monthly Apollo credits with unlimited local Maps & LinkedIn scraping.' },
+    { name: 'Mail / OSINT', icon: 'mailgun', connected: true, desc: 'Extracts direct decision-maker emails straight from competitor domains.' },
+    { name: 'Notion', icon: 'notion', connected: true, desc: 'Exports organized rival lists, review gaps & outreach notes cleanly.' },
+    { name: 'Airtable', icon: 'airtable', connected: true, desc: 'Feeds structured multi-platform buyer databases directly from local SQLite.' },
+    { name: 'Zapier', icon: 'zapier', connected: true, desc: 'Triggers custom follow-ups whenever Stealth logs a high-intent reply.' },
+    { name: 'Shopify', icon: 'shopify', connected: true, desc: 'Finds D2C store buyers leaving questions on rival ads and Reels.' },
+    { name: 'Google Sheets', icon: 'googlesheets', connected: true, desc: '1-click export of every scraped follower, phone, email & review with zero limits.' },
+    { name: 'Stripe', icon: 'stripe', connected: true, desc: 'Turn warm conversations into paid checkouts without monthly SaaS overhead.' },
+  ];
+
+  function buildTileHtml(app) {
     return `
-      <div class="app-tile" data-app="${app.name}" data-connected="${app.connected}">
-        <svg viewBox="0 0 24 24" style="color:${col}; --cutout:${cutout};" aria-hidden="true">${app.icon}</svg>
+      <div class="app-tile" data-app="${app.name}" data-connected="${app.connected}"${app.invertLight ? ' data-invert-light="true"' : ''}>
+        <img class="app-logo" src="./icons/${app.icon}.svg" alt="${app.name}">
         <span class="app-name">${app.name}</span>
       </div>`;
   }
@@ -528,14 +439,14 @@
     ];
 
     function renderRows() {
-      const renderLayer = (container, isVivid) => {
+      const renderLayer = (container) => {
         container.innerHTML = rows.map((rowApps, rIdx) => {
           const doubled = [...rowApps, ...rowApps, ...rowApps];
-          return `<div class="marquee-row" data-row="${rIdx}">${doubled.map((a) => buildTileHtml(a, isVivid)).join('')}</div>`;
+          return `<div class="marquee-row" data-row="${rIdx}">${doubled.map((a) => buildTileHtml(a)).join('')}</div>`;
         }).join('');
       };
-      renderLayer(muted, false);
-      renderLayer(vivid, true);
+      renderLayer(muted);
+      renderLayer(vivid);
     }
     renderRows();
 
@@ -1087,7 +998,7 @@
     initScrollReveals();
     initHeroWave();
     initSegmentedGroups();
-    window.switchBrowserMode('reels');
+    initMindmap();
     initMarquee();
     renderYamlLines(2, 5);
     initCustomers();
