@@ -3,12 +3,12 @@
    1:1 Transition & Layout System + Stealth Red (#dc2626) & Emerald (#059669)
    ========================================================================== */
 
-@import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap");
 
 :root {
   --font-sans: "Inter Tight", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-tight: "Inter Tight", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-mono: "Inter Tight", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Structural Rail & Spacing Tokens (exact Swarm AI proportions) */
   --rail: 14px;
@@ -2102,9 +2102,8 @@ button {
 }
 
 .ps-kicker {
-  font-size: 11.5px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.85rem;
+  font-weight: 500;
   color: var(--ink-muted);
   padding-left: 12px;
   border-left: 1px solid var(--line-strong);
@@ -2241,9 +2240,9 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
   color: var(--emerald-bright);
 }
 
@@ -3550,13 +3549,50 @@ button {
 
 .modal-vault {
   width: 100%;
-  max-width: 480px;
+  max-width: 440px;
   background: var(--surface);
   border: 1px solid var(--line-strong);
   border-radius: 18px;
   padding: 28px;
   box-shadow: var(--shadow-elev);
   text-align: center;
+  font-family: var(--font-sans);
+}
+
+.modal-title {
+  font-family: var(--font-tight);
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+
+.beta-seat-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+
+.beta-seat-head strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.modal-status-banner {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.45;
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  text-align: left;
 }
 
 .plan-switch {
@@ -3599,14 +3635,14 @@ button {
 }
 
 .beta-pill {
-  padding: 8px 6px;
+  padding: 10px 8px;
   border-radius: 8px;
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink-muted);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 500;
   transition: all 0.18s ease;
 }
 
@@ -3638,13 +3674,13 @@ button {
 .input-wrap input,
 .input-wrap textarea {
   width: 100%;
-  padding: 10px 0;
+  padding: 11px 0;
   background: transparent;
   border: 0;
   outline: none;
   color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 13px;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
 }
 
 .btn-flat {

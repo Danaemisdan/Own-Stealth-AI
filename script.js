@@ -277,8 +277,8 @@
     {
       num: '01',
       label: 'Target',
-      kicker: 'AUDIENCE CAPTURE',
-      badge: 'STEP 01 // COMPETITOR TARGETING',
+      kicker: 'Audience Capture',
+      badge: 'Step 01 · Targeting',
       title: 'Drop any competitor handle, reel, or niche.',
       desc: 'Point Stealth at competing YouTube channels, Instagram pages, Google Maps listings, or LinkedIn threads — zero cloud API keys or manual spreadsheets.',
       highlights: ['IG & TikTok rivals', 'YouTube & Shorts', 'Google Maps 1–3★ gaps'],
@@ -296,17 +296,17 @@
           <rect class="ps-draw ps-draw--emerald" pathLength="100" style="--d:4" x="24" y="148" width="92" height="38" rx="8" />
           <line class="ps-draw ps-draw--emerald" pathLength="100" style="--d:5" x1="116" y1="167" x2="168" y2="128" />
           <circle class="ps-draw ps-draw--emerald" pathLength="100" style="--d:5" cx="190" cy="110" r="6" />
-          <text class="ps-art-text ps-draw-fill" style="--d:3" x="36" y="57">@RIVAL_IG</text>
-          <text class="ps-art-text ps-draw-fill" style="--d:3" x="276" y="57">YT_CHANNEL</text>
-          <text class="ps-art-text ps-draw-fill" style="--d:4" x="36" y="171">MAPS_REVIEWS</text>
+          <text class="ps-art-text ps-draw-fill" style="--d:3" x="40" y="57">Instagram</text>
+          <text class="ps-art-text ps-draw-fill" style="--d:3" x="284" y="57">YouTube</text>
+          <text class="ps-art-text ps-draw-fill" style="--d:4" x="38" y="171">Google Maps</text>
         </svg>
       `,
     },
     {
       num: '02',
       label: 'Extract',
-      kicker: 'INTENT HARVEST',
-      badge: 'STEP 02 // LIVE INTENT FILTER',
+      kicker: 'Intent Harvest',
+      badge: 'Step 02 · Live Intent',
       title: 'Pull active buyers before anyone else replies.',
       desc: 'Capture prospects commenting "price?", liking competitor Reels, posting 1–3★ rival reviews, or subscribing right now into your structured local table.',
       highlights: ['"Price?" commenters', 'Liker & follower feeds', '1-click local CSV'],
@@ -320,17 +320,17 @@
           <rect class="ps-draw ps-draw--emerald" pathLength="100" style="--d:4" x="88" y="164" width="204" height="40" rx="8" />
           <line class="ps-draw ps-draw--dim" pathLength="100" style="--d:5" x1="104" y1="184" x2="196" y2="184" />
           <line class="ps-draw ps-draw--emerald" pathLength="100" style="--d:5" x1="214" y1="184" x2="274" y2="184" />
-          <text class="ps-art-text ps-draw-fill" style="--d:1" x="62" y="40">"PRICE?"</text>
-          <text class="ps-art-text ps-draw-fill" style="--d:1" x="166" y="40">1-3★ GAP</text>
-          <text class="ps-art-text ps-draw-fill" style="--d:2" x="266" y="40">REEL LIKES</text>
+          <text class="ps-art-text ps-draw-fill" style="--d:1" x="62" y="40">"Price?"</text>
+          <text class="ps-art-text ps-draw-fill" style="--d:1" x="166" y="40">1–3★ Gap</text>
+          <text class="ps-art-text ps-draw-fill" style="--d:2" x="266" y="40">Reel Likes</text>
         </svg>
       `,
     },
     {
       num: '03',
       label: 'Warm',
-      kicker: 'CHROME WARMING',
-      badge: 'STEP 03 // HUMAN-PACED SESSION',
+      kicker: 'Chrome Warming',
+      badge: 'Step 03 · Human Pacing',
       title: 'Engage at human speed inside your real Chrome.',
       desc: 'No datacenter bots or flagged proxy farms. Stealth visits profiles, watches stories, likes, and replies straight inside your logged-in Chrome browser.',
       highlights: ['Real Chrome profile', 'Randomized delays', 'Zero cloud proxies'],
@@ -345,16 +345,16 @@
           <circle class="ps-draw ps-draw--emerald" pathLength="100" style="--d:4" cx="162" cy="118" r="7" />
           <circle class="ps-draw ps-draw--emerald" pathLength="100" style="--d:5" cx="256" cy="112" r="7" />
           <line class="ps-draw ps-draw--dim" pathLength="100" style="--d:4" x1="72" y1="170" x2="308" y2="170" />
-          <text class="ps-art-text ps-draw-fill" style="--d:3" x="114" y="42">CHROME // LOGGED-IN PROFILE</text>
-          <text class="ps-art-text ps-draw-fill" style="--d:4" x="72" y="186">HUMAN CADENCE: RANDOM 18–47s</text>
+          <text class="ps-art-text ps-draw-fill" style="--d:3" x="114" y="42">Your Chrome Profile</text>
+          <text class="ps-art-text ps-draw-fill" style="--d:4" x="72" y="186">Human pacing: natural 18–47s delays</text>
         </svg>
       `,
     },
     {
       num: '04',
       label: 'Close',
-      kicker: 'REVENUE ENGINE',
-      badge: 'STEP 04 // CONTEXT DM & HANDOFF',
+      kicker: 'Revenue Engine',
+      badge: 'Step 04 · Direct Close',
       title: 'Turn warm attention into booked sales & growth.',
       desc: 'Send context-rich DMs, WhatsApp handoffs, and creator collaborations triggered by what the prospect actually did — built for freelancers, startups, and teams.',
       highlights: ['Context DMs & replies', 'WhatsApp & CRM push', 'Zero cold blast feel'],
@@ -370,15 +370,15 @@
           <polyline class="ps-draw ps-draw--emerald" pathLength="100" style="--d:5" points="291,140 296,145 306,135" />
           <line class="ps-draw ps-draw--dim" pathLength="100" style="--d:4" x1="186" y1="132" x2="270" y2="132" />
           <line class="ps-draw ps-draw--dim" pathLength="100" style="--d:4" x1="186" y1="148" x2="254" y2="148" />
-          <text class="ps-art-text ps-draw-fill" style="--d:4" x="186" y="198">CONVERTED // WARM BUYER</text>
+          <text class="ps-art-text ps-draw-fill" style="--d:4" x="186" y="198">Warm reply booked</text>
         </svg>
       `,
     },
     {
       num: '05',
       label: 'Compound',
-      kicker: 'ZERO-FEE SCALE',
-      badge: 'STEP 05 // OWN FOREVER ($0 API)',
+      kicker: 'Own Forever',
+      badge: 'Step 05 · Lifetime Scale',
       title: 'Auto-publish daily. Pay once. Own forever.',
       desc: 'No Claude token bill creeping up every month. No artificial lead limits. Publish daily, export unlimited leads, and compound your channel or revenue permanently.',
       highlights: ['$0 monthly API tax', 'Daily content loop', 'Unlimited lifetime exports'],
@@ -393,7 +393,7 @@
           <rect class="ps-draw ps-draw--emerald" pathLength="100" style="--d:5" x="288" y="34" width="36" height="148" rx="4" />
           <path class="ps-draw ps-draw--accent" pathLength="100" style="--d:4" d="M 76 138 Q 178 112 308 32" />
           <polyline class="ps-draw ps-draw--accent" pathLength="100" style="--d:5" points="294,30 308,32 306,46" />
-          <text class="ps-art-text ps-draw-fill" style="--d:5" x="62" y="202">STEALTH: ONE-TIME // OUTPUT COMPOUNDS FOREVER</text>
+          <text class="ps-art-text ps-draw-fill" style="--d:5" x="88" y="202">Pay once — growth compounds forever</text>
         </svg>
       `,
     },
@@ -1058,21 +1058,22 @@
   }
 
   /* ------------------------------------------------------------------------
-     14. Seat Slider + Unified Beta & Seat Request Modal + Quote API
+     14. Seat Selector + Clean Reserve Access Modal
      ------------------------------------------------------------------------ */
+  let selectedSeatCount = 1;
+
   function syncAllSeatUI(seats) {
     const n = Math.max(1, parseInt(seats || '1', 10));
+    selectedSeatCount = n;
     const word = n === 1 ? 'Seat' : 'Seats';
     const countEl = document.getElementById('seatCountText');
     const ctaEl = document.getElementById('seatCtaLabel');
-    const quoteSeats = document.getElementById('quoteSeats');
     const modalLabel = document.getElementById('modalSeatLabel');
     const slider = document.getElementById('seatSlider');
 
-    if (countEl) countEl.textContent = `${n} ${word.toUpperCase()}`;
+    if (countEl) countEl.textContent = `${n} ${word}`;
     if (ctaEl) ctaEl.textContent = `Request Quote (${n} ${word})`;
-    if (quoteSeats) quoteSeats.value = n;
-    if (modalLabel) modalLabel.textContent = `${n} ${word.toUpperCase()} · ONE-TIME`;
+    if (modalLabel) modalLabel.textContent = n >= 10 ? '10+ Seats' : `${n} ${word}`;
     if (slider && n <= 25) slider.value = String(n);
 
     document.querySelectorAll('.beta-pill').forEach((p) => {
@@ -1083,11 +1084,16 @@
 
   window.updateSeats = (val) => syncAllSeatUI(val);
   window.selectModalSeats = (n) => syncAllSeatUI(n);
-  window.syncModalSeatsInput = (val) => syncAllSeatUI(val);
 
   window.openLicenseModal = () => {
     const banner = document.getElementById('quoteStatusBanner');
+    const btn = document.getElementById('quoteSubmitBtn');
+    const txtEl = btn?.querySelector('.button05_text');
+    const innerEl = btn?.querySelector('.button05_inner');
     if (banner) banner.style.display = 'none';
+    if (btn) btn.disabled = false;
+    if (txtEl) txtEl.textContent = 'Reserve Access';
+    if (innerEl) innerEl.setAttribute('data-text', 'Reserve Access');
     document.getElementById('licenseModal')?.classList.add('open');
   };
 
@@ -1096,62 +1102,37 @@
   };
 
   window.submitWebsiteQuoteForm = async () => {
-    const fullName = (document.getElementById('quoteName')?.value || '').trim();
     const email = (document.getElementById('quoteEmail')?.value || '').trim();
-    const company = (document.getElementById('quoteCompany')?.value || '').trim();
-    const website = (document.getElementById('quoteWebsite')?.value || '').trim();
-    const seats = Math.max(1, parseInt(document.getElementById('quoteSeats')?.value || '1', 10));
-    const platforms = (document.getElementById('quotePlatforms')?.value || '').trim();
-    const notes = (document.getElementById('quoteNotes')?.value || '').trim();
+    const seats = selectedSeatCount || 1;
     const banner = document.getElementById('quoteStatusBanner');
     const btn = document.getElementById('quoteSubmitBtn');
-
-    if (!fullName || !email) {
-      if (banner) {
-        banner.style.display = 'block';
-        banner.style.background = 'var(--accent-soft)';
-        banner.style.color = 'var(--accent-bright)';
-        banner.textContent = 'Please enter your full name and work email.';
-      }
-      return;
-    }
-
     const txtEl = btn?.querySelector('.button05_text');
-    if (btn) btn.disabled = true;
-    if (txtEl) txtEl.textContent = 'Reserving...';
+    const innerEl = btn?.querySelector('.button05_inner');
+
+    if (banner) {
+      banner.style.display = 'block';
+      banner.style.background = 'var(--emerald-soft)';
+      banner.style.color = 'var(--emerald-bright)';
+      banner.textContent = email
+        ? `For now, beta access is reserved for a limited number of people (${seats} seat${seats === 1 ? '' : 's'} noted). We'll let you know at ${email} as soon as spots open.`
+        : `For now, beta access is reserved for a limited number of people (${seats} seat${seats === 1 ? '' : 's'} noted). Add your email above if you want us to let you know when spots open.`;
+    }
+    if (txtEl) txtEl.textContent = 'Access Reserved';
+    if (innerEl) innerEl.setAttribute('data-text', 'Access Reserved');
 
     try {
       const metaAdmin = (document.querySelector('meta[name="stealth-admin-url"]')?.getAttribute('content') || '').trim().replace(/\/$/, '');
       const storedAdmin = (localStorage.getItem('STEALTH_ADMIN_URL') || '').trim().replace(/\/$/, '');
       const baseAdmin = window.STEALTH_ADMIN_URL || metaAdmin || storedAdmin || '';
-      const endpoint = window.STEALTH_QUOTES_API || (baseAdmin ? `${baseAdmin}/api/quotes/request` : '/api/quotes/request');
-
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ full_name: fullName, email, company, website, seats, platforms, notes }),
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      if (banner) {
-        banner.style.display = 'block';
-        banner.style.background = 'var(--emerald-soft)';
-        banner.style.color = 'var(--emerald-bright)';
-        banner.textContent = data.message || `Reserved ${seats} beta seat(s)! Public installers drop soon — stay tuned at ${email}.`;
+      const endpoint = window.STEALTH_QUOTES_API || (baseAdmin ? `${baseAdmin}/api/quotes/request` : '');
+      if (endpoint && email) {
+        fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, seats }),
+        }).catch(() => {});
       }
-      document.getElementById('quoteFormWrap')?.reset();
-      syncAllSeatUI(1);
-    } catch (e) {
-      if (banner) {
-        banner.style.display = 'block';
-        banner.style.background = 'var(--emerald-soft)';
-        banner.style.color = 'var(--emerald-bright)';
-        banner.textContent = `Beta access requested for ${seats} seat(s) (${company || fullName}). Stealth is in private beta testing & launching publicly soon — stay tuned at ${email}!`;
-      }
-    } finally {
-      if (btn) btn.disabled = false;
-      if (txtEl) txtEl.textContent = 'Reserve Beta Access';
-    }
+    } catch (e) {}
   };
 
   /* ------------------------------------------------------------------------

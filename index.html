@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" href="./stealth-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=41">
+  <link rel="stylesheet" href="./styles.css?v=42">
 </head>
 <body>
   <div class="cyber-scan-beam" id="cyberScanBeam" aria-hidden="true"></div>
@@ -169,8 +169,8 @@
               <!-- Left Column: Step Copy & Outcome Metrics -->
               <div class="ps-copy-col" id="psCopyCol">
                 <div class="ps-meta-row">
-                  <span class="ps-counter mono" id="psCounter">01 / 05</span>
-                  <span class="ps-kicker mono" id="psKicker">AUDIENCE CAPTURE</span>
+                  <span class="ps-counter" id="psCounter">01 / 05</span>
+                  <span class="ps-kicker" id="psKicker">Audience Capture</span>
                 </div>
                 <h3 class="ps-step-title" id="psStepTitle">Drop any competitor handle, reel, or niche.</h3>
                 <p class="ps-step-desc" id="psStepDesc">Point Stealth at competing YouTube channels, Instagram accounts, Google Maps listings, or LinkedIn threads — zero cloud API keys or manual lists.</p>
@@ -191,8 +191,8 @@
               <div class="ps-art-col">
                 <div class="ps-art-card" id="psArtCard">
                   <div class="ps-art-chrome">
-                    <span class="ps-art-badge mono" id="psArtBadge">STEP 01 // TARGETING ENGINE</span>
-                    <span class="ps-art-pulse" aria-hidden="true"><i></i> LIVE TRACE</span>
+                    <span class="ps-art-badge" id="psArtBadge">Step 01 · Targeting</span>
+                    <span class="ps-art-pulse" aria-hidden="true"><i></i> Live Preview</span>
                   </div>
                   <div class="ps-art-canvas" id="psArtCanvas"></div>
                 </div>
@@ -626,19 +626,15 @@
     </div>
   </footer>
 
-  <!-- UNIFIED MODAL: PRIVATE BETA ACCESS + SEAT REQUEST -->
+  <!-- UNIFIED MODAL: RESERVE ACCESS -->
   <div class="modal-backdrop" id="licenseModal" onclick="if(event.target===this)closeLicenseModal()">
     <div class="modal-vault">
-      <span class="mono" style="display:inline-block; font-size:10.5px; font-weight:700; color:var(--emerald-bright); background:var(--emerald-soft); border:1px solid rgba(16,185,129,0.35); padding:4px 10px; border-radius:999px; margin-bottom:10px; letter-spacing:0.06em;">PRIVATE BETA TESTING &middot; PUBLIC LAUNCH SOON</span>
-      <h3 id="modalMainTitle" style="font-size:1.3rem; font-weight:600; color:var(--ink); margin-bottom:6px;">How many seats do you want?</h3>
-      <p id="modalMainSub" style="font-size:0.86rem; color:var(--ink-muted); line-height:1.5; margin-bottom:16px;">
-        Stealth AI is currently in private beta testing ahead of our public release. Pick your one-time lifetime seat count below — stay tuned, early invites roll out in waves.
-      </p>
+      <h3 id="modalMainTitle" class="modal-title">How many seats do you want?</h3>
 
       <div class="beta-seat-picker">
-        <div style="display:flex; justify-content:space-between; align-items:center; font-family:var(--font-mono); font-size:11px; margin-bottom:8px;">
-          <span style="color:var(--ink-muted);">SELECT SEATS</span>
-          <strong id="modalSeatLabel" style="color:var(--ink);">1 SEAT &middot; ONE-TIME</strong>
+        <div class="beta-seat-head">
+          <span>Seats</span>
+          <strong id="modalSeatLabel">1 Seat</strong>
         </div>
         <div class="beta-seat-pills">
           <button type="button" class="beta-pill active" data-seats="1" onclick="selectModalSeats(1, this)">1 Seat</button>
@@ -649,24 +645,14 @@
       </div>
 
       <form id="quoteFormWrap" onsubmit="event.preventDefault(); submitWebsiteQuoteForm();">
-        <div class="input-wrap"><input type="text" id="quoteName" required placeholder="Full Name *"></div>
-        <div class="input-wrap"><input type="email" id="quoteEmail" required placeholder="Work Email (for beta invite) *"></div>
-        <div class="input-wrap"><input type="text" id="quoteCompany" placeholder="Business / Company Name"></div>
-        <div class="input-wrap"><input type="url" id="quoteWebsite" placeholder="Website URL (https://...)"></div>
-        <div style="display:grid; grid-template-columns: 100px 1fr; gap:8px;">
-          <div class="input-wrap"><input type="number" id="quoteSeats" min="1" max="500" value="1" placeholder="Seats" oninput="syncModalSeatsInput(this.value)"></div>
-          <div class="input-wrap"><input type="text" id="quotePlatforms" placeholder="Channels (IG, LinkedIn, Maps...)"></div>
-        </div>
-        <div class="input-wrap">
-          <textarea id="quoteNotes" rows="2" placeholder="What do you want Stealth AI to grow &amp; automate?" style="resize:vertical;"></textarea>
-        </div>
+        <div class="input-wrap"><input type="email" id="quoteEmail" placeholder="Email address (optional)"></div>
 
-        <div id="quoteStatusBanner" style="display:none; font-size:0.82rem; font-weight:600; padding:10px 12px; border-radius:8px; margin-bottom:10px;"></div>
+        <div id="quoteStatusBanner" class="modal-status-banner" style="display:none;"></div>
 
         <button type="submit" class="button05 button05--primary" style="width:100%; margin-bottom:10px;" id="quoteSubmitBtn">
           <span class="button05_bg"></span>
-          <span data-text="Reserve Beta Access" class="button05_inner" style="justify-content:center;">
-            <span class="button05_text">Reserve Beta Access</span>
+          <span data-text="Reserve Access" class="button05_inner" style="justify-content:center;">
+            <span class="button05_text">Reserve Access</span>
             <span class="button05_icon-wrap" aria-hidden="true">
               <span class="button05_icon" style="--index-parent:3"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
               <span class="button05_icon" style="--index-parent:2"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
@@ -681,6 +667,6 @@
     </div>
   </div>
 
-  <script src="./script.js?v=40"></script>
+  <script src="./script.js?v=42"></script>
 </body>
 </html>
