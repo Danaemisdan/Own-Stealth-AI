@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" href="./stealth-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=46">
+  <link rel="stylesheet" href="./styles.css?v=47">
 </head>
 <body>
   <div class="cyber-scan-beam" id="cyberScanBeam" aria-hidden="true"></div>
@@ -493,16 +493,13 @@
 
     <div class="dot-spacer"><div class="dot-spacer-inner"><div class="dot-spacer-fill"></div></div></div>
 
-    <!-- 10. CTA SECTION (RISING 3D POINT DOME + GRADIENT WASH) -->
+    <!-- 10. CTA SECTION (TEXT SCRAMBLE + COMPACT GRADIENT BAND) -->
     <section id="cta" class="rail-section cta-section">
       <div class="cta-grad" aria-hidden="true"></div>
-      <div class="cta-dome" id="ctaDome" data-shown="false" aria-hidden="true">
-        <canvas id="ctaDomeCanvas"></canvas>
-      </div>
       <div class="ok-h26-hero-rails" aria-hidden="true"></div>
 
       <header class="cta-header">
-        <h2 class="sec-h2" style="max-width:640px;">Capture Your Competitor's Audience.</h2>
+        <h2 class="sec-h2 cta-scramble-heading" id="ctaScrambleHeadline" style="max-width:740px;">Capture Your Competitor's Audience.</h2>
         <div class="ok-h26-cta-row">
           <button type="button" class="button05 button05--primary" onclick="openLicenseModal('download')">
             <span class="button05_bg"></span>
@@ -536,69 +533,34 @@
     <div class="dot-spacer"><div class="dot-spacer-inner"><div class="dot-spacer-fill"></div></div></div>
   </main>
 
-  <!-- 11. FOOTER + MASSIVE CLIPPED WORDMARK + SUBDOMAIN HUB LINK -->
+  <!-- 11. COMPACT FOOTER + LARGE GRAY-RED LIGHTNING STEALTH LOGO HALF BELOW SCREEN -->
   <footer class="rail-section">
     <div class="rail-wrap">
       <div class="rail-inner">
-        <div class="footer-cols">
-          <div>
-            <a href="#top" aria-label="Stealth AI home" style="display:inline-flex; align-items:center; gap:10px;">
-              <img src="./stealth-logo.png" alt="Stealth AI" width="28" height="28">
-              <span style="font-size:1.15rem; font-weight:500;">stealth</span>
-            </a>
-          </div>
-          <div class="footer-col">
-            <h3>Stealth</h3>
-            <ul>
-              <li><a href="#integrations">24 Social &amp; Lead Apps</a></li>
-              <li><a href="#customers">Why Stealth</a></li>
-              <li><a href="#pricing">Pay Once Pricing</a></li>
-              <li><a href="#faq">FAQ</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h3>Channels</h3>
-            <ul>
-              <li><a href="#integrations">Instagram &amp; Reels</a></li>
-              <li><a href="#integrations">Google Maps &amp; Reviews</a></li>
-              <li><a href="#integrations">LinkedIn &amp; X</a></li>
-              <li><a href="#integrations">Facebook &amp; YouTube</a></li>
-              <li><a href="#integrations">WhatsApp &amp; CSV</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h3>Solutions</h3>
-            <ul>
-              <li><a href="./solutions/index.html">150+ Keyword Subdomains</a></li>
-              <li><a href="./solutions/index.html#blogs">Marketing Growth Blogs</a></li>
-              <li><a href="#pricing">Stealth vs Claude API</a></li>
-              <li><a href="#pricing">Stealth vs SaaS Bots</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h3>Resources</h3>
-            <ul>
-              <li><a href="#customers">Customer Results</a></li>
-              <li><a href="#faq">FAQ</a></li>
-              <li><a href="https://github.com/Danaemisdan/Own-Stealth-AI/releases/latest" target="_blank" rel="noopener">Desktop Releases</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h3>Access</h3>
-            <ul>
-              <li><a href="#pricing" onclick="openLicenseModal('download'); return false;">Download Free</a></li>
-              <li><a href="#pricing" onclick="openLicenseModal('quote'); return false;">Request a Quote</a></li>
-              <li><a href="#cta">Early Licensing</a></li>
-            </ul>
+        <div class="footer-compact-bar">
+          <a href="#top" aria-label="Stealth AI home" class="footer-brand-link">
+            <img src="./stealth-logo.png" alt="Stealth AI" width="26" height="26">
+            <span>stealth</span>
+          </a>
+
+          <nav class="footer-inline-links" aria-label="Footer navigation">
+            <a href="#process">How It Works</a>
+            <a href="#integrations">Channels</a>
+            <a href="#customers">Why Stealth</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#faq">FAQ</a>
+            <a href="./solutions/index.html">Solutions</a>
+          </nav>
+
+          <div class="footer-inline-actions">
+            <button type="button" class="footer-mini-btn" onclick="openLicenseModal('download')">Download Free</button>
+            <button type="button" class="footer-mini-btn footer-mini-btn--red" onclick="openLicenseModal('quote')">Get License</button>
           </div>
         </div>
 
         <div class="footer-bottom">
-          <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
-            <span>&copy; 2026 Stealth AI. All rights reserved.</span>
-            <span class="status-pill"><i></i>All systems normal</span>
-          </div>
-          <a href="#top" class="mono" style="font-size:11.5px; letter-spacing:0.06em; text-transform:uppercase; display:inline-flex; align-items:center; gap:6px;">
+          <span>&copy; 2026 Stealth AI. All rights reserved.</span>
+          <a href="#top" style="font-size:0.8rem; font-weight:500; display:inline-flex; align-items:center; gap:6px;">
             Back to top
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
           </a>
@@ -606,6 +568,7 @@
 
         <div class="wordmark-clip" aria-hidden="true">
           <p class="wordmark-giant">stealth</p>
+          <p class="wordmark-giant wordmark-lightning">stealth</p>
         </div>
       </div>
     </div>
@@ -652,6 +615,6 @@
     </div>
   </div>
 
-  <script src="./script.js?v=46"></script>
+  <script src="./script.js?v=47"></script>
 </body>
 </html>

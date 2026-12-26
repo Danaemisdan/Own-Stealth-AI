@@ -115,16 +115,12 @@
     const targets = document.querySelectorAll('.section-rise, .usage-band, #customers');
     if (!('IntersectionObserver' in window)) {
       targets.forEach((t) => t.setAttribute('data-inview', 'true'));
-      document.getElementById('ctaDome')?.setAttribute('data-shown', 'true');
       return;
     }
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (e.isIntersecting) {
           e.target.setAttribute('data-inview', 'true');
-          if (e.target.id === 'cta') {
-            document.getElementById('ctaDome')?.setAttribute('data-shown', 'true');
-          }
           io.unobserve(e.target);
         }
       });
@@ -1300,75 +1296,73 @@
   }
 
   /* ------------------------------------------------------------------------
-     12. CTA Rising 3D Point Dome Canvas
+     12. Footer CTA Smart Text Scramble
      ------------------------------------------------------------------------ */
-  function initCtaDome() {
-    const canvas = document.getElementById('ctaDomeCanvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d', { alpha: true });
-    let w = 0, h = 0, isVisible = false, t = 0;
+  function initFooterScramble() {
+    const el = document.getElementById('ctaScrambleHeadline');
+    if (!el) return;
 
-    function resize() {
-      const rect = canvas.parentElement.getBoundingClientRect();
-      w = Math.max(320, rect.width);
-      h = Math.max(320, rect.height);
-      canvas.width = Math.floor(w * DPR);
-      canvas.height = Math.floor(h * DPR);
-      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    }
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
-    observeVisibility(canvas, (v) => { isVisible = v; });
+    const PHRASES = [
+      "Capture Your Competitor's Audience.",
+      'Grow Your Business Without Limits.',
+      'Increase Sales For Your Services & Products.',
+      'Turn Rival Viewers Into Daily Buyers.',
+      'Scale Creators, Freelancers & Teams.',
+    ];
+    const GLYPHS = 'abcdefghijkmnpqrstuvwxyz';
+    let idx = 0;
+    let raf = 0;
+    let isVisible = false;
 
-    const DOME_PTS = [];
-    const golden = Math.PI * (3 - Math.sqrt(5));
-    const DOME_N = 960;
-    for (let i = 0; i < DOME_N; i++) {
-      const y = 1 - (i / (DOME_N - 1)); // 1..0 top hemisphere only
-      const r = Math.sqrt(Math.max(0, 1 - y * y));
-      const theta = golden * i;
-      DOME_PTS.push({
-        x: Math.cos(theta) * r,
-        y: -y,
-        z: Math.sin(theta) * r,
-        spark: i % 23 === 0,
-        emerald: i % 41 === 0,
-      });
-    }
+    observeVisibility(el, (v) => { isVisible = v; });
 
-    function render() {
-      if (isVisible) {
-        ctx.clearRect(0, 0, w, h);
-        const dark = getTheme() === 'dark';
-        const rad = Math.min(w * 0.46, h * 0.68);
-        const cx = w * 0.5;
-        const cy = h * 0.98;
-        const cos = Math.cos(t);
-        const sin = Math.sin(t);
-
-        for (const pt of DOME_PTS) {
-          const rx = pt.x * cos - pt.z * sin;
-          const rz = pt.z * cos + pt.x * sin;
-          if (rz < -0.22) continue;
-          const sx = cx + rx * rad;
-          const sy = cy + pt.y * rad;
-          const depth = Math.max(0.18, (rz + 0.25) / 1.25);
-          if (pt.emerald) {
-            ctx.fillStyle = `rgba(16, 185, 129, ${depth * 0.9})`;
-          } else if (pt.spark) {
-            ctx.fillStyle = `rgba(255, 255, 255, ${depth * 0.95})`;
-          } else {
-            ctx.fillStyle = dark ? `rgba(239, 68, 68, ${depth * 0.78})` : `rgba(185, 28, 28, ${depth * 0.62})`;
-          }
-          ctx.beginPath();
-          ctx.arc(sx, sy, pt.spark || pt.emerald ? 2.6 : 1.75, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        if (!REDUCED_MOTION) t += 0.0028;
+    function scrambleTo(target) {
+      if (REDUCED_MOTION) {
+        el.textContent = target;
+        return;
       }
-      if (!REDUCED_MOTION) requestAnimationFrame(render);
+      cancelAnimationFrame(raf);
+      const from = el.textContent || '';
+      const len = Math.max(from.length, target.length);
+      let frame = 0;
+      const TOTAL = 26;
+
+      function step() {
+        let out = '';
+        for (let i = 0; i < target.length; i++) {
+          const ch = target[i];
+          if (ch === ' ' || ch === '.' || ch === '&' || ch === "'") {
+            out += ch;
+            continue;
+          }
+          const revealAt = (i / Math.max(1, len)) * (TOTAL * 0.72);
+          if (frame >= revealAt + 6) {
+            out += ch;
+          } else if (frame >= revealAt) {
+            const g = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+            out += ch === ch.toUpperCase() ? g.toUpperCase() : g;
+          } else {
+            out += from[i] || GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+          }
+        }
+        el.textContent = out;
+        frame++;
+        if (frame <= TOTAL + 8) {
+          raf = requestAnimationFrame(step);
+        } else {
+          el.textContent = target;
+        }
+      }
+      raf = requestAnimationFrame(step);
     }
-    render();
+
+    if (!REDUCED_MOTION) {
+      setInterval(() => {
+        if (!isVisible) return;
+        idx = (idx + 1) % PHRASES.length;
+        scrambleTo(PHRASES[idx]);
+      }, 3600);
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -1484,7 +1478,7 @@
     initCustomers();
     window.renderFaq();
     initGainParticles();
-    initCtaDome();
+    initFooterScramble();
     window.updateSeats(1);
   });
 })();
