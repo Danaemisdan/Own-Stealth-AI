@@ -136,10 +136,11 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Hero 3D Glowing Red Dot-Matrix Waves Canvas (60fps, High Density)
+     4. Hero 3D Grounded Oscillating Red Waves + Emerald Lead Signal Dots
      ------------------------------------------------------------------------ */
   function initHeroWave() {
     const canvas = document.getElementById('heroWaveCanvas');
+    const sigLayer = document.getElementById('heroSignalsLayer');
     if (!canvas) return;
     const ctx = canvas.getContext('2d', { alpha: true });
     let w = 0, h = 0, isVisible = true, mx = 0, my = 0;
@@ -155,72 +156,110 @@
     resize();
     window.addEventListener('resize', resize, { passive: true });
     window.addEventListener('pointermove', (e) => {
-      mx = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 0.55;
-      my = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 0.35;
+      mx = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 0.45;
+      my = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 0.25;
     }, { passive: true });
 
     observeVisibility(canvas, (v) => { isVisible = v; });
 
-    const COLS = 98;
-    const ROWS = 54;
+    const SIGNAL_TEXTS = [
+      'IG Reel · "Price?" buyer captured',
+      '2★ Maps Review · Ready-to-switch lead',
+      'LinkedIn · Decision-maker warmed',
+      'Rival follower · Warm DM queued',
+      'Local business · Verified contact saved',
+      'WhatsApp · Quote requested',
+    ];
+
+    // Two live green beacon dots riding the wave
+    const beacons = [0, 1].map((slotIdx) => {
+      const tag = document.createElement('div');
+      tag.className = 'hero-signal-tag';
+      tag.innerHTML = '<i></i><span></span>';
+      sigLayer?.appendChild(tag);
+      return {
+        tag,
+        span: tag.querySelector('span'),
+        r: slotIdx === 0 ? 18 : 29,
+        c: slotIdx === 0 ? 34 : 66,
+        born: slotIdx === 0 ? 0.4 : 2.3,
+        life: 3.8,
+        msgIdx: slotIdx,
+      };
+    });
+
+    const COLS = 96;
+    const ROWS = 52;
     let t = 0;
+
+    function pickGridSpot(slotIdx) {
+      // Keep beacons on visible upper-mid wave away from bottom-left headline text
+      const r = slotIdx === 0 ? 12 + Math.floor(Math.random() * 14) : 18 + Math.floor(Math.random() * 16);
+      const c = slotIdx === 0 ? 38 + Math.floor(Math.random() * 24) : 58 + Math.floor(Math.random() * 26);
+      return { r, c };
+    }
 
     function render() {
       if (isVisible) {
         ctx.clearRect(0, 0, w, h);
         const dark = getTheme() === 'dark';
-        const fov = Math.min(w, h) * 0.98;
-        const centerX = w * 0.52 + mx * 55;
-        const baseY = h * 0.46 + my * 28;
+        const fov = Math.min(w, h) * 1.05;
+        const centerX = w * 0.52 + mx * 45;
+        // Grounded base so front/bottom rows stay anchored in the lower viewport
+        const baseY = h * 0.62 + my * 20;
+
+        const beaconCoords = [null, null];
 
         for (let r = 0; r < ROWS; r++) {
-          const zNorm = r / (ROWS - 1); // 0 = far, 1 = near
-          const z = 4.4 - zNorm * 2.95;
+          const zNorm = r / (ROWS - 1); // 0 = far horizon, 1 = near bottom
+          const z = 4.5 - zNorm * 3.15;
           const rowScale = fov / z;
+          // Envelope: tall peaks in far/mid rows, grounded gentle oscillation at bottom edge
+          const peakEnvelope = Math.pow(1 - zNorm * 0.78, 1.25);
 
           for (let c = 0; c < COLS; c++) {
-            const xNorm = (c / (COLS - 1)) * 2 - 1; // -1..1
+            const xNorm = (c / (COLS - 1)) * 2 - 1;
 
-            // Multi-crest rolling waves + central glowing ridge
-            const d1 = Math.hypot((xNorm - 0.12) * 1.15, (zNorm - 0.45) * 1.55);
-            const d2 = Math.hypot((xNorm + 0.55) * 1.4, (zNorm - 0.62) * 1.7);
-            const ridge = Math.exp(-d1 * d1 * 2.2) * 1.28 + Math.exp(-d2 * d2 * 2.8) * 0.72;
-            const swell1 = Math.sin(xNorm * 5.2 + t * 1.15 + zNorm * 3.1) * 0.24;
-            const swell2 = Math.cos(xNorm * 8.4 - t * 0.85 + zNorm * 5.2) * 0.14;
-            const ripple = Math.sin((xNorm - zNorm) * 11.0 + t * 1.6) * 0.06;
+            const d1 = Math.hypot((xNorm - 0.14) * 1.15, (zNorm - 0.34) * 1.7);
+            const d2 = Math.hypot((xNorm + 0.42) * 1.35, (zNorm - 0.45) * 1.85);
+            const ridge = (Math.exp(-d1 * d1 * 2.4) * 1.55 + Math.exp(-d2 * d2 * 2.9) * 0.95) * peakEnvelope;
 
-            const amp = ridge + swell1 + swell2 + ripple;
-            const yWorld = -amp + 0.48;
+            // Continuous grounded ocean oscillation across ALL rows (top & bottom oscillate smoothly)
+            const osc1 = Math.sin(xNorm * 5.0 + t * 1.15 + zNorm * 3.2) * (0.14 + 0.14 * peakEnvelope);
+            const osc2 = Math.cos(xNorm * 8.2 - t * 0.85 + zNorm * 4.8) * 0.09;
+            const yWorld = -(ridge + osc1 + osc2) + 0.46;
 
-            const sx = centerX + xNorm * 2.55 * rowScale;
-            const sy = baseY + yWorld * rowScale * 0.68;
+            const sx = centerX + xNorm * 2.65 * rowScale;
+            const sy = baseY + yWorld * rowScale * 0.64;
             if (sx < -12 || sx > w + 12 || sy < -12 || sy > h + 12) continue;
 
-            const crest = Math.max(0, Math.min(1, amp * 0.68));
-            const alpha = Math.min(1, (0.24 + crest * 0.82) * (0.35 + zNorm * 0.72));
-            const radius = 0.95 + zNorm * 1.25 + crest * 1.15;
+            // Check if this dot is currently an active emerald beacon
+            let isBeacon = false;
+            beacons.forEach((b, bIdx) => {
+              if (b.r === r && b.c === c && t >= b.born && t < b.born + b.life) {
+                isBeacon = true;
+                beaconCoords[bIdx] = { sx, sy, age: t - b.born, life: b.life };
+              }
+            });
 
-            if (crest > 0.76) {
+            if (isBeacon) continue; // drawn on top after main pass
+
+            const crest = Math.max(0, Math.min(1, (ridge + osc1) * 0.65));
+            const alpha = Math.min(0.95, (0.22 + crest * 0.78) * (0.38 + zNorm * 0.62));
+            const radius = 0.95 + zNorm * 1.2 + crest * 1.05;
+
+            if (crest > 0.72) {
               ctx.fillStyle = dark
-                ? `rgba(255, 110, 110, ${alpha})`
+                ? `rgba(255, 130, 130, ${alpha})`
                 : `rgba(220, 38, 38, ${alpha})`;
-              ctx.beginPath();
-              ctx.arc(sx, sy, radius * 2.1, 0, Math.PI * 2);
+            } else if (crest > 0.42) {
               ctx.fillStyle = dark
-                ? `rgba(239, 68, 68, ${alpha * 0.24})`
-                : `rgba(220, 38, 38, ${alpha * 0.18})`;
-              ctx.fill();
-              ctx.fillStyle = dark
-                ? `rgba(255, 145, 145, ${alpha})`
-                : `rgba(185, 28, 28, ${alpha})`;
-            } else if (crest > 0.45) {
-              ctx.fillStyle = dark
-                ? `rgba(255, 48, 48, ${alpha * 0.95})`
-                : `rgba(220, 38, 38, ${alpha * 0.85})`;
+                ? `rgba(255, 48, 48, ${alpha * 0.92})`
+                : `rgba(220, 38, 38, ${alpha * 0.82})`;
             } else {
               ctx.fillStyle = dark
-                ? `rgba(220, 38, 38, ${alpha * 0.62})`
-                : `rgba(185, 28, 28, ${alpha * 0.42})`;
+                ? `rgba(220, 38, 38, ${alpha * 0.56})`
+                : `rgba(185, 28, 28, ${alpha * 0.36})`;
             }
 
             ctx.beginPath();
@@ -228,7 +267,53 @@
             ctx.fill();
           }
         }
-        if (!REDUCED_MOTION) t += 0.018;
+
+        // Render active glowing emerald buyer-captured dots + sync HUD pills
+        beacons.forEach((b, idx) => {
+          if (t >= b.born + b.life) {
+            const spot = pickGridSpot(idx);
+            b.r = spot.r;
+            b.c = spot.c;
+            b.born = t + 0.35;
+            b.msgIdx = (b.msgIdx + 2) % SIGNAL_TEXTS.length;
+            b.tag.classList.remove('visible');
+          }
+          const info = beaconCoords[idx];
+          if (info && !REDUCED_MOTION) {
+            const p = info.age / info.life;
+            const fade = p < 0.15 ? p / 0.15 : p > 0.82 ? (1 - p) / 0.18 : 1;
+            const pulseR = 6 + ((info.age * 18) % 18);
+
+            // Expanding emerald sonar ring
+            ctx.strokeStyle = `rgba(16, 185, 129, ${(1 - (pulseR - 6) / 18) * 0.75 * fade})`;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.arc(info.sx, info.sy, pulseR, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Glowing green core dot
+            ctx.fillStyle = `rgba(16, 185, 129, ${0.32 * fade})`;
+            ctx.beginPath();
+            ctx.arc(info.sx, info.sy, 8.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = `rgba(52, 211, 153, ${fade})`;
+            ctx.beginPath();
+            ctx.arc(info.sx, info.sy, 3.8, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (b.span) b.span.textContent = SIGNAL_TEXTS[b.msgIdx];
+            const clampedX = Math.max(120, Math.min(w - 120, info.sx));
+            const clampedY = Math.max(105, Math.min(h - 90, info.sy));
+            b.tag.style.left = `${clampedX.toFixed(1)}px`;
+            b.tag.style.top = `${clampedY.toFixed(1)}px`;
+            b.tag.classList.toggle('visible', p > 0.08 && p < 0.86);
+          } else {
+            b.tag.classList.remove('visible');
+          }
+        });
+
+        if (!REDUCED_MOTION) t += 0.016;
       }
       if (!REDUCED_MOTION) requestAnimationFrame(render);
     }
@@ -889,39 +974,36 @@
   }
 
   /* ------------------------------------------------------------------------
-     14. Seat Slider + Modal + Quote API Submission
+     14. Seat Slider + Unified Beta & Seat Request Modal + Quote API
      ------------------------------------------------------------------------ */
-  window.updateSeats = (val) => {
-    const seats = Math.max(1, parseInt(val || '1', 10));
-    const seatWord = seats === 1 ? 'Seat' : 'Seats';
+  function syncAllSeatUI(seats) {
+    const n = Math.max(1, parseInt(seats || '1', 10));
+    const word = n === 1 ? 'Seat' : 'Seats';
     const countEl = document.getElementById('seatCountText');
     const ctaEl = document.getElementById('seatCtaLabel');
     const quoteSeats = document.getElementById('quoteSeats');
-    if (countEl) countEl.textContent = `${seats} ${seatWord.toUpperCase()}`;
-    if (ctaEl) ctaEl.textContent = `Request Quote (${seats} ${seatWord})`;
-    if (quoteSeats) quoteSeats.value = seats;
-  };
+    const modalLabel = document.getElementById('modalSeatLabel');
+    const slider = document.getElementById('seatSlider');
 
-  window.setModalPlan = (plan) => {
-    const mode = plan === 'download' ? 'download' : 'quote';
-    document.getElementById('optDownload')?.classList.toggle('active', mode === 'download');
-    document.getElementById('optQuote')?.classList.toggle('active', mode === 'quote');
-    const csWrap = document.getElementById('downloadComingSoonWrap');
-    const qForm = document.getElementById('quoteFormWrap');
-    const titleEl = document.getElementById('modalMainTitle');
-    const subEl = document.getElementById('modalMainSub');
-    if (csWrap) csWrap.style.display = mode === 'download' ? 'block' : 'none';
-    if (qForm) qForm.style.display = mode === 'quote' ? 'block' : 'none';
-    if (titleEl) titleEl.textContent = mode === 'download' ? 'Download Stealth AI' : 'Request a One-Time Quote';
-    if (subEl) {
-      subEl.textContent = mode === 'download'
-        ? 'Install on Mac or Windows, then activate with your one-time 8-character hardware key.'
-        : 'Pay once and own it forever — tell us how many seats and channels your team needs.';
-    }
-  };
+    if (countEl) countEl.textContent = `${n} ${word.toUpperCase()}`;
+    if (ctaEl) ctaEl.textContent = `Request Quote (${n} ${word})`;
+    if (quoteSeats) quoteSeats.value = n;
+    if (modalLabel) modalLabel.textContent = `${n} ${word.toUpperCase()} · ONE-TIME`;
+    if (slider && n <= 25) slider.value = String(n);
 
-  window.openLicenseModal = (plan = 'quote') => {
-    window.setModalPlan(plan === 'free' ? 'download' : plan);
+    document.querySelectorAll('.beta-pill').forEach((p) => {
+      const pVal = parseInt(p.getAttribute('data-seats') || '1', 10);
+      p.classList.toggle('active', pVal === n || (pVal === 10 && n >= 10));
+    });
+  }
+
+  window.updateSeats = (val) => syncAllSeatUI(val);
+  window.selectModalSeats = (n) => syncAllSeatUI(n);
+  window.syncModalSeatsInput = (val) => syncAllSeatUI(val);
+
+  window.openLicenseModal = () => {
+    const banner = document.getElementById('quoteStatusBanner');
+    if (banner) banner.style.display = 'none';
     document.getElementById('licenseModal')?.classList.add('open');
   };
 
@@ -952,7 +1034,7 @@
 
     const txtEl = btn?.querySelector('.button05_text');
     if (btn) btn.disabled = true;
-    if (txtEl) txtEl.textContent = 'Submitting...';
+    if (txtEl) txtEl.textContent = 'Reserving...';
 
     try {
       const metaAdmin = (document.querySelector('meta[name="stealth-admin-url"]')?.getAttribute('content') || '').trim().replace(/\/$/, '');
@@ -971,19 +1053,20 @@
         banner.style.display = 'block';
         banner.style.background = 'var(--emerald-soft)';
         banner.style.color = 'var(--emerald-bright)';
-        banner.textContent = data.message || 'Quote submitted! Your one-time 8-char license key will be assigned shortly.';
+        banner.textContent = data.message || `Reserved ${seats} beta seat(s)! Public installers drop soon — stay tuned at ${email}.`;
       }
       document.getElementById('quoteFormWrap')?.reset();
+      syncAllSeatUI(1);
     } catch (e) {
       if (banner) {
         banner.style.display = 'block';
         banner.style.background = 'var(--emerald-soft)';
         banner.style.color = 'var(--emerald-bright)';
-        banner.textContent = `Quote request recorded for ${company || fullName} (${seats} seats). Our team will reach out to ${email}.`;
+        banner.textContent = `Beta access requested for ${seats} seat(s) (${company || fullName}). Stealth is in private beta testing & launching publicly soon — stay tuned at ${email}!`;
       }
     } finally {
       if (btn) btn.disabled = false;
-      if (txtEl) txtEl.textContent = 'Submit Quote Request';
+      if (txtEl) txtEl.textContent = 'Reserve Beta Access';
     }
   };
 

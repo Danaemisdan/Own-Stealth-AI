@@ -95,6 +95,7 @@
     <section class="ok-h26-hero" id="top" aria-label="Stealth AI Hero">
       <div class="ok-h26-hero-media" aria-hidden="true">
         <canvas id="heroWaveCanvas"></canvas>
+        <div class="hero-signals-layer" id="heroSignalsLayer"></div>
         <div class="ok-h26-hero-media__gradient"></div>
       </div>
       <div class="ok-h26-hero-rails" aria-hidden="true"></div>
@@ -734,38 +735,36 @@
     </div>
   </footer>
 
-  <!-- MODAL: DOWNLOAD FREE + REQUEST A QUOTE -->
+  <!-- UNIFIED MODAL: PRIVATE BETA ACCESS + SEAT REQUEST -->
   <div class="modal-backdrop" id="licenseModal" onclick="if(event.target===this)closeLicenseModal()">
     <div class="modal-vault">
-      <h3 id="modalMainTitle" style="font-size:1.25rem; font-weight:600; color:var(--ink); margin-bottom:6px;">Get Stealth AI</h3>
-      <p id="modalMainSub" style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:14px;">Download the desktop browser or request a one-time license quote.</p>
+      <span class="mono" style="display:inline-block; font-size:10.5px; font-weight:700; color:var(--emerald-bright); background:var(--emerald-soft); border:1px solid rgba(16,185,129,0.35); padding:4px 10px; border-radius:999px; margin-bottom:10px; letter-spacing:0.06em;">PRIVATE BETA TESTING &middot; PUBLIC LAUNCH SOON</span>
+      <h3 id="modalMainTitle" style="font-size:1.3rem; font-weight:600; color:var(--ink); margin-bottom:6px;">How many seats do you want?</h3>
+      <p id="modalMainSub" style="font-size:0.86rem; color:var(--ink-muted); line-height:1.5; margin-bottom:16px;">
+        Stealth AI is currently in private beta testing ahead of our public release. Pick your one-time lifetime seat count below — stay tuned, early invites roll out in waves.
+      </p>
 
-      <div class="plan-switch">
-        <button type="button" class="plan-opt" id="optDownload" onclick="setModalPlan('download')">DOWNLOAD FREE</button>
-        <button type="button" class="plan-opt active" id="optQuote" onclick="setModalPlan('quote')">REQUEST A QUOTE</button>
-      </div>
-
-      <div id="downloadComingSoonWrap" style="display:none; padding:16px 14px; border-radius:12px; background:var(--surface-elev); border:1px solid var(--line); margin-bottom:12px; text-align:center;">
-        <span class="mono" style="display:inline-block; font-size:11px; font-weight:700; color:var(--accent-bright); background:var(--accent-soft); padding:4px 10px; border-radius:999px; margin-bottom:8px;">DESKTOP INSTALLERS &middot; INVITE KEY REQUIRED</span>
-        <h4 style="font-size:1.05rem; font-weight:600; color:var(--ink); margin:0 0 6px;">Download Stealth AI Browser</h4>
-        <p style="font-size:0.82rem; color:var(--ink-body); line-height:1.5; margin:0 0 12px;">
-          Choose your OS installer from our release hub (auto-updates included). Enter your one-time 8-character hardware key on launch.
-        </p>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
-          <a id="dlMacBtn" href="https://github.com/Danaemisdan/Own-Stealth-AI/releases/latest" target="_blank" rel="noopener" class="btn-flat">macOS (.dmg)</a>
-          <a id="dlWinBtn" href="https://github.com/Danaemisdan/Own-Stealth-AI/releases/latest" target="_blank" rel="noopener" class="btn-flat">Windows (.exe)</a>
+      <div class="beta-seat-picker">
+        <div style="display:flex; justify-content:space-between; align-items:center; font-family:var(--font-mono); font-size:11px; margin-bottom:8px;">
+          <span style="color:var(--ink-muted);">SELECT SEATS</span>
+          <strong id="modalSeatLabel" style="color:var(--ink);">1 SEAT &middot; ONE-TIME</strong>
         </div>
-        <button type="button" class="btn-flat" style="width:100%; border-color:var(--accent);" onclick="setModalPlan('quote')">Need an Invite Key? Request a One-Time Quote &rarr;</button>
+        <div class="beta-seat-pills">
+          <button type="button" class="beta-pill active" data-seats="1" onclick="selectModalSeats(1, this)">1 Seat</button>
+          <button type="button" class="beta-pill" data-seats="3" onclick="selectModalSeats(3, this)">3 Seats</button>
+          <button type="button" class="beta-pill" data-seats="5" onclick="selectModalSeats(5, this)">5 Seats</button>
+          <button type="button" class="beta-pill" data-seats="10" onclick="selectModalSeats(10, this)">10+ Team</button>
+        </div>
       </div>
 
       <form id="quoteFormWrap" onsubmit="event.preventDefault(); submitWebsiteQuoteForm();">
         <div class="input-wrap"><input type="text" id="quoteName" required placeholder="Full Name *"></div>
-        <div class="input-wrap"><input type="email" id="quoteEmail" required placeholder="Work Email *"></div>
+        <div class="input-wrap"><input type="email" id="quoteEmail" required placeholder="Work Email (for beta invite) *"></div>
         <div class="input-wrap"><input type="text" id="quoteCompany" placeholder="Business / Company Name"></div>
         <div class="input-wrap"><input type="url" id="quoteWebsite" placeholder="Website URL (https://...)"></div>
         <div style="display:grid; grid-template-columns: 100px 1fr; gap:8px;">
-          <div class="input-wrap"><input type="number" id="quoteSeats" min="1" max="500" value="1" placeholder="Seats"></div>
-          <div class="input-wrap"><input type="text" id="quotePlatforms" placeholder="Platforms (IG, LinkedIn, Maps...)"></div>
+          <div class="input-wrap"><input type="number" id="quoteSeats" min="1" max="500" value="1" placeholder="Seats" oninput="syncModalSeatsInput(this.value)"></div>
+          <div class="input-wrap"><input type="text" id="quotePlatforms" placeholder="Channels (IG, LinkedIn, Maps...)"></div>
         </div>
         <div class="input-wrap">
           <textarea id="quoteNotes" rows="2" placeholder="What do you want Stealth AI to grow &amp; automate?" style="resize:vertical;"></textarea>
@@ -775,8 +774,8 @@
 
         <button type="submit" class="button05 button05--primary" style="width:100%; margin-bottom:10px;" id="quoteSubmitBtn">
           <span class="button05_bg"></span>
-          <span data-text="Submit Quote Request" class="button05_inner" style="justify-content:center;">
-            <span class="button05_text">Submit Quote Request</span>
+          <span data-text="Reserve Beta Access" class="button05_inner" style="justify-content:center;">
+            <span class="button05_text">Reserve Beta Access</span>
             <span class="button05_icon-wrap" aria-hidden="true">
               <span class="button05_icon" style="--index-parent:3"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
               <span class="button05_icon" style="--index-parent:2"><span class="button05_dot" style="--index:2"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:0"></span><span class="button05_dot" style="--index:1"></span><span class="button05_dot" style="--index:2"></span></span>
