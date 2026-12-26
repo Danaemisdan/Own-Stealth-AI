@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" href="./stealth-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=45">
+  <link rel="stylesheet" href="./styles.css?v=46">
 </head>
 <body>
   <div class="cyber-scan-beam" id="cyberScanBeam" aria-hidden="true"></div>
@@ -291,52 +291,61 @@
             </div>
           </div>
 
-          <!-- Stepped Dot-Matrix Cumulative Cost vs Growth SVG Curve -->
+          <!-- Particle Gain Visualizer: Stealth Growth vs Ongoing Fees -->
           <div class="usage-band">
+            <div class="usage-top-bar">
+              <div class="usage-legend">
+                <span class="ug-leg ug-leg--stealth"><i></i> Stealth AI · Pay once ($0 extra fees, compounding buyers)</span>
+                <span class="ug-leg ug-leg--other"><i></i> Claude API &amp; $39+/mo SaaS · Capped volume, recurring burn</span>
+              </div>
+              <span class="ug-compare-cue">Full breakdown below &darr;</span>
+            </div>
+
             <div class="usage-labels">
               <span>Month 1 &middot; Pay Once</span>
-              <span style="color:var(--accent-bright);">Month 6 &middot; Stealth = $0 Extra (Others = $1,800+ Burned)</span>
-              <span style="text-align:right;">Month 12 &middot; Compounding Organic Growth</span>
+              <span style="color:var(--accent-bright);">Month 6 &middot; $0 Extra vs $234–$1,800+ Burned</span>
+              <span style="text-align:right;">Month 12 &middot; Owned Growth Engine</span>
             </div>
-            <div class="usage-svg-wrap">
-              <svg viewBox="0 0 1344 200" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
-                  <pattern id="pDotsGray" width="7" height="7" patternUnits="userSpaceOnUse">
-                    <circle cx="2.5" cy="2.5" r="2.2" fill="var(--chart-cell-cleared)" />
-                  </pattern>
-                  <pattern id="pDotsRed" width="7" height="7" patternUnits="userSpaceOnUse">
-                    <circle cx="2.5" cy="2.5" r="2.2" fill="#dc2626" />
-                  </pattern>
-                  <pattern id="pDotsGreen" width="7" height="7" patternUnits="userSpaceOnUse">
-                    <circle cx="2.5" cy="2.5" r="2.2" fill="#059669" />
-                  </pattern>
-                </defs>
-                <g class="usage-reveal">
-                  <path d="M0 190 L336 168 L336 200 L0 200 Z" fill="url(#pDotsGray)" />
-                  <path d="M336 168 L896 95 L896 200 L336 200 Z" fill="url(#pDotsRed)" />
-                  <path d="M896 95 L1344 18 L1344 200 L896 200 Z" fill="url(#pDotsGreen)" />
-                  <path d="M0 190 L336 168 L896 95 L1344 18" fill="none" stroke="var(--accent-bright)" stroke-width="2" />
-                </g>
-              </svg>
+
+            <div class="usage-canvas-wrap">
+              <canvas id="gainParticlesCanvas" aria-hidden="true"></canvas>
             </div>
           </div>
 
-          <!-- Direct Comparison Strip -->
-          <div class="compare-strip">
-            <div class="compare-box">
-              <span class="cb-k">Claude / API Agents</span>
-              <span class="cb-v">$200–$1,200+/mo in API tokens forever</span>
-              <span style="font-size:0.84rem; color:var(--ink-muted);">Every lead researched costs tokens, breaks on rate limits, and still needs you to wire browsers.</span>
+          <!-- Clear 3-Way Comparison Banner + 3 Colored Cards (Stealth Red Highlight) -->
+          <div class="compare-wrap">
+            <div class="compare-head-bar">
+              <h3>Compare Stealth AI against tools you rent forever</h3>
+              <p>Why one-time local execution beats per-token AI agents and $39+/mo subscription bots.</p>
             </div>
-            <div class="compare-box">
-              <span class="cb-k">Monthly SaaS Tools</span>
-              <span class="cb-v">$99–$499/mo + hard lead &amp; seat caps</span>
-              <span style="font-size:0.84rem; color:var(--ink-muted);">Cancel once and lose everything. Cold-spam cloud bots burn accounts with zero brand growth.</span>
-            </div>
-            <div class="compare-box win">
-              <span class="cb-k">Stealth AI (Yours Forever)</span>
-              <span class="cb-v">One-time fee &middot; Unlimited local growth</span>
-              <span style="font-size:0.84rem; color:var(--ink-body);">Runs on your hardware forever. Pulls rival buyers, warms in Chrome, DMs &amp; grows your feeds.</span>
+
+            <div class="compare-strip">
+              <div class="compare-box compare-box--api">
+                <div class="cb-top">
+                  <span class="cb-k">Claude / API Agents</span>
+                  <span class="cb-tag">Pay per token</span>
+                </div>
+                <span class="cb-v">$200–$1,200+/mo forever</span>
+                <p class="cb-desc">Every prompt and lead lookup burns API credits, hits rate limits at scale, and still forces you to wire browsers yourself.</p>
+              </div>
+
+              <div class="compare-box compare-box--saas">
+                <div class="cb-top">
+                  <span class="cb-k">Monthly SaaS Tools</span>
+                  <span class="cb-tag">Starts at $39+/mo</span>
+                </div>
+                <span class="cb-v">Starts from $39/mo &middot; no real results</span>
+                <p class="cb-desc">Hard lead &amp; seat caps, fake cloud spam bots, and zero real audience growth — cancel once and lose everything.</p>
+              </div>
+
+              <div class="compare-box compare-box--stealth win">
+                <div class="cb-top">
+                  <span class="cb-k">Stealth AI</span>
+                  <span class="cb-tag cb-tag--win">Recommended &middot; Own Forever</span>
+                </div>
+                <span class="cb-v">One-time fee &middot; Real results forever</span>
+                <p class="cb-desc">Runs inside your real Chrome forever. Pulls live competitor buyers, warms naturally, DMs, and grows your brand with $0 API burn.</p>
+              </div>
             </div>
           </div>
 
@@ -643,6 +652,6 @@
     </div>
   </div>
 
-  <script src="./script.js?v=45"></script>
+  <script src="./script.js?v=46"></script>
 </body>
 </html>

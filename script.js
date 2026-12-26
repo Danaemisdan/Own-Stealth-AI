@@ -1162,6 +1162,144 @@
   };
 
   /* ------------------------------------------------------------------------
+     11B. Pricing Gain Particle Field (#gainParticlesCanvas)
+     ------------------------------------------------------------------------ */
+  function initGainParticles() {
+    const canvas = document.getElementById('gainParticlesCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d', { alpha: true });
+    let w = 0, h = 0, isVisible = false, t = 0;
+
+    function resize() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      w = Math.max(300, rect.width);
+      h = Math.max(160, rect.height);
+      canvas.width = Math.floor(w * DPR);
+      canvas.height = Math.floor(h * DPR);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    observeVisibility(canvas, (v) => { isVisible = v; });
+
+    // Deterministic particle pool: Stealth exponential gain particles + flat competitor particles
+    const GAIN_PTS = Array.from({ length: 220 }, (_, i) => ({
+      u: (i * 0.6180339887) % 1,
+      row: (i % 11) / 10,
+      speed: 0.0018 + (i % 7) * 0.00045,
+      size: 1.5 + (i % 3) * 0.55,
+      spark: i % 14 === 0,
+      phase: i * 0.73,
+    }));
+
+    const OTHER_PTS = Array.from({ length: 58 }, (_, i) => ({
+      u: (i / 58),
+      jitter: ((i * 17) % 10) / 10,
+      phase: i * 1.1,
+    }));
+
+    function stealthCurveY(u) {
+      return h * (0.86 - 0.74 * Math.pow(Math.max(0, Math.min(1, u)), 1.48));
+    }
+
+    function otherCurveY(u) {
+      return h * (0.86 - 0.14 * Math.pow(Math.max(0, Math.min(1, u)), 0.75));
+    }
+
+    function render() {
+      if (isVisible) {
+        ctx.clearRect(0, 0, w, h);
+        const dark = getTheme() === 'dark';
+
+        // Subtle baseline & month markers
+        ctx.strokeStyle = dark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.07)';
+        ctx.lineWidth = 1;
+        for (const frac of [0.25, 0.5, 0.75]) {
+          const x = w * frac;
+          ctx.beginPath();
+          ctx.moveTo(x, 8);
+          ctx.lineTo(x, h - 8);
+          ctx.stroke();
+        }
+
+        // Other tools capped / flat line + muted amber-slate particles
+        ctx.beginPath();
+        for (let i = 0; i <= 40; i++) {
+          const u = i / 40;
+          const x = u * w;
+          const y = otherCurveY(u);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = dark ? 'rgba(148, 163, 184, 0.32)' : 'rgba(100, 116, 139, 0.35)';
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+
+        for (const p of OTHER_PTS) {
+          const u = (p.u + t * 0.04) % 1;
+          const x = u * w;
+          const base = otherCurveY(u);
+          const y = Math.min(h - 6, base + p.jitter * (h - 8 - base));
+          ctx.fillStyle = dark ? 'rgba(245, 158, 11, 0.38)' : 'rgba(217, 119, 6, 0.42)';
+          ctx.beginPath();
+          ctx.arc(x, y, 1.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Stealth surging curve + rising glowing red/emerald gain particles
+        for (const p of GAIN_PTS) {
+          const u = REDUCED_MOTION ? p.u : (p.u + t * p.speed * 18) % 1;
+          const x = u * w;
+          const crestY = stealthCurveY(u);
+          const floorY = otherCurveY(u);
+          const bandH = Math.max(8, floorY - crestY);
+          const floatOffset = Math.sin(t * 2.2 + p.phase) * 3;
+          const y = Math.max(8, Math.min(h - 6, crestY + p.row * bandH * 0.92 + floatOffset));
+          const alpha = (0.32 + (1 - p.row) * 0.58) * (0.35 + u * 0.65);
+
+          if (p.spark) {
+            ctx.fillStyle = `rgba(16, 185, 129, ${Math.min(0.95, alpha * 1.15)})`;
+          } else {
+            ctx.fillStyle = dark
+              ? `rgba(239, 68, 68, ${alpha})`
+              : `rgba(220, 38, 38, ${alpha * 0.85})`;
+          }
+          ctx.beginPath();
+          ctx.arc(x, y, p.spark ? p.size + 0.5 : p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Bright top trend stroke
+        ctx.beginPath();
+        for (let i = 0; i <= 50; i++) {
+          const u = i / 50;
+          const x = u * w;
+          const y = stealthCurveY(u);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = dark ? 'rgba(239, 68, 68, 0.92)' : 'rgba(220, 38, 38, 0.88)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Comparison anchor cues along the right edge
+        const syEnd = stealthCurveY(0.97);
+        const oyEnd = otherCurveY(0.97);
+        ctx.font = '600 12px "Inter Tight", sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillStyle = dark ? '#fca5a5' : '#b91c1c';
+        ctx.fillText('Stealth AI · +Buyers & Growth ($0/mo extra)', w - 12, Math.max(18, syEnd - 10));
+        ctx.fillStyle = dark ? 'rgba(255,255,255,0.5)' : 'rgba(15,23,42,0.55)';
+        ctx.fillText('Claude API & $39+/mo SaaS', w - 12, oyEnd - 10);
+
+        if (!REDUCED_MOTION) t += 0.016;
+      }
+      if (!REDUCED_MOTION) requestAnimationFrame(render);
+    }
+    render();
+  }
+
+  /* ------------------------------------------------------------------------
      12. CTA Rising 3D Point Dome Canvas
      ------------------------------------------------------------------------ */
   function initCtaDome() {
@@ -1345,6 +1483,7 @@
     initMarquee();
     initCustomers();
     window.renderFaq();
+    initGainParticles();
     initCtaDome();
     window.updateSeats(1);
   });
